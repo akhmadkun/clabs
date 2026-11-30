@@ -5,7 +5,7 @@
    viewBox="0 0 1469.8755 864.71698"
    version="1.1"
    id="svg81"
-   sodipodi:docname="ospf-vlan-topology-fresh-20261020-0835.svg"
+   sodipodi:docname="LAB-001-ospf-vlan-topology-fresh-20261020-0835.svg"
    inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -21,9 +21,9 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="1.3946759"
-     inkscape:cx="1141.1253"
-     inkscape:cy="368.9029"
+     inkscape:zoom="1"
+     inkscape:cx="1082"
+     inkscape:cy="407"
      inkscape:window-width="3440"
      inkscape:window-height="1408"
      inkscape:window-x="0"
@@ -96,10 +96,10 @@
     </linearGradient>
     <filter
        id="shadow"
-       x="-0.018518519"
-       y="-0.016129032"
-       width="1.037037"
-       height="1.0195972">
+       x="-0.0076086953"
+       y="-0.0099056599"
+       width="1.0152174"
+       height="1.0133739">
       <feDropShadow
          dx="0"
          dy="2"
@@ -211,12 +211,13 @@
   </defs>
   <!-- Background -->
   <rect
-     width="1728"
+     width="1470.4418"
      height="864"
      fill="#ffffff"
      id="rect13"
      x="0"
-     y="0.71701294" />
+     y="0.71701294"
+     style="stroke-width:0.92247" />
   <!-- Network-area backplates -->
   <rect
      x="330"
@@ -386,61 +387,70 @@
      text-anchor="middle"
      class="network-title"
      fill="#15518b"
-     id="text31">VLAN 12</text>
+     id="text31"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">VLAN 12</text>
   <text
      x="698"
      y="109.71701"
      text-anchor="middle"
      class="network-sub"
-     id="text32">10.0.12.0/24</text>
+     id="text32"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.12.0/24</text>
   <text
      x="698"
      y="138.71703"
      text-anchor="middle"
      class="area-label"
      fill="#15518b"
-     id="text33">Area 0 (Backbone)</text>
+     id="text33"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Area 0 (Backbone)</text>
   <text
      x="297"
      y="325.71701"
      text-anchor="middle"
      class="network-title"
      fill="#1e5b24"
-     id="text34">VLAN 13</text>
+     id="text34"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">VLAN 13</text>
   <text
      x="297"
      y="354.71701"
      text-anchor="middle"
      class="network-sub"
-     id="text35">10.0.13.0/24</text>
+     id="text35"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.13.0/24</text>
   <text
      x="297"
      y="383.71701"
      text-anchor="middle"
      class="area-label"
      fill="#1e5b24"
-     id="text36">Area 1</text>
+     id="text36"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Area 1</text>
   <text
      x="1093"
      y="326.71701"
      text-anchor="middle"
      class="network-title"
      fill="#b65000"
-     id="text37">VLAN 24</text>
+     id="text37"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">VLAN 24</text>
   <text
      x="1093"
      y="355.71701"
      text-anchor="middle"
      class="network-sub"
      fill="#8d3500"
-     id="text38">10.0.24.0/24</text>
+     id="text38"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.24.0/24</text>
   <text
      x="1093"
      y="384.71701"
      text-anchor="middle"
      class="area-label"
      fill="#b65000"
-     id="text39">Area 2</text>
+     id="text39"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Area 2</text>
   <!-- Routers -->
   <g
      transform="translate(295,113.71701)"
@@ -480,25 +490,29 @@
      y="63.71701"
      text-anchor="middle"
      class="router-name"
-     id="text42">R1</text>
+     id="text42"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:32px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R1</text>
   <text
      x="1090"
      y="63.71701"
      text-anchor="middle"
      class="router-name"
-     id="text43">R2</text>
+     id="text43"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:32px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R2</text>
   <text
      x="297"
      y="638.71698"
      text-anchor="middle"
      class="router-name"
-     id="text44">R3</text>
+     id="text44"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:32px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;fill:#090f15">R3</text>
   <text
      x="1090"
      y="638.71698"
      text-anchor="middle"
      class="router-name"
-     id="text45">R4</text>
+     id="text45"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:32px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R4</text>
   <!-- Loopback cards -->
   <g
      filter="url(#shadow)"
@@ -549,90 +563,107 @@
      x="126"
      y="141.71703"
      class="loop-label"
-     id="text48">Lo0:</text>
+     id="text48"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0:</text>
   <text
-     x="126"
-     y="168.71703"
+     x="122.94326"
+     y="169.01256"
      class="loop-label"
-     id="text49">10.1.1.1/32</text>
+     id="text49"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:23.0104px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.04593">1.1.1.1/32</text>
   <text
      x="1180"
      y="138.71703"
      class="loop-label"
-     id="text50">Lo0: 10.1.1.2/32</text>
+     id="text50"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:22px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0: 2.2.2.2/32</text>
   <text
      x="229"
      y="680.71698"
      class="loop-label"
-     id="text51">Lo0: 10.1.1.3/32</text>
+     id="text51"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:22px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0: 3.3.3.3/32</text>
   <text
      x="988"
      y="680.71698"
      class="loop-label"
-     id="text52">Lo0: 10.1.1.4/32</text>
+     id="text52"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:22px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0: 4.4.4.4/32</text>
   <!-- Interface labels on inter-router links -->
   <text
      x="378"
      y="91.71701"
      class="if-label"
-     id="text53">eth1.12</text>
+     id="text53"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">eth1.12</text>
   <text
      x="378"
      y="120.71702"
      class="if-label"
-     id="text54">10.0.12.1/24</text>
+     id="text54"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.12.1/24</text>
   <text
      x="1006"
      y="91.71701"
      text-anchor="end"
      class="if-label"
-     id="text55">eth1.12</text>
+     id="text55"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">eth1.12</text>
   <text
      x="1006"
      y="120.71702"
      text-anchor="end"
      class="if-label"
-     id="text56">10.0.12.2/24</text>
+     id="text56"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.12.2/24</text>
   <text
      x="313"
      y="220.71703"
      class="if-label"
-     id="text57">eth1.13</text>
+     id="text57"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">eth1.13</text>
   <text
      x="313"
      y="248.71703"
      class="if-label"
-     id="text58">10.0.13.1/24</text>
+     id="text58"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.13.1/24</text>
   <text
      x="313"
      y="452.71701"
      class="if-label"
-     id="text59">eth1.13</text>
+     id="text59"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">eth1.13</text>
   <text
      x="313"
      y="480.71701"
      class="if-label"
-     id="text60">10.0.13.3/24</text>
+     id="text60"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.13.3/24</text>
   <text
      x="1111"
      y="220.71703"
      class="if-label"
-     id="text61">eth1.24</text>
+     id="text61"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">eth1.24</text>
   <text
      x="1111"
      y="248.71703"
      class="if-label"
-     id="text62">10.0.24.2/24</text>
+     id="text62"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.24.2/24</text>
   <text
      x="1111"
      y="452.71701"
      class="if-label"
-     id="text63">eth1.24</text>
+     id="text63"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">eth1.24</text>
   <text
      x="1111"
      y="480.71701"
      class="if-label"
-     id="text64">10.0.24.4/24</text>
+     id="text64"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:22px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.24.4/24</text>
   <!-- Endpoint network labels -->
   <g
      filter="url(#shadow)"
@@ -670,107 +701,62 @@
        id="rect66" />
   </g>
   <text
-     x="1389"
-     y="489.71701"
+     x="1366.6918"
+     y="495.80106"
      text-anchor="middle"
      font-size="20px"
-     id="text66">192.168.16.0/30</text>
+     id="text66"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:20.3333px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.16.0/30</text>
   <text
-     x="1389"
-     y="617.71698"
+     x="1370.7478"
+     y="616.70294"
      text-anchor="middle"
      font-size="20px"
-     id="text67">192.168.17.0/24</text>
+     id="text67"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:20.3333px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.17.0/24</text>
   <text
-     x="1389"
-     y="745.71698"
+     x="1365.6779"
+     y="746.73102"
      text-anchor="middle"
      font-size="20px"
-     id="text68">192.168.18.0/23</text>
+     id="text68"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:20.3333px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.18.0/23</text>
   <!-- Host interface and IP labels -->
   <text
      x="1200"
      y="535.71698"
      class="if-label"
-     id="text69">Lo0</text>
+     id="text69"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:20.33333397px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0</text>
   <text
      x="1200"
      y="559.71698"
      font-size="19px"
-     id="text70">192.168.16.1/30</text>
+     id="text70"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:20.33333397px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.16.1/30</text>
   <text
-     x="1200"
-     y="644.71698"
+     x="1198.986"
+     y="661.95514"
      class="if-label"
-     id="text71">Lo0</text>
+     id="text71"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:20.33333397px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0</text>
   <text
-     x="1200"
-     y="669.71698"
+     x="1198.986"
+     y="686.95514"
      font-size="19px"
-     id="text72">192.168.17.1/24</text>
+     id="text72"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:20.33333397px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.17.1/24</text>
   <text
      x="1200"
-     y="773.71698"
+     y="790.95514"
      class="if-label"
-     id="text73">Lo0</text>
+     id="text73"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:20.33333397px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0</text>
   <text
      x="1200"
-     y="797.71698"
+     y="814.95514"
      font-size="19px"
-     id="text74">192.168.18.1/23</text>
+     id="text74"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:20.33333397px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.18.1/23</text>
   <!-- End hosts -->
-  <g
-     transform="translate(1508,475.71701)"
-     filter="url(#shadow)"
-     id="g74">
-    <use
-       xlink:href="#pc"
-       id="use74" />
-  </g>
-  <g
-     transform="translate(1508,602.71701)"
-     filter="url(#shadow)"
-     id="g75">
-    <use
-       xlink:href="#pc"
-       id="use75" />
-  </g>
-  <g
-     transform="translate(1508,735.71701)"
-     filter="url(#shadow)"
-     id="g76">
-    <use
-       xlink:href="#pc"
-       id="use76" />
-  </g>
-  <text
-     x="1578"
-     y="497.71701"
-     class="ep-name"
-     id="text76">EP16</text>
-  <text
-     x="1578"
-     y="524.71698"
-     class="ep-ip"
-     id="text77">192.168.16.2/30</text>
-  <text
-     x="1578"
-     y="625.71698"
-     class="ep-name"
-     id="text78">EP17</text>
-  <text
-     x="1578"
-     y="652.71698"
-     class="ep-ip"
-     id="text79">192.168.17.2/24</text>
-  <text
-     x="1578"
-     y="758.71698"
-     class="ep-name"
-     id="text80">EP18</text>
-  <text
-     x="1578"
-     y="785.71698"
-     class="ep-ip"
-     id="text81">192.168.18.2/23</text>
 </svg>

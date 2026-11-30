@@ -21,8 +21,8 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:zoom="1.205"
-     inkscape:cx="754.35685"
-     inkscape:cy="395.43568"
+     inkscape:cx="755.18672"
+     inkscape:cy="395.85062"
      inkscape:window-width="3440"
      inkscape:window-height="1408"
      inkscape:window-x="0"
@@ -160,14 +160,14 @@
      class="small"
      fill="#1c5fa8"
      id="text8"
-     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:17px;line-height:normal;font-family:Arial, sans-serif">VLAN 12</text>
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:16px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">VLAN 12</text>
   <text
      x="753.52698"
      y="115.43568"
      text-anchor="middle"
      class="tiny"
      id="text9"
-     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:15px;line-height:normal;font-family:Arial, sans-serif">10.0.12.0/24 • Area 0</text>
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:16px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.12.0/24 • Area 0</text>
   <text
      x="403.52698"
      y="104.43568"

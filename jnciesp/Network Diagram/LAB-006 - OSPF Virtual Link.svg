@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg
-   width="1680"
-   height="1000"
-   viewBox="0 0 1680 1000"
+   width="1597.8466"
+   height="592.75348"
+   viewBox="0 0 1597.8465 592.75348"
    version="1.1"
    id="svg52"
    sodipodi:docname="LAB-006 - OSPF Virtual Link.svg"
@@ -20,15 +20,15 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="4.8199999"
-     inkscape:cx="1022.5104"
-     inkscape:cy="242.21992"
-     inkscape:window-width="3440"
+     inkscape:zoom="1.205"
+     inkscape:cx="808.71371"
+     inkscape:cy="253.94191"
+     inkscape:window-width="2560"
      inkscape:window-height="1408"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg52" />
+     inkscape:current-layer="g44" />
   <defs
      id="defs1">
     <filter
@@ -64,28 +64,17 @@
   </style>
   </defs>
   <rect
-     width="1680"
-     height="1000"
+     width="1592.2488"
+     height="589.27484"
      fill="#ffffff"
      id="rect1"
-     x="0"
-     y="0"
-     style="display:inline" />
-  <text
-     x="60"
-     y="58"
-     class="title"
-     id="text1"
-     style="display:inline">LAB-006 | OSPF VIRTUAL LINKS</text>
-  <text
-     x="60"
-     y="88"
-     class="subtitle"
-     id="text2">Logical topology reference • bridge omitted • cRPD / 802.1Q subinterfaces</text>
+     x="3.2503948"
+     y="3.5208688"
+     style="display:inline;stroke-width:0.747325" />
   <!-- Area regions -->
   <rect
-     x="275"
-     y="115"
+     x="235.09688"
+     y="25.804789"
      width="770"
      height="195"
      rx="22"
@@ -94,14 +83,15 @@
      stroke-width="2"
      id="rect2" />
   <text
-     x="300"
-     y="150"
+     x="260.09689"
+     y="60.804787"
      class="areatitle"
      fill="#165f91"
-     id="text3">Area 0 — Backbone</text>
+     id="text3"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Area 0 — Backbone</text>
   <rect
-     x="55"
-     y="340"
+     x="15.096891"
+     y="250.80478"
      width="475"
      height="300"
      rx="22"
@@ -110,14 +100,15 @@
      stroke-width="2"
      id="rect3" />
   <text
-     x="80"
-     y="378"
+     x="40.096889"
+     y="288.80478"
      class="areatitle"
      fill="#247044"
-     id="text4">Area 1</text>
+     id="text4"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Area 1</text>
   <rect
-     x="585"
-     y="330"
+     x="545.09686"
+     y="240.80478"
      width="720"
      height="330"
      rx="22"
@@ -126,14 +117,15 @@
      stroke-width="2"
      id="rect4" />
   <text
-     x="610"
-     y="368"
+     x="570.09686"
+     y="278.80478"
      class="areatitle"
      fill="#94600a"
-     id="text5">Area 2 — Transit Area</text>
+     id="text5"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Area 2 — Transit Area</text>
   <rect
-     x="1255"
-     y="330"
+     x="1215.0969"
+     y="240.80478"
      width="365"
      height="330"
      rx="22"
@@ -142,374 +134,367 @@
      stroke-width="2"
      id="rect5" />
   <text
-     x="1280"
-     y="368"
+     x="1240.0969"
+     y="278.80478"
      class="areatitle"
      fill="#7d3ca0"
-     id="text6">Area 3</text>
+     id="text6"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:24px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Area 3</text>
   <!-- Physical/logical links first -->
   <path
-     d="M 440 220 L 820 220"
+     d="m 400.09688,130.80479 h 380"
      class="line"
      id="path6" />
   <path
-     d="M 385 260 C 360 345 300 425 250 485"
+     d="m 345.09688,170.80479 c -25,84.99999 -85,164.99999 -135,224.99999"
      class="p2p"
      id="path7" />
   <path
-     d="M 875 260 L 875 425"
+     d="M 835.09688,170.80479 V 335.80478"
      class="p2p"
      id="path8" />
   <path
-     d="M 930 475 L 1105 475"
+     d="M 890.09688,385.80478 H 1065.0969"
      class="p2p"
      id="path9" />
   <path
-     d="M 1190 475 L 1335 430"
+     d="m 1150.0969,385.80478 145,-45"
      stroke="#a855c7"
      stroke-width="3"
      fill="none"
      id="path10" />
   <path
-     d="M 1190 495 L 1335 550"
+     d="m 1150.0969,405.80478 145,55"
      stroke="#a855c7"
      stroke-width="3"
      fill="none"
      id="path11" />
   <!-- Virtual link curved logical overlay -->
   <path
-     d="M 850 182 C 910 115 1108 125 1164 250 C 1200 333 1183 381 1147 438"
+     d="m 810.09688,92.804787 c 60,-67 258.00002,-57 314.00002,68.000003 36,82.99999 19,130.99999 -17,187.99999"
      class="vl"
      id="path12" />
   <rect
-     x="1010"
-     y="150"
+     x="970.09686"
+     y="60.804787"
      width="390"
      height="90"
      rx="14"
-     fill="#fff"
+     fill="#ffffff"
      stroke="#d9b6e9"
      stroke-width="1.8"
      filter="url(#shadow)"
      id="rect12" />
   <text
-     x="1030"
-     y="180"
+     x="990.09686"
+     y="90.804787"
      class="label"
      fill="#823da0"
-     id="text12">Virtual link (configured in Task 4)</text>
+     id="text12"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Virtual link (configured in Task 4)</text>
   <text
-     x="1030"
-     y="204"
+     x="990.09686"
+     y="114.80479"
      class="small"
-     id="text13"><tspan
-       style="font-weight:bold"
+     id="text13"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
+       style="font-weight:bold;-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
        id="tspan1">R2 RID 2.2.2.2 ↔ R5 RID 5.5.5.5</tspan></text>
   <text
-     x="1030"
-     y="225"
+     x="990.09686"
+     y="135.80478"
      class="small"
-     id="text14"><tspan
-       style="font-weight:bold"
+     id="text14"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
+       style="font-weight:bold;-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
        id="tspan2">Transit Area 2 (0.0.0.2)</tspan></text>
   <!-- Link labels -->
   <rect
-     x="505"
-     y="164"
+     x="465.09686"
+     y="74.804787"
      width="285"
      height="88"
      rx="12"
      class="callout"
      id="rect14" />
   <text
-     x="647"
-     y="184"
+     x="607.09686"
+     y="94.804787"
      text-anchor="middle"
      class="label"
-     id="text15">VLAN 12 • Area 0</text>
+     id="text15"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">VLAN 12 • Area 0</text>
   <text
-     x="647"
-     y="205"
+     x="607.09686"
+     y="115.80479"
      text-anchor="middle"
      class="small"
-     id="text16">R1 eth1.12 ↔ R2 eth1.12</text>
+     id="text16"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R1 eth1.12 ↔ R2 eth1.12</text>
   <text
-     x="647"
-     y="225"
+     x="607.09686"
+     y="135.80478"
      text-anchor="middle"
      class="small"
-     id="text17">10.0.12.0/24 • broadcast</text>
-  <text
-     x="647"
-     y="243"
-     text-anchor="middle"
-     class="small"
-     id="text18">DR/BDR review</text>
+     id="text17"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.12.0/24 • broadcast</text>
   <rect
-     x="160"
-     y="355"
+     x="120.09688"
+     y="265.80478"
      width="295"
      height="82"
      rx="12"
      class="callout"
      id="rect18" />
   <text
-     x="307"
-     y="375"
+     x="267.09689"
+     y="285.80478"
      text-anchor="middle"
      class="label"
-     id="text19">VLAN 13 • Area 1</text>
+     id="text19"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">VLAN 13 • Area 1</text>
   <text
-     x="307"
-     y="396"
+     x="267.09689"
+     y="306.80478"
      text-anchor="middle"
      class="small"
-     id="text20">R1 eth1.13 ↔ R3 eth1.13</text>
+     id="text20"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R1 eth1.13 ↔ R3 eth1.13</text>
   <text
-     x="307"
-     y="418"
+     x="267.09689"
+     y="328.80478"
      text-anchor="middle"
      class="small"
-     id="text21">10.0.13.0/24 • point-to-point</text>
+     id="text21"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.13.0/24 • point-to-point</text>
   <rect
-     x="920"
-     y="297"
+     x="880.09686"
+     y="207.80479"
      width="235"
      height="70"
      rx="12"
      class="callout"
      id="rect21" />
   <text
-     x="1037"
-     y="316"
+     x="997.09686"
+     y="226.80479"
      text-anchor="middle"
      class="label"
-     id="text22">VLAN 24 • Area 2</text>
+     id="text22"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">VLAN 24 • Area 2</text>
   <text
-     x="1037"
-     y="337"
+     x="997.09686"
+     y="247.80478"
      text-anchor="middle"
      class="small"
-     id="text23">R2/R4 eth1.24</text>
+     id="text23"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R2/R4 eth1.24</text>
   <text
-     x="1037"
-     y="356"
+     x="997.09686"
+     y="266.80478"
      text-anchor="middle"
      class="small"
-     id="text24">10.0.24.0/24 • P2P</text>
+     id="text24"
+     style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:21.33333333px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">10.0.24.0/24 • P2P</text>
   <rect
-     x="925.09015"
-     y="390.45493"
+     x="885.18701"
+     y="301.2597"
      width="190"
      height="58"
      rx="10"
      class="callout"
      id="rect24" />
   <text
-     x="1020.0901"
-     y="410.45493"
+     x="980.18695"
+     y="321.2597"
      text-anchor="middle"
      class="label"
-     style="font-size:13px"
+     style="font-size:21.33333333px;-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
      id="text25">VLAN 410 • Area 2</text>
   <text
-     x="1020.0901"
-     y="429.45493"
+     x="980.18695"
+     y="340.2597"
      text-anchor="middle"
      class="small"
-     style="font-size:12px"
+     style="font-size:21.33333333px;-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
      id="text26">eth1.45 ↔ eth1.45</text>
   <text
-     x="1020.0901"
-     y="443.45493"
+     x="980.18695"
+     y="354.2597"
      text-anchor="middle"
      class="small"
-     style="font-size:11px"
+     style="font-size:21.33333333px;-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
      id="text27">10.0.45.0/24 • P2P</text>
   <!-- Routers -->
   <g
-     transform="translate(385 220)"
+     transform="translate(345.09688,130.80479)"
      id="g29">
     <circle
        r="47"
        fill="#236d9b"
-       stroke="#fff"
+       stroke="#ffffff"
        stroke-width="3"
        filter="url(#shadow)"
-       id="circle27" />
+       id="circle27"
+       cx="0"
+       cy="0" />
     <path
-       d="M-24 -18 L-5 -18 L-5 -31 L20 -7 L-5 17 L-5 3 L-24 3 Z M24 18 L5 18 L5 31 L-20 7 L5 -17 L5 -3 L24 -3 Z"
-       fill="#fff"
-       opacity=".92"
-       transform="scale(.75)"
+       d="M -24,-18 H -5 V -31 L 20,-7 -5,17 V 3 H -24 Z M 24,18 H 5 V 31 L -20,7 5,-17 v 14 h 19 z"
+       fill="#ffffff"
+       opacity="0.92"
+       transform="scale(0.75)"
        id="path27" />
     <text
-       x="0"
-       y="70"
+       x="-66.390045"
+       y="30.165974"
        text-anchor="middle"
        class="router"
-       id="text28">R1</text>
+       id="text28"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.6667px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R1</text>
     <text
-       x="0"
-       y="90"
+       x="-66.390045"
+       y="50.165974"
        text-anchor="middle"
        class="routerid"
-       id="text29">RID 1.1.1.1</text>
+       id="text29"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.6667px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">RID 1.1.1.1</text>
   </g>
   <g
-     transform="translate(875 220)"
+     transform="translate(835.09688,130.80479)"
      id="g31">
     <circle
        r="47"
        fill="#236d9b"
-       stroke="#fff"
+       stroke="#ffffff"
        stroke-width="3"
        filter="url(#shadow)"
-       id="circle29" />
+       id="circle29"
+       cx="0"
+       cy="0" />
     <path
-       d="M-24 -18 L-5 -18 L-5 -31 L20 -7 L-5 17 L-5 3 L-24 3 Z M24 18 L5 18 L5 31 L-20 7 L5 -17 L5 -3 L24 -3 Z"
-       fill="#fff"
-       opacity=".92"
-       transform="scale(.75)"
+       d="M -24,-18 H -5 V -31 L 20,-7 -5,17 V 3 H -24 Z M 24,18 H 5 V 31 L -20,7 5,-17 v 14 h 19 z"
+       fill="#ffffff"
+       opacity="0.92"
+       transform="scale(0.75)"
        id="path29" />
     <text
-       x="0"
-       y="70"
+       x="-81.327805"
+       y="61.701244"
        text-anchor="middle"
        class="router"
-       id="text30">R2 (ABR)</text>
+       id="text30"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.6667px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R2 (ABR)</text>
     <text
-       x="0"
-       y="90"
+       x="-81.327805"
+       y="81.701241"
        text-anchor="middle"
        class="routerid"
-       id="text31">RID 2.2.2.2</text>
+       id="text31"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.6667px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">RID 2.2.2.2</text>
   </g>
   <g
-     transform="translate(220 510)"
+     transform="translate(180.09688,420.80478)"
      id="g33">
     <circle
        r="43"
        fill="#236d9b"
-       stroke="#fff"
+       stroke="#ffffff"
        stroke-width="3"
        filter="url(#shadow)"
-       id="circle31" />
+       id="circle31"
+       cx="0"
+       cy="0" />
     <path
-       d="M-24 -18 L-5 -18 L-5 -31 L20 -7 L-5 17 L-5 3 L-24 3 Z M24 18 L5 18 L5 31 L-20 7 L5 -17 L5 -3 L24 -3 Z"
-       fill="#fff"
-       opacity=".92"
-       transform="scale(.72)"
+       d="M -24,-18 H -5 V -31 L 20,-7 -5,17 V 3 H -24 Z M 24,18 H 5 V 31 L -20,7 5,-17 v 14 h 19 z"
+       fill="#ffffff"
+       opacity="0.92"
+       transform="scale(0.72)"
        id="path31" />
     <text
        x="0"
        y="66"
        text-anchor="middle"
        class="router"
-       id="text32">R3</text>
+       id="text32"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R3</text>
     <text
        x="0"
        y="86"
        text-anchor="middle"
        class="routerid"
-       id="text33">RID 3.3.3.3</text>
+       id="text33"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">RID 3.3.3.3</text>
   </g>
   <g
-     transform="translate(875 470)"
+     transform="translate(835.09688,380.80478)"
      id="g35">
     <circle
        r="45"
        fill="#236d9b"
-       stroke="#fff"
+       stroke="#ffffff"
        stroke-width="3"
        filter="url(#shadow)"
-       id="circle33" />
+       id="circle33"
+       cx="0"
+       cy="0" />
     <path
-       d="M-24 -18 L-5 -18 L-5 -31 L20 -7 L-5 17 L-5 3 L-24 3 Z M24 18 L5 18 L5 31 L-20 7 L5 -17 L5 -3 L24 -3 Z"
-       fill="#fff"
-       opacity=".92"
-       transform="scale(.72)"
+       d="M -24,-18 H -5 V -31 L 20,-7 -5,17 V 3 H -24 Z M 24,18 H 5 V 31 L -20,7 5,-17 v 14 h 19 z"
+       fill="#ffffff"
+       opacity="0.92"
+       transform="scale(0.72)"
        id="path33" />
     <text
        x="0"
        y="68"
        text-anchor="middle"
        class="router"
-       id="text34">R4</text>
+       id="text34"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R4</text>
     <text
        x="0"
        y="88"
        text-anchor="middle"
        class="routerid"
-       id="text35">Transit router • RID 4.4.4.4</text>
+       id="text35"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Transit router • RID 4.4.4.4</text>
   </g>
   <g
-     transform="translate(1155 475)"
+     transform="translate(1115.0969,385.80478)"
      id="g37">
     <circle
        r="45"
        fill="#7d55a6"
-       stroke="#fff"
+       stroke="#ffffff"
        stroke-width="3"
        filter="url(#shadow)"
-       id="circle35" />
+       id="circle35"
+       cx="0"
+       cy="0" />
     <path
-       d="M-24 -18 L-5 -18 L-5 -31 L20 -7 L-5 17 L-5 3 L-24 3 Z M24 18 L5 18 L5 31 L-20 7 L5 -17 L5 -3 L24 -3 Z"
-       fill="#fff"
-       opacity=".92"
-       transform="scale(.72)"
+       d="M -24,-18 H -5 V -31 L 20,-7 -5,17 V 3 H -24 Z M 24,18 H 5 V 31 L -20,7 5,-17 v 14 h 19 z"
+       fill="#ffffff"
+       opacity="0.92"
+       transform="scale(0.72)"
        id="path35" />
     <text
        x="0"
        y="68"
        text-anchor="middle"
        class="router"
-       id="text36">R5 (ABR)</text>
+       id="text36"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R5 (ABR)</text>
     <text
        x="0"
        y="88"
        text-anchor="middle"
        class="routerid"
-       id="text37">RID 5.5.5.5</text>
+       id="text37"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">RID 5.5.5.5</text>
   </g>
   <!-- Router/host IP details -->
-  <rect
-     x="70"
-     y="690"
-     width="480"
-     height="210"
-     rx="16"
-     fill="#f7fafc"
-     stroke="#d6e0e8"
-     id="rect37" />
-  <text
-     x="94"
-     y="725"
-     class="label"
-     id="text38">Area 2 prefixes behind R4</text>
-  <text
-     x="94"
-     y="754"
-     class="ip"
-     id="text39">Lo0.0 192.168.16.1/30 → EP16 192.168.16.2/30</text>
-  <text
-     x="94"
-     y="782"
-     class="ip"
-     id="text40">Lo0.0 192.168.17.1/24 → EP17 192.168.17.2/24</text>
-  <text
-     x="94"
-     y="810"
-     class="ip"
-     id="text41">Lo0.0 192.168.18.1/23 → EP18 192.168.18.2/23</text>
-  <text
-     x="94"
-     y="855"
-     class="small"
-     id="text42">Advertise R4 host-facing interfaces passively in Area 2.</text>
   <!-- Area 3 endpoints -->
   <g
-     transform="translate(1410 420)"
+     transform="translate(1370.0969,330.80478)"
      id="g44">
     <rect
        x="-60"
@@ -517,7 +502,7 @@
        width="120"
        height="78"
        rx="12"
-       fill="#fff"
+       fill="#ffffff"
        stroke="#d4c0e5"
        stroke-width="1.5"
        filter="url(#shadow)"
@@ -533,7 +518,7 @@
        stroke-width="2"
        id="rect43" />
     <path
-       d="M-30 14 H30 M-8 8 L-12 14 M8 8 L12 14"
+       d="M -30,14 H 30 M -8,8 -12,14 M 8,8 12,14"
        stroke="#4f7691"
        stroke-width="2"
        fill="none"
@@ -543,16 +528,18 @@
        y="66"
        text-anchor="middle"
        class="host"
-       id="text43">Lo0.0</text>
+       id="text43"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666603px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0.0</text>
     <text
        x="0"
        y="87"
        text-anchor="middle"
        class="ip"
-       id="text44">192.168.76.1/24</text>
+       id="text44"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666603px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.76.1/24</text>
   </g>
   <g
-     transform="translate(1410 555)"
+     transform="translate(1370.0969,465.80478)"
      id="g46">
     <rect
        x="-60"
@@ -560,7 +547,7 @@
        width="120"
        height="78"
        rx="12"
-       fill="#fff"
+       fill="#ffffff"
        stroke="#d4c0e5"
        stroke-width="1.5"
        filter="url(#shadow)"
@@ -576,7 +563,7 @@
        stroke-width="2"
        id="rect45" />
     <path
-       d="M-30 14 H30 M-8 8 L-12 14 M8 8 L12 14"
+       d="M -30,14 H 30 M -8,8 -12,14 M 8,8 12,14"
        stroke="#4f7691"
        stroke-width="2"
        fill="none"
@@ -586,52 +573,14 @@
        y="66"
        text-anchor="middle"
        class="host"
-       id="text45">Lo0.0</text>
+       id="text45"
+       style="-inkscape-font-specification:'Inter, DejaVu Sans, Arial, sans-serif, Bold';font-family:Inter, 'DejaVu Sans', Arial, sans-serif;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Lo0.0</text>
     <text
        x="0"
        y="87"
        text-anchor="middle"
        class="ip"
-       id="text46">192.168.77.1/24</text>
+       id="text46"
+       style="-inkscape-font-specification:'Inter, DejaVu Sans, Arial, sans-serif, Bold';font-family:Inter, 'DejaVu Sans', Arial, sans-serif;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18.66666667px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">192.168.77.1/24</text>
   </g>
-  <rect
-     x="650"
-     y="700"
-     width="900"
-     height="190"
-     rx="16"
-     fill="#fbf7fe"
-     stroke="#dfcaed"
-     id="rect46" />
-  <text
-     x="678"
-     y="738"
-     class="label"
-     fill="#823da0"
-     id="text47">Virtual-link learning checkpoints</text>
-  <text
-     x="678"
-     y="770"
-     class="ip"
-     id="text48">Before: R2/R1 have no active OSPF route to 192.168.76.0/24 and 192.168.77.0/24.</text>
-  <text
-     x="678"
-     y="800"
-     class="ip"
-     id="text49">After: virtual adjacency R2 ↔ R10 is Full through normal transit Area 2.</text>
-  <text
-     x="678"
-     y="830"
-     class="ip"
-     id="text50">Then: Area 3 routes become visible as OSPF inter-area routes in the backbone.</text>
-  <text
-     x="678"
-     y="862"
-     class="small"
-     id="text51">R2 and R10 are virtual-link endpoints / ABRs; R4 is the transit router in Area 2.</text>
-  <text
-     x="60"
-     y="957"
-     class="small"
-     id="text52">Addressing startup configs only • Configure router IDs, OSPF areas, passive interfaces, and virtual-link statements during the lab.</text>
 </svg>

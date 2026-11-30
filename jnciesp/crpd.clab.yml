@@ -11,6 +11,7 @@ topology:
       network-mode: none
       image: ghcr.io/srl-labs/network-multitool:latest
     juniper_crpd:
+      network-mode: none
       image: crpd:23.4R2-S5.6
       sysctls:
         net.ipv4.ip_forward: '1'
@@ -51,21 +52,7 @@ topology:
       startup-config: ./configs_crpd/r7/base.conf
       binds:
         - ./configs_crpd/r7:/labconfigs:rw
-    r8:
-      kind: juniper_crpd
-      startup-config: ./configs_crpd/r8/base.conf
-      binds:
-        - ./configs_crpd/r8:/labconfigs:rw
-    r9:
-      kind: juniper_crpd
-      startup-config: ./configs_crpd/r9/base.conf
-      binds:
-        - ./configs_crpd/r9:/labconfigs:rw
-    r10:
-      kind: juniper_crpd
-      startup-config: ./configs_crpd/r10/base.conf
-      binds:
-        - ./configs_crpd/r10:/labconfigs:rw
+
     # This is an existing Linux bridge managed outside Containerlab.
     # Create/enable it on the host beforehand; this topology must not delete it.
     br-univ:
@@ -97,9 +84,6 @@ topology:
     - endpoints: ["r5:eth1", "br-univ:r5_eth1"]
     - endpoints: ["r6:eth1", "br-univ:r6_eth1"]
     - endpoints: ["r7:eth1", "br-univ:r7_eth1"]
-    - endpoints: ["r8:eth1", "br-univ:r8_eth1"]
-    - endpoints: ["r9:eth1", "br-univ:r9_eth1"]
-    - endpoints: ["r10:eth1", "br-univ:r10_eth1"]
     - endpoints: ["h1:eth1", "br-univ:h1_eth1"]
     - endpoints: ["h2:eth1", "br-univ:h2_eth1"]
 

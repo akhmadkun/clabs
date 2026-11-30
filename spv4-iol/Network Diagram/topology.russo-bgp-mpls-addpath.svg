@@ -26,9 +26,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:zoom="1.74"
-     inkscape:cx="508.33333"
-     inkscape:cy="215.22989"
-     inkscape:window-width="2304"
+     inkscape:cx="557.18391"
+     inkscape:cy="267.81609"
+     inkscape:window-width="3440"
      inkscape:window-height="1408"
      inkscape:window-x="0"
      inkscape:window-y="0"
@@ -156,39 +156,43 @@
        y="448"
        font-size="29"
        fill="#6d8053"
-       id="text10">BGP ASN</text>
+       id="text10"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:29px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">BGP ASN</text>
     <text
        x="104"
        y="483"
        font-size="29"
        fill="#6d8053"
-       id="text11">65001</text>
+       id="text11"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:29px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">65001</text>
     <text
-       x="461.84546"
-       y="433.58118"
+       x="483.68451"
+       y="422.66165"
        font-size="29px"
        fill="#c58a52"
        id="text12"
-       style="fill:#ff0000">BGP ASN</text>
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:29px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ff0000">BGP ASN</text>
     <text
-       x="461.84546"
-       y="468.58118"
+       x="483.68451"
+       y="457.66165"
        font-size="29px"
        fill="#c58a52"
        id="text13"
-       style="fill:#ff0000">65000 (w/ MPLS)</text>
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:29px;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ff0000">65000 (w/ MPLS)</text>
     <text
        x="989"
        y="226"
        font-size="29"
        fill="#98615e"
-       id="text14">BGP ASN</text>
+       id="text14"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:29px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">BGP ASN</text>
     <text
        x="989"
        y="261"
        font-size="29"
        fill="#98615e"
-       id="text15">65006</text>
+       id="text15"
+       style="-inkscape-font-specification:'Consolas, Bold';font-family:Consolas;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:29px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">65006</text>
   </g>
   <!-- Physical / logical links -->
   <g
