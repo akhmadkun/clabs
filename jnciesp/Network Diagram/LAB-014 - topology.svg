@@ -1,9 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eaf0f6"/></linearGradient>
-  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f8fb"/></linearGradient>
-  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#17364d" flood-opacity=".12"/></filter>
-  <style>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1109.5846"
+   height="577.9552"
+   viewBox="0 0 1109.5846 577.9552"
+   version="1.1"
+   id="svg38"
+   sodipodi:docname="LAB-014 - topology.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview38"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.3911111"
+     inkscape:cx="652.35623"
+     inkscape:cy="347.20447"
+     inkscape:window-width="3440"
+     inkscape:window-height="1408"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg38" />
+  <defs
+     id="defs4">
+    <linearGradient
+       id="bg"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#f8fafc"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#eaf0f6"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="card"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#f4f8fb"
+         id="stop4" />
+    </linearGradient>
+    <filter
+       id="shadow"
+       x="-0.0009711067"
+       y="-0.0022883295"
+       width="1.0018098"
+       height="1.0045767">
+      <feDropShadow
+         dx="0"
+         dy="5"
+         stdDeviation="7"
+         flood-color="#17364d"
+         flood-opacity=".12" />
+    </filter>
+    <style
+       id="style4">
    .title{font:700 32px 'Inter','DejaVu Sans',sans-serif;fill:#142f43}
    .subtitle{font:400 16px 'Inter','DejaVu Sans',sans-serif;fill:#526a7c}
    .router{font:700 24px 'Inter','DejaVu Sans',sans-serif;fill:#16364c}
@@ -16,51 +89,359 @@
    .body{font:500 14px 'Inter','DejaVu Sans',sans-serif;fill:#3f5a6e}
    .tag{font:700 12px 'Inter','DejaVu Sans',sans-serif;fill:#ffffff}
   </style>
-</defs>
-<rect width="1400" height="900" rx="26" fill="url(#bg)"/>
-<rect x="24" y="24" width="1352" height="852" rx="24" fill="#ffffff" stroke="#d8e3eb" stroke-width="1.5"/>
-<text x="64" y="77" class="title">LAB-014 · OSPF Authentication &amp; Key Rotation</text>
-<text x="66" y="109" class="subtitle">Juniper cRPD · OSPFv2 · Area 0 · Controlled authentication fault and recovery</text>
-<rect x="1130" y="52" width="190" height="38" rx="19" fill="#214d68"/>
-<text x="1225" y="76" class="tag" text-anchor="middle">SECURITY LAB</text>
-
-<!-- The diamond links -->
-<path d="M330 324 L515 208" class="link"/>
-<path d="M330 370 L515 520" class="link"/>
-<path d="M760 208 L950 324" class="link"/>
-<path d="M760 520 L950 370" class="link"/>
-
-<!-- Auth labels -->
-<g><rect x="349" y="227" width="150" height="58" rx="11" fill="#eef6f9" stroke="#c9dce5"/>
-<text x="424" y="248" class="label" text-anchor="middle">VLAN 12 · eth1.12</text><text x="424" y="268" class="ip" text-anchor="middle">10.0.12.0/30</text></g>
-<g><rect x="348" y="411" width="150" height="58" rx="11" fill="#fff5e9" stroke="#efcfaa"/>
-<text x="423" y="432" class="label" text-anchor="middle">VLAN 13 · eth1.13</text><text x="423" y="452" class="ip" text-anchor="middle">10.0.13.0/30</text></g>
-<g><rect x="776" y="227" width="150" height="58" rx="11" fill="#eef6f9" stroke="#c9dce5"/>
-<text x="851" y="248" class="label" text-anchor="middle">VLAN 24 · eth1.24</text><text x="851" y="268" class="ip" text-anchor="middle">10.0.24.0/30</text></g>
-<g><rect x="777" y="411" width="150" height="58" rx="11" fill="#eef6f9" stroke="#c9dce5"/>
-<text x="852" y="432" class="label" text-anchor="middle">VLAN 34 · eth1.34</text><text x="852" y="452" class="ip" text-anchor="middle">10.0.34.0/30</text></g>
-
-<!-- Routers -->
-<g filter="url(#shadow)">
- <rect x="95" y="288" width="235" height="125" rx="20" fill="url(#card)" stroke="#9db8c9" stroke-width="2"/>
- <rect x="515" y="145" width="245" height="125" rx="20" fill="url(#card)" stroke="#9db8c9" stroke-width="2"/>
- <rect x="515" y="457" width="245" height="125" rx="20" fill="url(#card)" stroke="#9db8c9" stroke-width="2"/>
- <rect x="950" y="288" width="235" height="125" rx="20" fill="url(#card)" stroke="#9db8c9" stroke-width="2"/>
-</g>
-<g>
- <circle cx="126" cy="321" r="11" fill="#2d7794"/><text x="154" y="329" class="router">R1</text><text x="116" y="363" class="rid">RID 10.1.1.1</text><text x="116" y="389" class="loop">Loopback 10.1.1.1/32</text>
- <circle cx="548" cy="178" r="11" fill="#2d7794"/><text x="576" y="186" class="router">R2</text><text x="536" y="220" class="rid">RID 10.1.1.2</text><text x="536" y="246" class="loop">Loopback 10.1.1.2/32</text>
- <circle cx="548" cy="490" r="11" fill="#2d7794"/><text x="576" y="498" class="router">R3</text><text x="536" y="532" class="rid">RID 10.1.1.3</text><text x="536" y="558" class="loop">Loopback 10.1.1.3/32</text>
- <circle cx="982" cy="321" r="11" fill="#2d7794"/><text x="1010" y="329" class="router">R4</text><text x="971" y="363" class="rid">RID 10.1.1.4</text><text x="971" y="389" class="loop">Loopback 10.1.1.4/32</text>
-</g>
-
-<!-- Policy panel -->
-<rect x="96" y="630" width="1205" height="192" rx="19" fill="#f7fafc" stroke="#d6e3ec" stroke-width="1.5"/>
-<text x="128" y="669" class="panelhead">Authentication design</text>
-<rect x="128" y="691" width="235" height="36" rx="18" fill="#e5f2f6" stroke="#c5dfe7"/><text x="245" y="714" class="label" text-anchor="middle">OSPFv2 MD5</text>
-<rect x="385" y="691" width="255" height="36" rx="18" fill="#e5f2f6" stroke="#c5dfe7"/><text x="512" y="714" class="label" text-anchor="middle">Per-link key + key ID</text>
-<rect x="662" y="691" width="263" height="36" rx="18" fill="#e5f2f6" stroke="#c5dfe7"/><text x="794" y="714" class="label" text-anchor="middle">Both endpoints must match</text>
-<rect x="947" y="691" width="317" height="36" rx="18" fill="#fff0dc" stroke="#eed1a9"/><text x="1105" y="714" class="label" text-anchor="middle">Fault injection: R1–R3 key ID</text>
-<text x="129" y="761" class="body">Core objective: secure all four links, create one controlled authentication mismatch, prove route impact, repair it, and restore baseline.</text>
-<text x="129" y="788" class="body">Optional extension: planned MD5 key rollover on R1–R2 · cRPD control-plane lab · no changes to br-univ / universal YAML</text>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#card"
+       id="linearGradient38"
+       x1="68.810631"
+       y1="392.06152"
+       x2="68.810631"
+       y2="565.55212"
+       gradientTransform="scale(1.366068,0.73202799)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#card"
+       id="linearGradient39"
+       x1="368.56705"
+       y1="200.82098"
+       x2="368.56705"
+       y2="377.93396"
+       gradientTransform="scale(1.3945902,0.71705651)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#card"
+       id="linearGradient40"
+       x1="368.56705"
+       y1="635.93317"
+       x2="368.56705"
+       y2="813.04608"
+       gradientTransform="scale(1.3945902,0.71705651)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#card"
+       id="linearGradient41"
+       x1="694.69458"
+       y1="392.06152"
+       x2="694.69458"
+       y2="565.55212"
+       gradientTransform="matrix(1.0166416,0,0,0.73362535,242.864,-0.76483662)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <rect
+     x="10.137748"
+     y="7.2623496"
+     width="1091.4657"
+     height="559.11749"
+     rx="19.375134"
+     fill="#ffffff"
+     stroke="#d8e3eb"
+     stroke-width="1.09179"
+     id="rect5" />
+  <text
+     x="16.555912"
+     y="60.466454"
+     class="title"
+     id="text5"
+     style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:32px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">LAB-014 · OSPF Authentication &amp; Key Rotation</text>
+  <text
+     x="18.555912"
+     y="92.466454"
+     class="subtitle"
+     id="text6"
+     style="font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:16px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">Juniper cRPD · OSPFv2 · Area 0 · Controlled authentication fault and recovery</text>
+  <rect
+     x="817.30029"
+     y="54.156548"
+     width="190"
+     height="38"
+     rx="19"
+     fill="#214d68"
+     id="rect6" />
+  <text
+     x="913.01917"
+     y="78.156548"
+     class="tag"
+     text-anchor="middle"
+     id="text7"
+     style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:12px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">SECURITY LAB</text>
+  <!-- The diamond links -->
+  <path
+     d="m 282.55591,307.46645 185,-116"
+     class="link"
+     id="path7" />
+  <path
+     d="m 282.55591,353.46645 185,150"
+     class="link"
+     id="path8" />
+  <path
+     d="m 712.55591,191.46645 190,116"
+     class="link"
+     id="path9" />
+  <path
+     d="m 712.55591,503.46645 190,-150"
+     class="link"
+     id="path10" />
+  <!-- Auth labels -->
+  <g
+     id="g11"
+     transform="translate(-47.444089,-16.533546)">
+    <rect
+       x="349"
+       y="227"
+       width="150"
+       height="58"
+       rx="11"
+       fill="#eef6f9"
+       stroke="#c9dce5"
+       id="rect10" />
+    <text
+       x="424"
+       y="248"
+       class="label"
+       text-anchor="middle"
+       id="text10"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:15px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">VLAN 12 · eth1.12</text>
+    <text
+       x="424"
+       y="268"
+       class="ip"
+       text-anchor="middle"
+       id="text11"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">10.0.12.0/30</text>
+  </g>
+  <g
+     id="g13"
+     transform="translate(-47.444089,-16.533546)">
+    <rect
+       x="348"
+       y="411"
+       width="150"
+       height="58"
+       rx="11"
+       fill="#fff5e9"
+       stroke="#efcfaa"
+       id="rect11" />
+    <text
+       x="423"
+       y="432"
+       class="label"
+       text-anchor="middle"
+       id="text12"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:15px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">VLAN 13 · eth1.13</text>
+    <text
+       x="423"
+       y="452"
+       class="ip"
+       text-anchor="middle"
+       id="text13"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">10.0.13.0/30</text>
+  </g>
+  <g
+     id="g15"
+     transform="translate(-47.444089,-16.533546)">
+    <rect
+       x="776"
+       y="227"
+       width="150"
+       height="58"
+       rx="11"
+       fill="#eef6f9"
+       stroke="#c9dce5"
+       id="rect13" />
+    <text
+       x="851"
+       y="248"
+       class="label"
+       text-anchor="middle"
+       id="text14"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:15px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">VLAN 24 · eth1.24</text>
+    <text
+       x="851"
+       y="268"
+       class="ip"
+       text-anchor="middle"
+       id="text15"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">10.0.24.0/30</text>
+  </g>
+  <g
+     id="g17"
+     transform="translate(-47.444089,-16.533546)">
+    <rect
+       x="777"
+       y="411"
+       width="150"
+       height="58"
+       rx="11"
+       fill="#eef6f9"
+       stroke="#c9dce5"
+       id="rect15" />
+    <text
+       x="852"
+       y="432"
+       class="label"
+       text-anchor="middle"
+       id="text16"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:15px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">VLAN 34 · eth1.34</text>
+    <text
+       x="852"
+       y="452"
+       class="ip"
+       text-anchor="middle"
+       id="text17"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13px;line-height:normal;font-family:Inter, 'DejaVu Sans', sans-serif">10.0.34.0/30</text>
+  </g>
+  <!-- Routers -->
+  <g
+     filter="url(#shadow)"
+     id="g20"
+     transform="translate(-47.444089,-16.533546)">
+    <rect
+       x="95"
+       y="288"
+       width="235"
+       height="125"
+       rx="20"
+       fill="url(#card)"
+       stroke="#9db8c9"
+       stroke-width="2"
+       id="rect17"
+       style="fill:url(#linearGradient38)" />
+    <rect
+       x="515"
+       y="145"
+       width="245"
+       height="125"
+       rx="20"
+       fill="url(#card)"
+       stroke="#9db8c9"
+       stroke-width="2"
+       id="rect18"
+       style="fill:url(#linearGradient39)" />
+    <rect
+       x="515"
+       y="457"
+       width="245"
+       height="125"
+       rx="20"
+       fill="url(#card)"
+       stroke="#9db8c9"
+       stroke-width="2"
+       id="rect19"
+       style="fill:url(#linearGradient40)" />
+    <rect
+       x="949.86359"
+       y="287.86362"
+       width="174.88937"
+       height="125.27277"
+       rx="14.884203"
+       fill="url(#card)"
+       stroke="#9db8c9"
+       stroke-width="1.72723"
+       id="rect20"
+       style="fill:url(#linearGradient41)" />
+  </g>
+  <g
+     id="g31"
+     transform="translate(-47.444089,-16.533546)">
+    <circle
+       cx="126"
+       cy="321"
+       r="11"
+       fill="#2d7794"
+       id="circle20" />
+    <text
+       x="154"
+       y="329"
+       class="router"
+       id="text20"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:24px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R1</text>
+    <text
+       x="116"
+       y="363"
+       class="rid"
+       id="text21"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:14px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">RID 1.1.1.1</text>
+    <text
+       x="116"
+       y="389"
+       class="loop"
+       id="text22"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Loopback 1.1.1.1/32</text>
+    <circle
+       cx="548"
+       cy="178"
+       r="11"
+       fill="#2d7794"
+       id="circle22" />
+    <text
+       x="576"
+       y="186"
+       class="router"
+       id="text23"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:24px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R2</text>
+    <text
+       x="536"
+       y="220"
+       class="rid"
+       id="text24"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:14px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">RID 2.2.2.2</text>
+    <text
+       x="536"
+       y="246"
+       class="loop"
+       id="text25"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Loopback 2.2.2.2/32</text>
+    <circle
+       cx="548"
+       cy="490"
+       r="11"
+       fill="#2d7794"
+       id="circle25" />
+    <text
+       x="576"
+       y="498"
+       class="router"
+       id="text26"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:24px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R3</text>
+    <text
+       x="536"
+       y="532"
+       class="rid"
+       id="text27"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:14px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">RID 3.3.3.3</text>
+    <text
+       x="536"
+       y="558"
+       class="loop"
+       id="text28"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">Loopback 3.3.3.3/32</text>
+    <circle
+       cx="982"
+       cy="321"
+       r="11"
+       fill="#2d7794"
+       id="circle28" />
+    <text
+       x="1010"
+       y="329"
+       class="router"
+       id="text29"
+       style="font-style:normal;font-variant:normal;font-weight:700;font-stretch:normal;font-size:24px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">R4</text>
+    <text
+       x="971"
+       y="363"
+       class="rid"
+       id="text30"
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:14px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#526a7c">RID 4.4.4.4</text>
+    <text
+       x="971"
+       y="389"
+       class="loop"
+       id="text31"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13px;line-height:normal;font-family:Consolas;-inkscape-font-specification:'Consolas, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#1c6a72">Loopback 4.4.4.4/32</text>
+  </g>
+  <!-- Policy panel -->
 </svg>
