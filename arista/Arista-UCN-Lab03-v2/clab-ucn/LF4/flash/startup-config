@@ -1,0 +1,40 @@
+! Startup-config last modified at Sat Dec 12 09:49:51 2026 by root
+! device: LF4 (cEOSLab, EOS-4.35.0F-44178984.4350F (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$tgtMe27t5OAh4xWu$sp/OmTBTxnSNlmff2/SolmsOJJdLD1UpLlA5Edh6PQq9nN9aUWD0j1GDZ.P6qHZpheryk9gEYBxX706nxQs4f0
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname LF4
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+interface Ethernet1
+   shutdown
+!
+interface Ethernet2
+   shutdown
+!
+interface Ethernet3
+   shutdown
+!
+interface Ethernet4
+   shutdown
+!
+interface Management0
+   ip address 172.20.20.9/24
+   ipv6 address 3fff:172:20:20::9/64
+!
+no ip routing
+!
+end

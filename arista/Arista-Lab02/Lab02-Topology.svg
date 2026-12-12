@@ -1,0 +1,293 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc" version="1.1">
+  <title id="title">Lab 02 — L3 Leaf-Spine: eBGP Underlay &amp; ECMP</title>
+  <desc id="desc">Topologi fisik sesuai master dan ucn.clab.yml: 10 node, 16 kabel. Delapan link routed /31 membentuk delapan sesi eBGP. SP1/SP2 AS 65000, leaf AS 65101–65104. Delapan kabel lainnya dicadangkan (shutdown). Diagram menunjukkan target checkpoint eBGP sehat, bukan status runtime.</desc>
+  <g font-family="Consolas, 'DejaVu Sans Mono', monospace">
+    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1920" height="118" rx="0" fill="#F5F8F9"/>
+    <path d="M0,118 L1920,118" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="57" y="39" fill="#425D6A" font-size="18" font-weight="bold" text-anchor="start" letter-spacing="1">ARISTA UCN  /  CONTAINERLAB</text>
+    <text x="55" y="89" fill="#112F3D" font-size="37" font-weight="bold" text-anchor="start">Lab 02 — L3 Leaf-Spine: eBGP / ECMP</text>
+    <path d="M1024,41 L1067,41" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1085" y="47" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">SP1 · eBGP underlay</text>
+    <path d="M1454,41 L1497,41" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1515" y="47" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">SP2 · eBGP underlay</text>
+    <path d="M1024,82 L1067,82" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+    <text x="1085" y="88" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">Cadangan (shutdown)</text>
+    <text x="1515" y="88" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">8 sesi eBGP · ECMP 2</text>
+    <text x="47" y="199" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">SPINE</text>
+    <text x="47" y="543" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">LEAF</text>
+    <text x="47" y="833" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">HOST</text>
+    <g id="cables">
+      <g id="link-LF4-eth3--H3-eth1" data-from="LF4:eth3" data-to="H3:eth1" data-role="spare">
+        <title>LF4:eth3 ↔ H3:eth1</title>
+        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF3-eth4--H3-eth2" data-from="LF3:eth4" data-to="H3:eth2" data-role="spare">
+        <title>LF3:eth4 ↔ H3:eth2</title>
+        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF4-eth4--EXT1-eth1" data-from="LF4:eth4" data-to="EXT1:eth1" data-role="spare">
+        <title>LF4:eth4 ↔ EXT1:eth1</title>
+        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF1-eth3--LF2-eth3" data-from="LF1:eth3" data-to="LF2:eth3" data-role="spare">
+        <title>LF1:eth3 ↔ LF2:eth3</title>
+        <path d="M 372 542 H 614" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 372 542 H 614" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF1-eth4--LF2-eth4" data-from="LF1:eth4" data-to="LF2:eth4" data-role="spare">
+        <title>LF1:eth4 ↔ LF2:eth4</title>
+        <path d="M 372 567 H 614" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 372 567 H 614" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF1-eth5--H1-eth1" data-from="LF1:eth5" data-to="H1:eth1" data-role="spare">
+        <title>LF1:eth5 ↔ H1:eth1</title>
+        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF2-eth5--H1-eth2" data-from="LF2:eth5" data-to="H1:eth2" data-role="spare">
+        <title>LF2:eth5 ↔ H1:eth2</title>
+        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF3-eth3--H2-eth1" data-from="LF3:eth3" data-to="H2:eth1" data-role="spare">
+        <title>LF3:eth3 ↔ H2:eth1</title>
+        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+    <g id="link-SP1-eth1--LF1-eth1" data-from="SP1:eth1" data-to="LF1:eth1" data-role="routed-sp1">
+        <title>SP1:eth1 ↔ LF1:eth1</title>
+        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP1-eth2--LF2-eth1" data-from="SP1:eth2" data-to="LF2:eth1" data-role="routed-sp1">
+        <title>SP1:eth2 ↔ LF2:eth1</title>
+        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP1-eth3--LF3-eth1" data-from="SP1:eth3" data-to="LF3:eth1" data-role="routed-sp1">
+        <title>SP1:eth3 ↔ LF3:eth1</title>
+        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP1-eth4--LF4-eth1" data-from="SP1:eth4" data-to="LF4:eth1" data-role="routed-sp1">
+        <title>SP1:eth4 ↔ LF4:eth1</title>
+        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth1--LF1-eth2" data-from="SP2:eth1" data-to="LF1:eth2" data-role="routed-sp2">
+        <title>SP2:eth1 ↔ LF1:eth2</title>
+        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth4--LF4-eth2" data-from="SP2:eth4" data-to="LF4:eth2" data-role="routed-sp2">
+        <title>SP2:eth4 ↔ LF4:eth2</title>
+        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth2--LF2-eth2" data-from="SP2:eth2" data-to="LF2:eth2" data-role="routed-sp2">
+        <title>SP2:eth2 ↔ LF2:eth2</title>
+        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth3--LF3-eth2" data-from="SP2:eth3" data-to="LF3:eth2" data-role="routed-sp2">
+        <title>SP2:eth3 ↔ LF3:eth2</title>
+        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      </g>
+    <g id="nodes">
+      <g id="node-SP1" data-node="SP1">
+        <rect x="361.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5"/>
+        <rect x="360.0" y="147" width="320" height="101" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M363,209 L677,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M446,215 L446,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M520,215 L520,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M594,215 L594,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="450" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-50,0)"/>
+        <path d="M459,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <path d="M487,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <text x="513" y="189" fill="#112F3D" font-size="27" font-weight="bold" text-anchor="start" transform="translate(-50,0)">SP1</text>
+        <text x="409" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth1">Et1</text>
+        <rect x="403" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="483" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth2">Et2</text>
+        <rect x="477" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="557" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth3">Et3</text>
+        <rect x="551" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="631" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth4">Et4</text>
+        <rect x="625" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+      <text x="530.0" y="176" fill="#112F3D" font-size="18" font-weight="bold" text-anchor="start">AS 65000</text><text x="530.0" y="196" fill="#425D6A" font-size="15" font-weight="normal" text-anchor="start">10.255.0.101/32</text></g>
+      <g id="node-SP2" data-node="SP2">
+        <rect x="1179.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5"/>
+        <rect x="1178.0" y="147" width="320" height="101" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M1181,209 L1495,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1264,215 L1264,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1338,215 L1338,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1412,215 L1412,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1268" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-50,0)"/>
+        <path d="M1277,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <path d="M1305,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <text x="1331" y="189" fill="#112F3D" font-size="27" font-weight="bold" text-anchor="start" transform="translate(-50,0)">SP2</text>
+        <text x="1227" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth1">Et1</text>
+        <rect x="1221" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="1301" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth2">Et2</text>
+        <rect x="1295" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="1375" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth3">Et3</text>
+        <rect x="1369" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="1449" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth4">Et4</text>
+        <rect x="1443" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+      <text x="1348.0" y="176" fill="#112F3D" font-size="18" font-weight="bold" text-anchor="start">AS 65000</text><text x="1348.0" y="196" fill="#425D6A" font-size="15" font-weight="normal" text-anchor="start">10.255.0.102/32</text></g>
+      <g id="node-LF1" data-node="LF1">
+        <rect x="141.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="140.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M143,526 L369,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M143,574 L369,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M256,498 L256,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="188" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M197,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M225,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="251" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF1</text>
+        <text x="197" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth1">Et1</text>
+        <rect x="191" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="315" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth2">Et2</text>
+        <rect x="309" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="404" y="533" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth3">Et3</text>
+        <rect x="369" y="536.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="404" y="590" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth4">Et4</text>
+        <rect x="369" y="561.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="256" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth5">Et5</text>
+        <rect x="250" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="259.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65101</text><text x="259.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.1/32</text></g>
+      <g id="node-LF2" data-node="LF2">
+        <rect x="615.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="614.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M617,526 L843,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M617,574 L843,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M730,498 L730,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="662" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M671,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M699,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="725" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF2</text>
+        <text x="671" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth1">Et1</text>
+        <rect x="665" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="789" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth2">Et2</text>
+        <rect x="783" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="582" y="533" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth3">Et3</text>
+        <rect x="611" y="536.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="582" y="590" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth4">Et4</text>
+        <rect x="611" y="561.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="730" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth5">Et5</text>
+        <rect x="724" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="733.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65102</text><text x="733.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.2/32</text></g>
+      <g id="node-LF3" data-node="LF3">
+        <rect x="1061.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="1060.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M1063,526 L1289,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1063,574 L1289,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1176,498 L1176,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1108" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M1117,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M1145,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="1171" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF3</text>
+        <text x="1117" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth1">Et1</text>
+        <rect x="1111" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="1235" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth2">Et2</text>
+        <rect x="1229" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <path d="M1176,580 L1176,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1117" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth3">Et3</text>
+        <rect x="1111" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="1235" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth4">Et4</text>
+        <rect x="1229" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="1179.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65103</text><text x="1179.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.3/32</text></g>
+      <g id="node-LF4" data-node="LF4">
+        <rect x="1515.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="1514.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M1517,526 L1743,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1517,574 L1743,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1630,498 L1630,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1562" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M1571,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M1599,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="1625" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF4</text>
+        <text x="1571" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth1">Et1</text>
+        <rect x="1565" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="1689" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth2">Et2</text>
+        <rect x="1683" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <path d="M1630,580 L1630,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1571" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth3">Et3</text>
+        <rect x="1565" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="1689" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth4">Et4</text>
+        <rect x="1683" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="1633.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65104</text><text x="1633.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.4/32</text></g>
+      <g id="node-H1" data-node="H1">
+        <rect x="378.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="377.0" y="781" width="232" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M380,816 L606,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M493,786 L493,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="435" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H1:eth1">eth1</text>
+        <rect x="429" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="551" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H1:eth2">eth2</text>
+        <rect x="545" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="437" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M442,839 L462,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M442,849 L462,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="846" r="1.45" fill="#657D89"/>
+        <text x="487" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">H1</text>
+      </g>
+      <g id="node-H2" data-node="H2">
+        <rect x="979.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="978.0" y="781" width="198" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M981,816 L1173,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1077" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H2:eth1">eth1</text>
+        <rect x="1071" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="1021" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M1026,839 L1046,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1029" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M1026,849 L1046,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1029" cy="846" r="1.45" fill="#657D89"/>
+        <text x="1071" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">H2</text>
+      </g>
+      <g id="node-H3" data-node="H3">
+        <rect x="1288.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="1287.0" y="781" width="232" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M1290,816 L1516,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1403,786 L1403,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1461" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H3:eth1">eth1</text>
+        <rect x="1455" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="1345" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H3:eth2">eth2</text>
+        <rect x="1339" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="1347" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M1352,839 L1372,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1355" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M1352,849 L1372,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1355" cy="846" r="1.45" fill="#657D89"/>
+        <text x="1397" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">H3</text>
+      </g>
+      <g id="node-EXT1" data-node="EXT1">
+        <rect x="1640.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="1639.0" y="781" width="198" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M1642,816 L1834,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1738" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="EXT1:eth1">eth1</text>
+        <rect x="1732" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="1682" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M1687,839 L1707,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1690" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M1687,849 L1707,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1690" cy="846" r="1.45" fill="#657D89"/>
+        <text x="1732" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">EXT1</text>
+      </g>
+    </g>
+    <g id="annotations"><text x="493" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="1077" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="1403" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="1738" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="960" y="946" fill="#425D6A" font-size="20" font-weight="normal" text-anchor="middle">Underlay only · host &amp; MLAG links shutdown · SP endpoint even / LF endpoint odd</text></g><rect x="0" y="974" width="1920" height="106" rx="0" fill="#F5F8F9"/>
+    <path d="M0,974 L1920,974" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="57" y="1009" fill="#425D6A" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="0.7">SP1  /  SUBNET LINK /31  (LF1 → LF4)</text>
+    <text x="57" y="1049" fill="#112F3D" font-size="22" font-weight="normal" text-anchor="start">10.0.1.0/31   10.0.1.2/31   10.0.1.4/31   10.0.1.6/31</text>
+    <path d="M911,997 L911,1054" fill="none" stroke="#CCD8DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="951" y="1009" fill="#425D6A" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="0.7">SP2  /  SUBNET LINK /31  (LF1 → LF4)</text>
+    <text x="951" y="1049" fill="#112F3D" font-size="22" font-weight="normal" text-anchor="start">10.0.2.0/31   10.0.2.2/31   10.0.2.4/31   10.0.2.6/31</text>
+  </g>
+</svg>

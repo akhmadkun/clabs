@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arista UCN | Lab 02 Solution Guide</title><style>
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#162535;--muted:#53667a;--line:#dbe3ec;--nav:#122237;--navink:#dce7f5;--accent:#126b83;--taskbg:#fff6e4;--taskline:#bb7919;--solbg:#f0f6fd;--solline:#3476ba;--verifybg:#f2f2fa;--verifyline:#7864ab;--expectbg:#eaf7ef;--expectline:#28815d;--notebg:#f3f5f8;--restorebg:#fdf2ee;--restoreline:#a45b46;--code:#142236;--codeink:#e6edf6;--node:#eaf2f9;--nodestroke:#8da6c1;--shadow:0 3px 12px #1d344509}
+html[data-theme=dark]{color-scheme:dark;--bg:#101820;--card:#18232f;--ink:#e6edf4;--muted:#a8b8c9;--line:#354455;--nav:#0b1421;--navink:#dce7f5;--accent:#7cd1e2;--taskbg:#30281c;--taskline:#dfad53;--solbg:#182e42;--solline:#78afe9;--verifybg:#29273a;--verifyline:#b6a1ee;--expectbg:#17352b;--expectline:#68c89f;--notebg:#222e3b;--restorebg:#362722;--restoreline:#e3a18b;--code:#0c1623;--codeink:#e6edf6;--node:#253d52;--nodestroke:#80a5c4;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.62}a{color:var(--accent);text-underline-offset:3px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4ba8d4;outline-offset:3px}.shell{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav);color:var(--navink);padding:26px 18px 20px}.brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-weight:750;font-size:15px;letter-spacing:.09em}.brand small{display:block;font-size:11px;color:#99aec7;letter-spacing:.04em;font-weight:500}.logo{width:39px;height:39px;display:grid;place-items:center;border:1px solid #76b6c5;border-radius:10px;color:#a4e2ed;font-size:23px}.progress{margin:26px 0 20px;padding:12px;background:#ffffff0c;border:1px solid #ffffff16;border-radius:9px;font-size:12px}.progress>div:first-child{display:flex;justify-content:space-between}.track{height:6px;background:#ffffff20;border-radius:10px;margin-top:8px;overflow:hidden}#progress-bar{height:100%;width:0;background:#64d5b2;transition:width .2s}nav a{display:block;text-decoration:none;color:#becde0;padding:5px 9px;border-radius:6px;line-height:1.45;font-size:12px}nav a:hover,nav a.active{background:#ffffff13;color:white}nav .nav-phase{color:#fff;font-weight:700;font-size:13px;margin-top:14px}nav .nav-phase span{color:#81c7d6;margin-right:8px}nav .nav-task{padding-left:18px;display:flex;align-items:center;gap:7px}.nav-dot{width:7px;height:7px;border-radius:50%;border:1px solid #8a9eb6;flex:none}.nav-dot.done{background:#64d5b2;border-color:#64d5b2}.nav-overview{margin-top:10px;font-weight:650}.sidebar-bottom{display:flex;flex-wrap:wrap;gap:6px;margin-top:23px}.sidebar-bottom button{border:1px solid #ffffff30;border-radius:6px;color:#dce7f5;background:transparent;padding:6px 9px;font-size:11px}.sidebar-bottom button:hover{background:#ffffff18}main{width:100%;max-width:1120px;margin:auto;padding:34px 46px 64px;min-width:0}.hero{border-radius:14px;background:linear-gradient(125deg,#102d49,#164b66 70%,#14697a);color:#fff;padding:33px 36px 30px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-70px;top:-95px;width:300px;height:300px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.hero .eyebrow{color:#b3e4ef}h1,h2,h3{line-height:1.22;margin:0;font-weight:750;letter-spacing:-.025em}h1{font-size:clamp(28px,3.7vw,43px);margin:10px 0 12px;max-width:680px}h2{font-size:26px}h3{font-size:20px}.hero p{color:#dbedf5;max-width:680px;margin:0}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}.meta span{font-size:12px;border:1px solid #ffffff35;border-radius:6px;padding:4px 9px;background:#ffffff08}.legend{display:flex;flex-wrap:wrap;gap:14px;margin:17px 0 28px;font-size:12px;color:var(--muted)}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}.overview{padding:25px 28px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:32px;box-shadow:var(--shadow)}.overview h2{margin:4px 0 12px}.overview h3{margin:26px 0 10px}.diagram{padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:18px 0}.diagram svg{width:100%;height:auto;display:block;max-height:300px}.node{fill:var(--node);stroke:var(--nodestroke)}.svg-label{fill:var(--ink)}.svg-sub{fill:var(--muted)}.diagram-caption{text-align:center;color:var(--muted);font-size:12px}.table-wrap{overflow-x:auto;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{background:var(--bg);font-weight:700;color:var(--muted)}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}.phase{margin-top:40px}.phase-title{display:flex;gap:15px;align-items:flex-start;margin:0 0 19px}.phase-index{background:var(--nav);color:white;border-radius:9px;display:grid;place-items:center;flex:none;width:49px;height:49px;font-size:22px;font-weight:700}.phase-title p{color:var(--muted);margin:6px 0 0;font-size:14px}.phase-title .eyebrow{margin-bottom:3px}.task-card{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:24px;padding:23px;box-shadow:var(--shadow);scroll-margin-top:16px}.task-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}.task-num{border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--accent);font-size:20px;font-weight:750;line-height:1}.task-head>div{flex:1}.task-head .eyebrow{font-size:10px;margin-bottom:4px}.complete{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer}.complete input{accent-color:#248261;width:17px;height:17px}.task-card.completed .task-num{background:var(--expectbg);border-color:var(--expectline)}.panel{border-radius:7px;border-left:4px solid var(--stripe);background:var(--panelbg);padding:15px 18px;margin:12px 0}.panel.task{--stripe:var(--taskline);--panelbg:var(--taskbg)}.panel.solution{--stripe:var(--solline);--panelbg:var(--solbg)}.panel.verify{--stripe:var(--verifyline);--panelbg:var(--verifybg)}.panel.expected{--stripe:var(--expectline);--panelbg:var(--expectbg)}.panel.restore{--stripe:var(--restoreline);--panelbg:var(--restorebg)}.panel.note{--stripe:#8394a6;--panelbg:var(--notebg)}.panel-label{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--stripe);margin-bottom:7px}.panel p{margin:7px 0 12px}.panel>:last-child{margin-bottom:0}p{margin:10px 0 14px}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}p code,td code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}.code{margin:12px 0 16px;background:var(--code);border-radius:8px;overflow:hidden;color:var(--codeink);border:1px solid #33465b}.codebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-bottom:1px solid #ffffff18;background:#ffffff07;color:#b9d3e9;font-size:11px;letter-spacing:.035em;font-weight:650}.copy{border:1px solid #ffffff35;color:#e9f2ff;background:transparent;border-radius:5px;padding:3px 9px;font-size:11px}.copy:hover{background:#ffffff15}pre{margin:0;padding:14px 16px;overflow-x:auto;line-height:1.55;tab-size:3;font-size:13px}pre code{font-size:inherit;color:inherit;white-space:pre}.notes-label{display:block;font-weight:700;margin-top:18px}textarea{display:block;width:100%;min-height:100px;margin:8px 0;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;resize:vertical}.small{font-size:12px;color:var(--muted)}footer{font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:900px){.shell{grid-template-columns:220px minmax(0,1fr)}.sidebar{padding:20px 12px}main{padding:24px 20px}.hero{padding:26px}.task-card{padding:17px}.panel{padding:12px 13px}.overview{padding:20px}}
+@media(max-width:660px){.shell{display:block}.sidebar{height:auto;position:static;padding:18px}.sidebar nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}.sidebar nav .nav-task{padding-left:8px}.sidebar nav .nav-phase{grid-column:1/-1}.progress{margin:15px 0 8px}.sidebar-bottom{margin-top:12px}main{padding:16px 12px}.hero{padding:24px 19px}.task-card{padding:13px}.task-head{gap:8px}.task-head h3{font-size:17px}.panel{padding:10px 12px}.overview{padding:17px}.diagram{padding:4px}.phase-title h2{font-size:22px}}
+@media print{html{color-scheme:light!important}body{background:white;color:#111;font-size:11pt}.shell{display:block}.sidebar,.copy,.complete,.legend,textarea,.notes-label,.small{display:none!important}main{max-width:none;padding:0}.hero{background:white!important;color:#111!important;padding:10px 0 20px;border-bottom:2px solid #222;border-radius:0}.hero p,.hero .eyebrow{color:#333}.hero:after{display:none}.meta span{border-color:#aaa}.phase-title{break-after:avoid}.task-card,.overview{background:white;border:1px solid #ccc;box-shadow:none}.task-head,.panel-label,.codebar{break-after:avoid}.panel{background:white!important;color:#111!important}.code{background:#f5f6f8!important;color:#111!important;border-color:#aaa;break-inside:avoid}.codebar{color:#333;background:#eee;border-color:#aaa}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}pre code{white-space:pre-wrap}.diagram{background:white}.node{fill:white;stroke:#888}.svg-label,.svg-sub{fill:#333}a{color:#111}footer{color:#333}}
+</style></head><body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="logo">A</span><span>ARISTA LABS<small>UCN · Solution series</small></span></a><div class="progress"><div><span>Lab progress</span><strong id="progress-text">0 / 11</strong></div><div class="track"><div id="progress-bar"></div></div></div><nav><a class="nav-overview" href="#overview">Topology & addressing</a><a class="nav-phase" href="#phase1"><span>01</span>Layer 3 underlay &amp; eBGP</a><a class="nav-task" href="#t1"><span class="nav-dot" data-dot="1"></span>01 &nbsp;Deploy clean baseline</a><a class="nav-task" href="#t2"><span class="nav-dot" data-dot="2"></span>02 &nbsp;Build routed interfaces &amp; loopbacks</a><a class="nav-task" href="#t3"><span class="nav-dot" data-dot="3"></span>03 &nbsp;Form eBGP adjacencies</a><a class="nav-task" href="#t4"><span class="nav-dot" data-dot="4"></span>04 &nbsp;Enable ECMP on fabric</a><a class="nav-phase" href="#phase2"><span>02</span>Control plane &amp; data plane</a><a class="nav-task" href="#t5"><span class="nav-dot" data-dot="5"></span>05 &nbsp;Trace prefix through control plane</a><a class="nav-task" href="#t6"><span class="nav-dot" data-dot="6"></span>06 &nbsp;Prove bidirectional loopback reachability</a><a class="nav-task" href="#t7"><span class="nav-dot" data-dot="7"></span>07 &nbsp;Save healthy eBGP checkpoint</a><a class="nav-phase" href="#phase3"><span>03</span>Break/fix &amp; recovery</a><a class="nav-task" href="#t8"><span class="nav-dot" data-dot="8"></span>08 &nbsp;Fault A — filter one /32 on SP1</a><a class="nav-task" href="#t9"><span class="nav-dot" data-dot="9"></span>09 &nbsp;Troubleshoot missing ECMP &amp; restore</a><a class="nav-task" href="#t10"><span class="nav-dot" data-dot="10"></span>10 &nbsp;Fault B — physical uplink loss</a><a class="nav-task" href="#t11"><span class="nav-dot" data-dot="11"></span>11 &nbsp;Closeout — reusable underlay</a><a class="nav-overview" href="#evidence">Evidence & troubleshooting</a></nav><div class="sidebar-bottom"><button id="theme">Switch theme</button><button id="print" onclick="window.print()">Print / PDF</button><button id="reset">Reset progress</button></div></aside><main><header class="hero" id="top"><div class="eyebrow">ARISTA UCN / LAB 02 / SOLUTION GUIDE</div><h1>Layer 3 Leaf-Spine<br>eBGP Underlay &amp; ECMP</h1><p>Bangun fabric routed /31, lacak jalur BGP menuju loopback, buktikan ECMP, lalu isolasi hilangnya satu prefix tanpa memutus sesi BGP.</p><div class="meta"><span>cEOS 4.35.0F</span><span>Containerlab · Kubuntu</span><span>3 phases</span><span>11 tasks</span></div></header><div class="legend"><span><i style="--c:var(--taskline)"></i>Task</span><span><i style="--c:var(--solline)"></i>Solution</span><span><i style="--c:var(--verifyline)"></i>Verification</span><span><i style="--c:var(--expectline)"></i>Expected result</span><span><i style="--c:var(--restoreline)"></i>Restore</span></div><section id="overview" class="overview"><div class="eyebrow">LAB REFERENCE</div><h2>Topologi &amp; addressing</h2><p>YAML asli dipertahankan byte-for-byte. Topologi 2 spine + 4 leaf, 4 Linux. Delapan uplink aktif sebagai routed port; delapan link lain dormant. Lab02 menggunakan baseline management-only terpisah dari Lab01.</p><div class="diagram"><svg style="max-height:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc" version="1.1">
+  <title id="title">Lab 02 — L3 Leaf-Spine: eBGP Underlay &amp; ECMP</title>
+  <desc id="desc">Topologi fisik sesuai master dan ucn.clab.yml: 10 node, 16 kabel. Delapan link routed /31 membentuk delapan sesi eBGP. SP1/SP2 AS 65000, leaf AS 65101–65104. Delapan kabel lainnya dicadangkan (shutdown). Diagram menunjukkan target checkpoint eBGP sehat, bukan status runtime.</desc>
+  <g font-family="Consolas, 'DejaVu Sans Mono', monospace">
+    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1920" height="118" rx="0" fill="#F5F8F9"/>
+    <path d="M0,118 L1920,118" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="57" y="39" fill="#425D6A" font-size="18" font-weight="bold" text-anchor="start" letter-spacing="1">ARISTA UCN  /  CONTAINERLAB</text>
+    <text x="55" y="89" fill="#112F3D" font-size="37" font-weight="bold" text-anchor="start">Lab 02 — L3 Leaf-Spine: eBGP / ECMP</text>
+    <path d="M1024,41 L1067,41" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1085" y="47" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">SP1 · eBGP underlay</text>
+    <path d="M1454,41 L1497,41" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1515" y="47" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">SP2 · eBGP underlay</text>
+    <path d="M1024,82 L1067,82" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+    <text x="1085" y="88" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">Cadangan (shutdown)</text>
+    <text x="1515" y="88" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">8 sesi eBGP · ECMP 2</text>
+    <text x="47" y="199" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">SPINE</text>
+    <text x="47" y="543" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">LEAF</text>
+    <text x="47" y="833" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">HOST</text>
+    <g id="cables">
+      <g id="link-LF4-eth3--H3-eth1" data-from="LF4:eth3" data-to="H3:eth1" data-role="spare">
+        <title>LF4:eth3 ↔ H3:eth1</title>
+        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF3-eth4--H3-eth2" data-from="LF3:eth4" data-to="H3:eth2" data-role="spare">
+        <title>LF3:eth4 ↔ H3:eth2</title>
+        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF4-eth4--EXT1-eth1" data-from="LF4:eth4" data-to="EXT1:eth1" data-role="spare">
+        <title>LF4:eth4 ↔ EXT1:eth1</title>
+        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF1-eth3--LF2-eth3" data-from="LF1:eth3" data-to="LF2:eth3" data-role="spare">
+        <title>LF1:eth3 ↔ LF2:eth3</title>
+        <path d="M 372 542 H 614" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 372 542 H 614" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF1-eth4--LF2-eth4" data-from="LF1:eth4" data-to="LF2:eth4" data-role="spare">
+        <title>LF1:eth4 ↔ LF2:eth4</title>
+        <path d="M 372 567 H 614" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 372 567 H 614" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF1-eth5--H1-eth1" data-from="LF1:eth5" data-to="H1:eth1" data-role="spare">
+        <title>LF1:eth5 ↔ H1:eth1</title>
+        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF2-eth5--H1-eth2" data-from="LF2:eth5" data-to="H1:eth2" data-role="spare">
+        <title>LF2:eth5 ↔ H1:eth2</title>
+        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+      <g id="link-LF3-eth3--H2-eth1" data-from="LF3:eth3" data-to="H2:eth1" data-role="spare">
+        <title>LF3:eth3 ↔ H2:eth1</title>
+        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+      </g>
+    <g id="link-SP1-eth1--LF1-eth1" data-from="SP1:eth1" data-to="LF1:eth1" data-role="routed-sp1">
+        <title>SP1:eth1 ↔ LF1:eth1</title>
+        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP1-eth2--LF2-eth1" data-from="SP1:eth2" data-to="LF2:eth1" data-role="routed-sp1">
+        <title>SP1:eth2 ↔ LF2:eth1</title>
+        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP1-eth3--LF3-eth1" data-from="SP1:eth3" data-to="LF3:eth1" data-role="routed-sp1">
+        <title>SP1:eth3 ↔ LF3:eth1</title>
+        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP1-eth4--LF4-eth1" data-from="SP1:eth4" data-to="LF4:eth1" data-role="routed-sp1">
+        <title>SP1:eth4 ↔ LF4:eth1</title>
+        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth1--LF1-eth2" data-from="SP2:eth1" data-to="LF1:eth2" data-role="routed-sp2">
+        <title>SP2:eth1 ↔ LF1:eth2</title>
+        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth4--LF4-eth2" data-from="SP2:eth4" data-to="LF4:eth2" data-role="routed-sp2">
+        <title>SP2:eth4 ↔ LF4:eth2</title>
+        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth2--LF2-eth2" data-from="SP2:eth2" data-to="LF2:eth2" data-role="routed-sp2">
+        <title>SP2:eth2 ↔ LF2:eth2</title>
+        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="link-SP2-eth3--LF3-eth2" data-from="SP2:eth3" data-to="LF3:eth2" data-role="routed-sp2">
+        <title>SP2:eth3 ↔ LF3:eth2</title>
+        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      </g>
+    <g id="nodes">
+      <g id="node-SP1" data-node="SP1">
+        <rect x="361.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5"/>
+        <rect x="360.0" y="147" width="320" height="101" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M363,209 L677,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M446,215 L446,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M520,215 L520,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M594,215 L594,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="450" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-50,0)"/>
+        <path d="M459,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <path d="M487,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <text x="513" y="189" fill="#112F3D" font-size="27" font-weight="bold" text-anchor="start" transform="translate(-50,0)">SP1</text>
+        <text x="409" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth1">Et1</text>
+        <rect x="403" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="483" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth2">Et2</text>
+        <rect x="477" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="557" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth3">Et3</text>
+        <rect x="551" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="631" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth4">Et4</text>
+        <rect x="625" y="245" width="12" height="6" rx="1.5" fill="#075FA3"/>
+      <text x="530.0" y="176" fill="#112F3D" font-size="18" font-weight="bold" text-anchor="start">AS 65000</text><text x="530.0" y="196" fill="#425D6A" font-size="15" font-weight="normal" text-anchor="start">10.255.0.101/32</text></g>
+      <g id="node-SP2" data-node="SP2">
+        <rect x="1179.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5"/>
+        <rect x="1178.0" y="147" width="320" height="101" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M1181,209 L1495,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1264,215 L1264,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1338,215 L1338,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1412,215 L1412,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1268" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-50,0)"/>
+        <path d="M1277,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <path d="M1305,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-50,0)"/>
+        <text x="1331" y="189" fill="#112F3D" font-size="27" font-weight="bold" text-anchor="start" transform="translate(-50,0)">SP2</text>
+        <text x="1227" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth1">Et1</text>
+        <rect x="1221" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="1301" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth2">Et2</text>
+        <rect x="1295" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="1375" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth3">Et3</text>
+        <rect x="1369" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="1449" y="236" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth4">Et4</text>
+        <rect x="1443" y="245" width="12" height="6" rx="1.5" fill="#007765"/>
+      <text x="1348.0" y="176" fill="#112F3D" font-size="18" font-weight="bold" text-anchor="start">AS 65000</text><text x="1348.0" y="196" fill="#425D6A" font-size="15" font-weight="normal" text-anchor="start">10.255.0.102/32</text></g>
+      <g id="node-LF1" data-node="LF1">
+        <rect x="141.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="140.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M143,526 L369,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M143,574 L369,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M256,498 L256,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="188" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M197,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M225,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="251" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF1</text>
+        <text x="197" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth1">Et1</text>
+        <rect x="191" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="315" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth2">Et2</text>
+        <rect x="309" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="404" y="533" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth3">Et3</text>
+        <rect x="369" y="536.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="404" y="590" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth4">Et4</text>
+        <rect x="369" y="561.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="256" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth5">Et5</text>
+        <rect x="250" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="259.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65101</text><text x="259.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.1/32</text></g>
+      <g id="node-LF2" data-node="LF2">
+        <rect x="615.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="614.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M617,526 L843,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M617,574 L843,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M730,498 L730,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="662" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M671,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M699,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="725" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF2</text>
+        <text x="671" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth1">Et1</text>
+        <rect x="665" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="789" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth2">Et2</text>
+        <rect x="783" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <text x="582" y="533" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth3">Et3</text>
+        <rect x="611" y="536.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="582" y="590" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth4">Et4</text>
+        <rect x="611" y="561.5" width="6" height="11" rx="1.5" fill="#79909C"/>
+        <text x="730" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth5">Et5</text>
+        <rect x="724" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="733.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65102</text><text x="733.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.2/32</text></g>
+      <g id="node-LF3" data-node="LF3">
+        <rect x="1061.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="1060.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M1063,526 L1289,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1063,574 L1289,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1176,498 L1176,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1108" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M1117,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M1145,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="1171" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF3</text>
+        <text x="1117" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth1">Et1</text>
+        <rect x="1111" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="1235" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth2">Et2</text>
+        <rect x="1229" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <path d="M1176,580 L1176,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1117" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth3">Et3</text>
+        <rect x="1111" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="1235" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth4">Et4</text>
+        <rect x="1229" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="1179.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65103</text><text x="1179.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.3/32</text></g>
+      <g id="node-LF4" data-node="LF4">
+        <rect x="1515.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"/>
+        <rect x="1514.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"/>
+        <path d="M1517,526 L1743,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1517,574 L1743,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1630,498 L1630,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1562" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" transform="translate(-32,0)"/>
+        <path d="M1571,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <path d="M1599,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-32,0)"/>
+        <text x="1625" y="562" fill="#112F3D" font-size="25" font-weight="bold" text-anchor="start" transform="translate(-44,0)">LF4</text>
+        <text x="1571" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth1">Et1</text>
+        <rect x="1565" y="488" width="12" height="6" rx="1.5" fill="#075FA3"/>
+        <text x="1689" y="516" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth2">Et2</text>
+        <rect x="1683" y="488" width="12" height="6" rx="1.5" fill="#007765"/>
+        <path d="M1630,580 L1630,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1571" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth3">Et3</text>
+        <rect x="1565" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="1689" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth4">Et4</text>
+        <rect x="1683" y="605" width="12" height="6" rx="1.5" fill="#79909C"/>
+      <text x="1633.0" y="545" fill="#112F3D" font-size="15" font-weight="bold" text-anchor="start">AS 65104</text><text x="1633.0" y="565" fill="#425D6A" font-size="13.5" font-weight="normal" text-anchor="start">10.255.0.4/32</text></g>
+      <g id="node-H1" data-node="H1">
+        <rect x="378.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="377.0" y="781" width="232" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M380,816 L606,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M493,786 L493,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="435" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H1:eth1">eth1</text>
+        <rect x="429" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="551" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H1:eth2">eth2</text>
+        <rect x="545" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="437" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M442,839 L462,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M442,849 L462,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="445" cy="846" r="1.45" fill="#657D89"/>
+        <text x="487" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">H1</text>
+      </g>
+      <g id="node-H2" data-node="H2">
+        <rect x="979.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="978.0" y="781" width="198" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M981,816 L1173,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1077" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H2:eth1">eth1</text>
+        <rect x="1071" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="1021" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M1026,839 L1046,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1029" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M1026,849 L1046,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1029" cy="846" r="1.45" fill="#657D89"/>
+        <text x="1071" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">H2</text>
+      </g>
+      <g id="node-H3" data-node="H3">
+        <rect x="1288.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="1287.0" y="781" width="232" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M1290,816 L1516,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1403,786 L1403,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1461" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H3:eth1">eth1</text>
+        <rect x="1455" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <text x="1345" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H3:eth2">eth2</text>
+        <rect x="1339" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="1347" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M1352,839 L1372,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1355" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M1352,849 L1372,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1355" cy="846" r="1.45" fill="#657D89"/>
+        <text x="1397" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">H3</text>
+      </g>
+      <g id="node-EXT1" data-node="EXT1">
+        <rect x="1640.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5"/>
+        <rect x="1639.0" y="781" width="198" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"/>
+        <path d="M1642,816 L1834,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1738" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="EXT1:eth1">eth1</text>
+        <rect x="1732" y="778" width="12" height="6" rx="1.5" fill="#79909C"/>
+        <rect x="1682" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"/>
+        <path d="M1687,839 L1707,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1690" cy="836" r="1.45" fill="#657D89"/>
+        <path d="M1687,849 L1707,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1690" cy="846" r="1.45" fill="#657D89"/>
+        <text x="1732" y="855" fill="#506978" font-size="30" font-weight="bold" text-anchor="start">EXT1</text>
+      </g>
+    </g>
+    <g id="annotations"><text x="493" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="1077" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="1403" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="1738" y="909" fill="#657D89" font-size="18" font-weight="bold" text-anchor="middle">DATA OFF</text><text x="960" y="946" fill="#425D6A" font-size="20" font-weight="normal" text-anchor="middle">Underlay only · host &amp; MLAG links shutdown · SP endpoint even / LF endpoint odd</text></g><rect x="0" y="974" width="1920" height="106" rx="0" fill="#F5F8F9"/>
+    <path d="M0,974 L1920,974" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="57" y="1009" fill="#425D6A" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="0.7">SP1  /  SUBNET LINK /31  (LF1 → LF4)</text>
+    <text x="57" y="1049" fill="#112F3D" font-size="22" font-weight="normal" text-anchor="start">10.0.1.0/31   10.0.1.2/31   10.0.1.4/31   10.0.1.6/31</text>
+    <path d="M911,997 L911,1054" fill="none" stroke="#CCD8DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="951" y="1009" fill="#425D6A" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="0.7">SP2  /  SUBNET LINK /31  (LF1 → LF4)</text>
+    <text x="951" y="1049" fill="#112F3D" font-size="22" font-weight="normal" text-anchor="start">10.0.2.0/31   10.0.2.2/31   10.0.2.4/31   10.0.2.6/31</text>
+  </g>
+</svg><div class="diagram-caption">Master topology v2 · 10 nodes / 16 links · blue: SP1 · green: SP2 · dashed: reserved (shutdown) · healthy eBGP target</div></div><h3>Fabric IP plan</h3><div class="table-wrap"><table><thead><tr><th>Spine port</th><th>Spine IP /31</th><th>Leaf port</th><th>Leaf IP /31</th></tr></thead><tbody><tr><td>SP1 Et1</td><td>10.0.1.0/31</td><td>LF1 Et1</td><td>10.0.1.1/31</td></tr><tr><td>SP1 Et2</td><td>10.0.1.2/31</td><td>LF2 Et1</td><td>10.0.1.3/31</td></tr><tr><td>SP1 Et3</td><td>10.0.1.4/31</td><td>LF3 Et1</td><td>10.0.1.5/31</td></tr><tr><td>SP1 Et4</td><td>10.0.1.6/31</td><td>LF4 Et1</td><td>10.0.1.7/31</td></tr><tr><td>SP2 Et1</td><td>10.0.2.0/31</td><td>LF1 Et2</td><td>10.0.2.1/31</td></tr><tr><td>SP2 Et2</td><td>10.0.2.2/31</td><td>LF2 Et2</td><td>10.0.2.3/31</td></tr><tr><td>SP2 Et3</td><td>10.0.2.4/31</td><td>LF3 Et2</td><td>10.0.2.5/31</td></tr><tr><td>SP2 Et4</td><td>10.0.2.6/31</td><td>LF4 Et2</td><td>10.0.2.7/31</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Device</th><th>Loopback0 / router ID</th><th>ASN</th><th>eBGP peers</th></tr></thead><tbody><tr><td>SP1</td><td>10.255.0.101/32</td><td>65000</td><td>4</td></tr><tr><td>SP2</td><td>10.255.0.102/32</td><td>65000</td><td>4</td></tr><tr><td>LF1</td><td>10.255.0.1/32</td><td>65101</td><td>2</td></tr><tr><td>LF2</td><td>10.255.0.2/32</td><td>65102</td><td>2</td></tr><tr><td>LF3</td><td>10.255.0.3/32</td><td>65103</td><td>2</td></tr><tr><td>LF4</td><td>10.255.0.4/32</td><td>65104</td><td>2</td></tr></tbody></table></div><h3>Reserved interfaces & Linux hosts</h3><div class="table-wrap"><table><thead><tr><th>Endpoint A</th><th>Endpoint B</th><th>Lab02 state</th></tr></thead><tbody><tr><td>LF1 Et3/Et4</td><td>LF2 Et3/Et4</td><td>Shutdown; no MLAG</td></tr><tr><td>LF1 Et5 / LF2 Et5</td><td>H1 eth1 / eth2</td><td>Shutdown; no bond</td></tr><tr><td>LF3 Et3</td><td>H2 eth1</td><td>Shutdown; no IPv4</td></tr><tr><td>LF4 Et3</td><td>H3 eth1</td><td>Shutdown; no IPv4</td></tr><tr><td>LF3 Et4</td><td>H3 eth2</td><td>Shutdown; no IPv4</td></tr><tr><td>LF4 Et4</td><td>EXT1 eth1</td><td>Shutdown; no IPv4</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Lab01 → Lab02</th><th>Future reservation (not configured)</th></tr></thead><tbody><tr><td>H1</td><td>Remove bond0 and its 10.110.0.11/24; down eth1/eth2</td><td>10.110.0.11/24</td></tr><tr><td>H2</td><td>Remove 10.120.0.12/24; down eth1</td><td>10.120.0.12/24 (Lab01 final); future VLAN per roadmap</td></tr><tr><td>H3</td><td>No data IP; down eth1/eth2</td><td>Not allocated in Lab02</td></tr><tr><td>EXT1</td><td>No data IP; down eth1</td><td>Not allocated in Lab02</td></tr></tbody></table></div><p>Management eth0 tetap; host tidak berpartisipasi pada underlay. IP plan /31 dan /32 baru karena belum ditetapkan pada Lab01; disimpan konsisten untuk Lab03+. Jangan menyalin IP host ke uplink.</p></section><section class="phase" id="phase1"><div class="phase-title"><span class="phase-index">01</span><div><div class="eyebrow">PHASE 1</div><h2>Layer 3 underlay &amp; eBGP</h2><p>Checkpoint Bangun · routed uplinks, loopbacks, eBGP dan ECMP.</p></div></div><article class="task-card" id="t1"><header class="task-head"><span class="task-num">01</span><div><div class="eyebrow">TASK 01</div><h3>Deploy clean baseline</h3></div><label class="complete"><input type="checkbox" data-task="1"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Gunakan direktori Lab02 terpisah. Arsipkan Lab01; jangan overwrite startup atau checkpoint Lab01.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Lab ini dimulai dari management-only; MLAG, VARP, VLAN 110/120, dan bond H1 dari Lab01 tidak dibawa ke running-config. Port fisik tetap identik. Hentikan lab lama terlebih dahulu karena prefix kosong membuat nama container bentrok.</p><div class="code"><div class="codebar"><span>KUBUNTU · Dari direktori Lab01 (bila masih running)</span><button class="copy" type="button">Copy</button></div><pre><code>sudo containerlab save -t ucn.clab.yml
+sudo containerlab destroy -t ucn.clab.yml</code></pre></div><p>Ekstrak ZIP ke direktori baru, masuk ke Arista-Lab02. Jangan menggunakan direktori clab-ucn milik Lab01.</p><div class="code"><div class="codebar"><span>KUBUNTU · Lab02</span><button class="copy" type="button">Copy</button></div><pre><code>docker image inspect ceos:4.35.0F --format &#x27;{{.RepoTags}}&#x27;
+sudo containerlab deploy -t ucn.clab.yml
+sudo containerlab inspect -t ucn.clab.yml
+sh scripts/hosts-reset.sh
+docker exec -it LF3 Cli</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF3 · EOS</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+show version
+show interfaces status
+show ip interface brief
+show running-config</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · All hosts</span><button class="copy" type="button">Copy</button></div><pre><code>for h in H1 H2 H3 EXT1; do
+  docker exec &quot;$h&quot; ip -br addr
+  docker exec &quot;$h&quot; ip -4 route
+done</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>6 cEOS + 4 Linux, versi 4.35.0F, data port shutdown, tidak ada BGP/MLAG/SVI tenant. Host data interfaces down tanpa IPv4; management eth0 dan default route tetap.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Lab-only admin tanpa password untuk akses Cli. Jangan gunakan konfigurasi ini di produksi. Jika lab lama belum disimpan, jangan destroy sebelum membuat backup eksternal.</p></div></article><article class="task-card" id="t2"><header class="task-head"><span class="task-num">02</span><div><div class="eyebrow">TASK 02</div><h3>Build routed interfaces &amp; loopbacks</h3></div><label class="complete"><input type="checkbox" data-task="2"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Konfigurasi 8 link /31 dan 6 Loopback0 /32. Ubah uplink dari switchport menjadi routed port.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>EOS menggunakan <code>no switchport</code> dan <code>ip routing</code>. Aktifkan hanya uplink; peer-link dan host ports tetap shutdown.</p><div class="code"><div class="codebar"><span>SP1 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+interface Loopback0
+   ip address 10.255.0.101/32
+interface Ethernet1
+   description UNDERLAY to LF1
+   no switchport
+   ip address 10.0.1.0/31
+   no shutdown
+interface Ethernet2
+   description UNDERLAY to LF2
+   no switchport
+   ip address 10.0.1.2/31
+   no shutdown
+interface Ethernet3
+   description UNDERLAY to LF3
+   no switchport
+   ip address 10.0.1.4/31
+   no shutdown
+interface Ethernet4
+   description UNDERLAY to LF4
+   no switchport
+   ip address 10.0.1.6/31
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>SP2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+interface Loopback0
+   ip address 10.255.0.102/32
+interface Ethernet1
+   description UNDERLAY to LF1
+   no switchport
+   ip address 10.0.2.0/31
+   no shutdown
+interface Ethernet2
+   description UNDERLAY to LF2
+   no switchport
+   ip address 10.0.2.2/31
+   no shutdown
+interface Ethernet3
+   description UNDERLAY to LF3
+   no switchport
+   ip address 10.0.2.4/31
+   no shutdown
+interface Ethernet4
+   description UNDERLAY to LF4
+   no switchport
+   ip address 10.0.2.6/31
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>LF1 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+interface Loopback0
+   ip address 10.255.0.1/32
+interface Ethernet1
+   description UNDERLAY to SP1
+   no switchport
+   ip address 10.0.1.1/31
+   no shutdown
+interface Ethernet2
+   description UNDERLAY to SP2
+   no switchport
+   ip address 10.0.2.1/31
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+interface Loopback0
+   ip address 10.255.0.2/32
+interface Ethernet1
+   description UNDERLAY to SP1
+   no switchport
+   ip address 10.0.1.3/31
+   no shutdown
+interface Ethernet2
+   description UNDERLAY to SP2
+   no switchport
+   ip address 10.0.2.3/31
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>LF3 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+interface Loopback0
+   ip address 10.255.0.3/32
+interface Ethernet1
+   description UNDERLAY to SP1
+   no switchport
+   ip address 10.0.1.5/31
+   no shutdown
+interface Ethernet2
+   description UNDERLAY to SP2
+   no switchport
+   ip address 10.0.2.5/31
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>LF4 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+interface Loopback0
+   ip address 10.255.0.4/32
+interface Ethernet1
+   description UNDERLAY to SP1
+   no switchport
+   ip address 10.0.1.7/31
+   no shutdown
+interface Ethernet2
+   description UNDERLAY to SP2
+   no switchport
+   ip address 10.0.2.7/31
+   no shutdown
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>ALL EOS</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
+show ip route connected
+show lldp neighbors</code></pre></div><div class="code"><div class="codebar"><span>SP1 · Direct peer test</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.0.1.1 source 10.0.1.0
+ping 10.0.1.3 source 10.0.1.2
+ping 10.0.1.5 source 10.0.1.4
+ping 10.0.1.7 source 10.0.1.6</code></pre></div><div class="code"><div class="codebar"><span>SP2 · Direct peer test</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.0.2.1 source 10.0.2.0
+ping 10.0.2.3 source 10.0.2.2
+ping 10.0.2.5 source 10.0.2.4
+ping 10.0.2.7 source 10.0.2.6</code></pre></div><div class="code"><div class="codebar"><span>LF1 · Direct peer test</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.0.1.0 source 10.0.1.1
+ping 10.0.2.0 source 10.0.2.1</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Direct peer test</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.0.1.2 source 10.0.1.3
+ping 10.0.2.2 source 10.0.2.3</code></pre></div><div class="code"><div class="codebar"><span>LF3 · Direct peer test</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.0.1.4 source 10.0.1.5
+ping 10.0.2.4 source 10.0.2.5</code></pre></div><div class="code"><div class="codebar"><span>LF4 · Direct peer test</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.0.1.6 source 10.0.1.7
+ping 10.0.2.6 source 10.0.2.7</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Semua delapan link up/up dan ping direct dua arah berhasil. Setiap spine punya empat connected /31 dan loopback; setiap leaf dua /31 dan loopback. Remote loopback belum reachable sebelum routing dinamis.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>/31 memakai kedua alamat sebagai endpoint point-to-point (RFC 3021); tidak ada network/broadcast yang dicadangkan. Loopback adalah router ID stabil, bukan next hop langsung pada sesi eBGP single-hop.</p></div></article><article class="task-card" id="t3"><header class="task-head"><span class="task-num">03</span><div><div class="eyebrow">TASK 03</div><h3>Form eBGP adjacencies</h3></div><label class="complete"><input type="checkbox" data-task="3"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Bangun eBGP IPv4 unicast melalui IP uplink, advertise hanya Loopback0 setiap perangkat.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Kedua spine AS 65000; leaf AS unik 65101–65104. Gunakan network statement dengan exact /32 yang sudah ada di RIB. Tidak perlu redistribute connected; subnet transit dan management tidak ikut ter-advertise. Tetapkan neighbor secara eksplisit agar mapping mudah dipelajari.</p><div class="code"><div class="codebar"><span>SP1 · BGP Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65000
+   router-id 10.255.0.101
+   bgp log-neighbor-changes
+   neighbor 10.0.1.1 remote-as 65101
+   neighbor 10.0.1.1 description LF1
+   neighbor 10.0.1.3 remote-as 65102
+   neighbor 10.0.1.3 description LF2
+   neighbor 10.0.1.5 remote-as 65103
+   neighbor 10.0.1.5 description LF3
+   neighbor 10.0.1.7 remote-as 65104
+   neighbor 10.0.1.7 description LF4
+   network 10.255.0.101/32
+   address-family ipv4
+      neighbor 10.0.1.1 activate
+      neighbor 10.0.1.3 activate
+      neighbor 10.0.1.5 activate
+      neighbor 10.0.1.7 activate
+end</code></pre></div><div class="code"><div class="codebar"><span>SP2 · BGP Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65000
+   router-id 10.255.0.102
+   bgp log-neighbor-changes
+   neighbor 10.0.2.1 remote-as 65101
+   neighbor 10.0.2.1 description LF1
+   neighbor 10.0.2.3 remote-as 65102
+   neighbor 10.0.2.3 description LF2
+   neighbor 10.0.2.5 remote-as 65103
+   neighbor 10.0.2.5 description LF3
+   neighbor 10.0.2.7 remote-as 65104
+   neighbor 10.0.2.7 description LF4
+   network 10.255.0.102/32
+   address-family ipv4
+      neighbor 10.0.2.1 activate
+      neighbor 10.0.2.3 activate
+      neighbor 10.0.2.5 activate
+      neighbor 10.0.2.7 activate
+end</code></pre></div><div class="code"><div class="codebar"><span>LF1 · BGP Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65101
+   router-id 10.255.0.1
+   bgp log-neighbor-changes
+   neighbor 10.0.1.0 remote-as 65000
+   neighbor 10.0.1.0 description SP1
+   neighbor 10.0.2.0 remote-as 65000
+   neighbor 10.0.2.0 description SP2
+   network 10.255.0.1/32
+   address-family ipv4
+      neighbor 10.0.1.0 activate
+      neighbor 10.0.2.0 activate
+end</code></pre></div><div class="code"><div class="codebar"><span>LF2 · BGP Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65102
+   router-id 10.255.0.2
+   bgp log-neighbor-changes
+   neighbor 10.0.1.2 remote-as 65000
+   neighbor 10.0.1.2 description SP1
+   neighbor 10.0.2.2 remote-as 65000
+   neighbor 10.0.2.2 description SP2
+   network 10.255.0.2/32
+   address-family ipv4
+      neighbor 10.0.1.2 activate
+      neighbor 10.0.2.2 activate
+end</code></pre></div><div class="code"><div class="codebar"><span>LF3 · BGP Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65103
+   router-id 10.255.0.3
+   bgp log-neighbor-changes
+   neighbor 10.0.1.4 remote-as 65000
+   neighbor 10.0.1.4 description SP1
+   neighbor 10.0.2.4 remote-as 65000
+   neighbor 10.0.2.4 description SP2
+   network 10.255.0.3/32
+   address-family ipv4
+      neighbor 10.0.1.4 activate
+      neighbor 10.0.2.4 activate
+end</code></pre></div><div class="code"><div class="codebar"><span>LF4 · BGP Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65104
+   router-id 10.255.0.4
+   bgp log-neighbor-changes
+   neighbor 10.0.1.6 remote-as 65000
+   neighbor 10.0.1.6 description SP1
+   neighbor 10.0.2.6 remote-as 65000
+   neighbor 10.0.2.6 description SP2
+   network 10.255.0.4/32
+   address-family ipv4
+      neighbor 10.0.1.6 activate
+      neighbor 10.0.2.6 activate
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>ALL EOS</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp summary
+show ip bgp
+show ip route bgp</code></pre></div><div class="code"><div class="codebar"><span>LF3 · LF4 prefix</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>SP1/SP2 masing-masing 4 sesi Established; setiap leaf 2 sesi Established (8 sesi unik, 16 endpoint). LF3 menerima dua path ke LF4 dengan AS_PATH 65000 65104. Jangan menilai ECMP dari jumlah sesi; cek RIB pada task selanjutnya.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>AS spine sama menyamakan AS_PATH melalui kedua spine; AS loop prevention membuat SP1/SP2 tidak belajar loopback satu sama lain melalui leaf. Leaf AS unik menghindari penolakan prefix leaf lain karena AS loop. Tidak perlu allowas-in atau eBGP multihop.</p></div></article><article class="task-card" id="t4"><header class="task-head"><span class="task-num">04</span><div><div class="eyebrow">TASK 04</div><h3>Enable ECMP on fabric</h3></div><label class="complete"><input type="checkbox" data-task="4"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Aktifkan multipath BGP dengan 2 path dan 2 ECMP next hop. Bandingkan RIB sebelum/sesudah.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Simpan output LF3 sebelum konfigurasi. Pada default yang belum mengaktifkan multipath, satu path terpilih; jika image sudah mengaktifkannya, catat kondisi aktual.</p><div class="code"><div class="codebar"><span>LF3 · Before</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32</code></pre></div><div class="code"><div class="codebar"><span>SP1 · Multipath</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65000
+   maximum-paths 2 ecmp 2
+end</code></pre></div><div class="code"><div class="codebar"><span>SP2 · Multipath</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65000
+   maximum-paths 2 ecmp 2
+end</code></pre></div><div class="code"><div class="codebar"><span>LF1 · Multipath</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65101
+   maximum-paths 2 ecmp 2
+end</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Multipath</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65102
+   maximum-paths 2 ecmp 2
+end</code></pre></div><div class="code"><div class="codebar"><span>LF3 · Multipath</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65103
+   maximum-paths 2 ecmp 2
+end</code></pre></div><div class="code"><div class="codebar"><span>LF4 · Multipath</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65104
+   maximum-paths 2 ecmp 2
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32
+show ip bgp summary</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>LF3 memasang dua next hop ke 10.255.0.4/32: 10.0.1.4 via Ethernet1 dan 10.0.2.4 via Ethernet2. Kedua sesi tetap Established.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Dokumentasi EOS menggunakan <code>maximum-paths 2 ecmp 2</code>, bukan mengasumsikan CLI NX-OS. Path AS sama sehingga tidak memerlukan perubahan multipath-relax. ECMP biasanya per-flow, bukan jaminan satu ping terbagi rata.</p></div></article></section><section class="phase" id="phase2"><div class="phase-title"><span class="phase-index">02</span><div><div class="eyebrow">PHASE 2</div><h2>Control plane &amp; data plane</h2><p>Checkpoint Verifikasi · prefix tracking, source loopback, healthy checkpoint.</p></div></div><article class="task-card" id="t5"><header class="task-head"><span class="task-num">05</span><div><div class="eyebrow">TASK 05</div><h3>Trace prefix through control plane</h3></div><label class="complete"><input type="checkbox" data-task="5"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Ikuti origin LF4 /32 hingga kedua spine dan LF3; bedakan Adj-RIB-Out, BGP RIB dan IP routing table.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>LF4 · Origin</span><button class="copy" type="button">Copy</button></div><pre><code>show ip route 10.255.0.4/32
+show ip bgp 10.255.0.4/32
+show ip bgp neighbors 10.0.1.6 advertised-routes
+show ip bgp neighbors 10.0.2.6 advertised-routes</code></pre></div><div class="code"><div class="codebar"><span>SP1 · Transit</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp 10.255.0.4/32
+show ip bgp neighbors 10.0.1.5 advertised-routes</code></pre></div><div class="code"><div class="codebar"><span>SP2 · Transit</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp 10.255.0.4/32
+show ip bgp neighbors 10.0.2.5 advertised-routes</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp neighbors 10.0.1.4
+show ip bgp neighbors 10.0.2.4
+show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><div class="table-wrap"><table><thead><tr><th>Node</th><th>Prefix</th><th>Next hop / AS_PATH</th></tr></thead><tbody><tr><td>LF4</td><td>10.255.0.4/32</td><td>Connected Loopback0; local BGP origin</td></tr><tr><td>SP1</td><td>10.255.0.4/32</td><td>10.0.1.7; 65104</td></tr><tr><td>SP2</td><td>10.255.0.4/32</td><td>10.0.2.7; 65104</td></tr><tr><td>LF3</td><td>10.255.0.4/32</td><td>10.0.1.4 and 10.0.2.4; 65000 65104</td></tr></tbody></table></div><p>Ini hasil logis yang diharapkan, bukan capture cEOS aktual.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>eBGP spine mengubah next hop ke alamat uplink sendiri pada iklan ke leaf. Untuk EVPN overlay nanti, next hop VTEP harus dipertahankan; jangan menyamakan kedua address-family.</p></div></article><article class="task-card" id="t6"><header class="task-head"><span class="task-num">06</span><div><div class="eyebrow">TASK 06</div><h3>Prove bidirectional loopback reachability</h3></div><label class="complete"><input type="checkbox" data-task="6"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Uji semua pasangan loopback yang diharapkan reachable dan bukti data-plane LF3–LF4 tanpa menggunakan IP management.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.255.0.4 source 10.255.0.3
+show ip route 10.255.0.4/32</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.255.0.3 source 10.255.0.4
+show ip route 10.255.0.3/32</code></pre></div><p>Opsional: jalankan matrix 28 ping berarah (kecuali spine-to-spine) dari shell, menggunakan Cli, bukan Linux management namespace.</p><div class="code"><div class="codebar"><span>KUBUNTU · All-pairs loopback test</span><button class="copy" type="button">Copy</button></div><pre><code>for src in SP1:101 SP2:102 LF1:1 LF2:2 LF3:3 LF4:4; do
+  n=${src%:*}; s=${src#*:}
+  for d in 101 102 1 2 3 4; do
+    [ &quot;$s&quot; = &quot;$d&quot; ] &amp;&amp; continue
+    case &quot;$s:$d&quot; in 101:102|102:101) continue;; esac
+    echo &quot;$n (10.255.0.$s) -&gt; 10.255.0.$d&quot;
+    docker exec &quot;$n&quot; Cli -p 15 -c &quot;ping 10.255.0.$d source 10.255.0.$s&quot;
+  done
+done</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>KUBUNTU · Save control plane evidence</span><button class="copy" type="button">Copy</button></div><pre><code>sh scripts/verify.sh</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Loopback LF3 ↔ LF4, leaf-to-leaf dan leaf-to-spine (dua arah) reachable. SP1 ↔ SP2 tidak memiliki route loopback satu sama lain karena AS 65000 yang sama dan tidak ada link spine-to-spine; ini expected, bukan fault. Pada LF3 route LF4 memiliki dua next hop, tetapi satu flow ICMP saja tidak membuktikan distribusi hash.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Subnet /31 tidak diiklankan; ping bersumber uplink ke loopback remote bisa gagal karena return route tidak tersedia. Ini alasan source Loopback0 wajib pada uji underlay.</p></div></article><article class="task-card" id="t7"><header class="task-head"><span class="task-num">07</span><div><div class="eyebrow">TASK 07</div><h3>Save healthy eBGP checkpoint</h3></div><label class="complete"><input type="checkbox" data-task="7"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Simpan konfigurasi sehat sebelum membuat fault; checkpoint menjadi basis Lab03/04.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>ALL EOS</span><button class="copy" type="button">Copy</button></div><pre><code>copy running-config flash:lab02-ebgp.cfg
+write memory</code></pre></div><p>Atau gunakan script di host untuk menyimpan seluruh switch dan menyalin file flash keluar container.</p><div class="code"><div class="codebar"><span>KUBUNTU</span><button class="copy" type="button">Copy</button></div><pre><code>sh scripts/save-checkpoint.sh
+ls -l checkpoints/actual</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp summary
+show ip route 10.255.0.4/32
+ping 10.255.0.4 source 10.255.0.3</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Enam file checkpoint aktual tersedia. Folder <code>checkpoints/ebgp</code> berisi expected baseline yang dibuat offline; folder <code>checkpoints/actual</code> adalah hasil lab sendiri. Jangan tertukar.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Jika docker cp gagal karena path mount image berbeda, gunakan <code>docker exec LF3 ls /mnt/flash</code> dan periksa lokasi flash aktual. File flash tetap tersimpan di EOS.</p></div></article></section><section class="phase" id="phase3"><div class="phase-title"><span class="phase-index">03</span><div><div class="eyebrow">PHASE 3</div><h2>Break/fix &amp; recovery</h2><p>Checkpoint Break/fix · selective filter, diagnosis, physical failure, restore.</p></div></div><article class="task-card" id="t8"><header class="task-head"><span class="task-num">08</span><div><div class="eyebrow">TASK 08</div><h3>Fault A — filter one /32 on SP1</h3></div><label class="complete"><input type="checkbox" data-task="8"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Hilangkan iklan LF4 /32 hanya dari SP1 ke LF3, tanpa shutdown interface atau reset sesi.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Catat uptime neighbor LF3 dan RIB sebelum perubahan. Prefix-list menggunakan permit agar match benar; aksi deny ada di route-map. Sequence 20 permit tanpa match menjaga prefix lain tetap diiklankan.</p><div class="code"><div class="codebar"><span>LF3 · Before</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp summary
+show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32</code></pre></div><div class="code"><div class="codebar"><span>SP1 · Inject</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip prefix-list LAB02-BLOCK-LF4 seq 10 permit 10.255.0.4/32
+route-map LAB02-FAULT deny 10
+   match ip address prefix-list LAB02-BLOCK-LF4
+route-map LAB02-FAULT permit 20
+router bgp 65000
+   neighbor 10.0.1.5 route-map LAB02-FAULT out
+end
+clear ip bgp 10.0.1.5 soft out</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>SP1</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp 10.255.0.4/32
+show ip bgp neighbors 10.0.1.5 advertised-routes
+show ip bgp summary</code></pre></div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp summary
+show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32
+show ip route 10.255.0.2/32
+ping 10.255.0.4 source 10.255.0.3</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>SP1 masih punya prefix LF4, tetapi tidak mengiklankannya ke LF3. LF3 hanya memiliki next hop 10.0.2.4 via Et2 untuk /32 LF4. Kedua sesi tetap Established dan uptime tidak reset; LF1/LF2 tidak terpengaruh. Ping masih berhasil setelah konvergensi.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Ini fault control-plane selektif, bukan link failure. Soft outbound refresh tidak memutus sesi menurut dokumentasi EOS; jangan gunakan clear ip bgp tanpa soft. Pertahankan fault untuk Task 09.</p></div></article><article class="task-card" id="t9"><header class="task-head"><span class="task-num">09</span><div><div class="eyebrow">TASK 09</div><h3>Troubleshoot missing ECMP &amp; restore</h3></div><label class="complete"><input type="checkbox" data-task="9"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Lokalisasi hilangnya satu jalur sebelum melihat konfigurasi fault. Kembalikan dua jalur tanpa hard reset.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Urutan diagnosis: LF3 interfaces → BGP summary → BGP prefix → RIB → SP1 BGP prefix → advertised-routes → route-map. Jika satu path sudah tidak ada di BGP RIB, mengubah maximum-paths tidak menyelesaikan masalah.</p><div class="code"><div class="codebar"><span>LF3 · Diagnosis</span><button class="copy" type="button">Copy</button></div><pre><code>show interfaces status
+show ip bgp summary
+show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32</code></pre></div><div class="code"><div class="codebar"><span>SP1 · Find cause</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp 10.255.0.4/32
+show ip bgp neighbors 10.0.1.5 advertised-routes
+show route-map
+show ip prefix-list</code></pre></div><div class="code"><div class="codebar"><span>SP1 · Remove filter</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+router bgp 65000
+   no neighbor 10.0.1.5 route-map LAB02-FAULT out
+exit
+no route-map LAB02-FAULT
+no ip prefix-list LAB02-BLOCK-LF4
+end
+clear ip bgp 10.0.1.5 soft out</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF3 · Retest</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp summary
+show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32
+ping 10.255.0.4 source 10.255.0.3</code></pre></div><div class="code"><div class="codebar"><span>SP1</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp neighbors 10.0.1.5 advertised-routes</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>LF4 /32 kembali diiklankan SP1 ke LF3. LF3 kembali ke dua next hop, sesi tetap Established; ping berhasil.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Jika kedua BGP path ada tetapi hanya satu RIB next hop: periksa maximum-paths, local-pref, weight, AS_PATH, origin/MED, validitas next hop dan route lain yang lebih preferred.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><p>Fallback jika perubahan tersisa: restore hanya SP1 dari checkpoint yang dibuat sebelum fault; dapat menyebabkan sesi reset, jadi bukan bukti soft-recovery.</p><div class="code"><div class="codebar"><span>SP1 · Fallback</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:lab02-ebgp.cfg
+write memory</code></pre></div></div></article><article class="task-card" id="t10"><header class="task-head"><span class="task-num">10</span><div><div class="eyebrow">TASK 10</div><h3>Fault B — physical uplink loss</h3></div><label class="complete"><input type="checkbox" data-task="10"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Pengayaan: bandingkan policy failure dengan shutdown LF3 Et1. Pulihkan sebelum menutup lab.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Mulai setelah Fault A sudah bersih. Catat uptime dan RIB. Shutdown hanya satu interface LF3.</p><div class="code"><div class="codebar"><span>LF3 · Inject</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Ethernet1
+   shutdown
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show interfaces status
+show ip bgp summary
+show ip bgp 10.255.0.4/32
+show ip route 10.255.0.4/32
+ping 10.255.0.4 source 10.255.0.3</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>LF3 kehilangan link ke SP1, sesi ke SP1 tidak Established setelah deteksi; semua prefix remote yang sebelumnya via SP1 kehilangan jalur tersebut. Jalur LF4 via SP2 tetap; loopback SP1 sendiri dapat hilang seluruhnya karena SP2 tidak menerima prefix dari AS sendiri. Perbedaan: Fault A hanya satu prefix, kedua sesi sehat.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Jangan menetapkan angka convergence sebagai SLA; hasil timer dan forwarding cEOS virtual harus dicatat aktual.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>LF3 · Restore</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Ethernet1
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>LF3 · Retest</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp summary
+show ip route 10.255.0.4/32
+ping 10.255.0.4 source 10.255.0.3</code></pre></div><p>Tunggu kedua sesi Established dan dua jalur kembali.</p></div></article><article class="task-card" id="t11"><header class="task-head"><span class="task-num">11</span><div><div class="eyebrow">TASK 11</div><h3>Closeout — reusable underlay</h3></div><label class="complete"><input type="checkbox" data-task="11"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Kembalikan baseline sehat, simpan running config dan bukti kelulusan roadmap.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>KUBUNTU</span><button class="copy" type="button">Copy</button></div><pre><code>sh scripts/verify.sh
+sh scripts/save-checkpoint.sh</code></pre></div><p>Simpan folder checkpoints/actual di luar direktori runtime clab-ucn. Lab03 menguji OSPF/IS-IS pada salinan underlay ini; Lab04 menggunakan kembali eBGP.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show ip bgp summary
+show ip route 10.255.0.4/32
+ping 10.255.0.4 source 10.255.0.3</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>ping 10.255.0.3 source 10.255.0.4</code></pre></div><div class="code"><div class="codebar"><span>SP1</span><button class="copy" type="button">Copy</button></div><pre><code>show route-map
+show ip prefix-list</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>8 sesi Established, LF3 memiliki dua next hop, ping loopback dua arah berhasil, route-map fault sudah tidak ada. Port host/peer-link tetap shutdown. Tidak ada konfigurasi VXLAN/EVPN atau tenant yang belum waktunya.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Checkpoint Bangun = Task 01–04, Verifikasi = 05–07, Break/fix = 08–11. Tandai Lulus pada workbook hanya setelah bukti aktual tersedia.</p></div></article></section><section class="overview" id="evidence"><div class="eyebrow">LAB CLOSEOUT</div><h2>Evidence & troubleshooting</h2><div class="table-wrap"><table><thead><tr><th>Checkpoint</th><th>Bukti</th></tr></thead><tbody><tr><td>Bangun</td><td>show ip interface brief, direct ping, BGP summary: 4/2 per spine/leaf, maximum-paths</td></tr><tr><td>Verifikasi</td><td>LF3 two next hops, AS_PATH, advertised-routes, ping source loopback dua arah, checkpoint</td></tr><tr><td>Break/fix</td><td>Before/during/after: BGP uptime, prefix di SP1, iklan ke LF3, one/two next hops, ping, physical fault comparison</td></tr></tbody></table></div><label class="notes-label" for="notes">Catatan hasil lab</label><textarea id="notes" placeholder="Catat command invalid, output aktual, uptime, ping loss, dan hasil recovery..."></textarea><p class="small">Checklist dan catatan tersimpan lokal di browser jika penyimpanan file lokal didukung.</p><h3>Jika hasil berbeda</h3><div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Checks / action</th></tr></thead><tbody><tr><td>BGP Idle/Active</td><td>Check direct ping, /31 mapping, neighbor remote-as, ip routing, no switchport, interface status and TCP 179.</td></tr><tr><td>Established but no /32</td><td>Check exact network in RIB, Loopback0 state, address-family activation, received/advertised routes, AS loop.</td></tr><tr><td>Two sessions but one path in BGP</td><td>Trace advertisements from SP1/SP2; route-map, prefix-list, AS_PATH.</td></tr><tr><td>Two BGP paths but one IP route</td><td>Check maximum-paths 2 ecmp 2, path attributes, next-hop reachability and competing routes.</td></tr><tr><td>Ping fails despite route</td><td>Check reverse route to source loopback; use EOS Cli ping, not management shell.</td></tr><tr><td>Fault filter blocks all routes</td><td>Check route-map permit 20 without match; deny entry matches permitted /32 only.</td></tr><tr><td>Unexpected Lab01 config</td><td>Wrong directory or reused clab-ucn runtime; preserve Lab01, deploy clean Lab02 directory.</td></tr></tbody></table></div><h3>Stop / reset</h3><p>Simpan checkpoint eksternal sebelum destroy. Untuk reset penuh, pastikan berada di direktori Lab02; cleanup menghapus runtime lab.</p><div class="code"><div class="codebar"><span>KUBUNTU · Reset Lab02 only</span><button class="copy" type="button">Copy</button></div><pre><code>sudo containerlab destroy -t ucn.clab.yml --cleanup
+sudo containerlab deploy -t ucn.clab.yml
+sh scripts/hosts-reset.sh</code></pre></div><p>Untuk start cepat pada checkpoint: ketika lab tidak running dan runtime lama sudah dibersihkan, cadangkan startup asli, lalu salin expected atau actual checkpoint ke startup. Jangan lakukan sebelum latihan build jika ingin mengerjakan task dari nol.</p><div class="code"><div class="codebar"><span>KUBUNTU · Optional checkpoint start</span><button class="copy" type="button">Copy</button></div><pre><code>cp -a startup startup-management-only
+cp checkpoints/ebgp/*.cfg startup/
+sudo containerlab deploy -t ucn.clab.yml
+sh scripts/hosts-reset.sh</code></pre></div><h3>References & validation</h3><ul><li><a href="https://labguides.testdrive.arista.com/2024.3/data_center/l3ls-bgp/">Arista ATD — Layer 3 Leaf-Spine (BGP)</a></li><li><a href="https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp">EOS — BGP (maximum-paths, neighbor, soft reset, advertised-routes)</a></li><li><a href="https://www.arista.com/en/um-eos/eos-acls-and-route-maps">EOS — ACLs and Route Maps</a></li><li><a href="https://containerlab.dev/manual/kinds/ceos/">Containerlab — Arista cEOS</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3021">RFC 3021 — /31 point-to-point links</a></li></ul><p>Basis: Arista-UCN-10-Lab.xlsx (Roadmap + Checklist), ucn.clab.yml, MASTER-Solution-Guide.html. CLI inti diperiksa pada dokumentasi EOS dan ATD; referensi online dapat memakai versi EOS yang lebih baru. Tidak ada runtime Docker/cEOS di lingkungan pembuatan file: tidak ada klaim pengujian langsung 4.35.0F, semua expected result adalah target. Perintah show port-channel summary yang invalid dari Lab01 tidak digunakan. Lab ini tidak membutuhkan port-channel.</p></section><footer>Topology revision: MASTER-Topology.svg.txt / Lab 02 SVG v2. &nbsp;·&nbsp; Arista UCN · Lab 02 · Solution Guide v1.1 · Offline HTML</footer></main></div><script>(()=>{const key='arista-lab02-v1';let data={done:{},notes:'',theme:'light'};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');data={...data,...saved,done:saved.done||{}}}catch(e){}const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}};const update=()=>{const checks=[...document.querySelectorAll('[data-task]')];checks.forEach(c=>{c.checked=!!data.done[c.dataset.task];c.closest('.task-card').classList.toggle('completed',c.checked);document.querySelector('[data-dot="'+c.dataset.task+'"]').classList.toggle('done',c.checked)});const n=checks.filter(c=>c.checked).length;document.getElementById('progress-text').textContent=n+' / '+checks.length;document.getElementById('progress-bar').style.width=(100*n/checks.length)+'%'};document.querySelectorAll('[data-task]').forEach(c=>c.addEventListener('change',()=>{data.done[c.dataset.task]=c.checked;save();update()}));const notes=document.getElementById('notes');notes.value=data.notes;notes.addEventListener('input',()=>{data.notes=notes.value;save()});const theme=()=>{document.documentElement.dataset.theme=data.theme;document.getElementById('theme').textContent=data.theme==='dark'?'Light mode':'Dark mode'};document.getElementById('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';save();theme()});document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset checklist? Catatan tidak akan dihapus.')){data.done={};save();update()}});document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const text=b.closest('.code').querySelector('code').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}b.textContent=ok?'Copied!':'Select manually';setTimeout(()=>b.textContent='Copy',1700)}));if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){document.querySelectorAll('nav a.active').forEach(a=>a.classList.remove('active'));const a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.classList.add('active')}}},{rootMargin:'-5% 0px -80% 0px'});document.querySelectorAll('.task-card,#overview,#evidence').forEach(e=>obs.observe(e))}theme();update()})();</script></body></html>

@@ -1,0 +1,35 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    arista_ceos:
+      vars:
+        # ansible_connection: set ansible_connection variable if required
+        ansible_user: admin
+        ansible_password: admin
+      hosts:
+        LF1:
+          ansible_host: 172.20.20.5
+        LF2:
+          ansible_host: 172.20.20.7
+        LF3:
+          ansible_host: 172.20.20.10
+        LF4:
+          ansible_host: 172.20.20.9
+        SP1:
+          ansible_host: 172.20.20.11
+        SP2:
+          ansible_host: 172.20.20.8
+    linux:
+      hosts:
+        EXT1:
+          ansible_host: 172.20.20.4
+        H1:
+          ansible_host: 172.20.20.2
+        H2:
+          ansible_host: 172.20.20.3
+        H3:
+          ansible_host: 172.20.20.6

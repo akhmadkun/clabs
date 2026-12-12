@@ -1,0 +1,51 @@
+---
+LF1:
+    username: admin
+    password: admin
+    platform: arista_ceos
+    hostname: 172.20.20.5
+LF2:
+    username: admin
+    password: admin
+    platform: arista_ceos
+    hostname: 172.20.20.7
+LF3:
+    username: admin
+    password: admin
+    platform: arista_ceos
+    hostname: 172.20.20.10
+LF4:
+    username: admin
+    password: admin
+    platform: arista_ceos
+    hostname: 172.20.20.9
+SP1:
+    username: admin
+    password: admin
+    platform: arista_ceos
+    hostname: 172.20.20.11
+SP2:
+    username: admin
+    password: admin
+    platform: arista_ceos
+    hostname: 172.20.20.8
+EXT1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
+H1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.2
+H2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.3
+H3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6

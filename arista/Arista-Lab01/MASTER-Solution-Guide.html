@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arista UCN | Lab 01 Solution Guide</title><style>
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#162535;--muted:#53667a;--line:#dbe3ec;--nav:#122237;--navink:#dce7f5;--accent:#126b83;--taskbg:#fff6e4;--taskline:#bb7919;--solbg:#f0f6fd;--solline:#3476ba;--verifybg:#f2f2fa;--verifyline:#7864ab;--expectbg:#eaf7ef;--expectline:#28815d;--notebg:#f3f5f8;--restorebg:#fdf2ee;--restoreline:#a45b46;--code:#142236;--codeink:#e6edf6;--node:#eaf2f9;--nodestroke:#8da6c1;--shadow:0 3px 12px #1d344509}
+html[data-theme=dark]{color-scheme:dark;--bg:#101820;--card:#18232f;--ink:#e6edf4;--muted:#a8b8c9;--line:#354455;--nav:#0b1421;--navink:#dce7f5;--accent:#7cd1e2;--taskbg:#30281c;--taskline:#dfad53;--solbg:#182e42;--solline:#78afe9;--verifybg:#29273a;--verifyline:#b6a1ee;--expectbg:#17352b;--expectline:#68c89f;--notebg:#222e3b;--restorebg:#362722;--restoreline:#e3a18b;--code:#0c1623;--codeink:#e6edf6;--node:#253d52;--nodestroke:#80a5c4;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.62}a{color:var(--accent);text-underline-offset:3px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4ba8d4;outline-offset:3px}.shell{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav);color:var(--navink);padding:26px 18px 20px}.brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-weight:750;font-size:15px;letter-spacing:.09em}.brand small{display:block;font-size:11px;color:#99aec7;letter-spacing:.04em;font-weight:500}.logo{width:39px;height:39px;display:grid;place-items:center;border:1px solid #76b6c5;border-radius:10px;color:#a4e2ed;font-size:23px}.progress{margin:26px 0 20px;padding:12px;background:#ffffff0c;border:1px solid #ffffff16;border-radius:9px;font-size:12px}.progress>div:first-child{display:flex;justify-content:space-between}.track{height:6px;background:#ffffff20;border-radius:10px;margin-top:8px;overflow:hidden}#progress-bar{height:100%;width:0;background:#64d5b2;transition:width .2s}nav a{display:block;text-decoration:none;color:#becde0;padding:5px 9px;border-radius:6px;line-height:1.45;font-size:12px}nav a:hover,nav a.active{background:#ffffff13;color:white}nav .nav-phase{color:#fff;font-weight:700;font-size:13px;margin-top:14px}nav .nav-phase span{color:#81c7d6;margin-right:8px}nav .nav-task{padding-left:18px;display:flex;align-items:center;gap:7px}.nav-dot{width:7px;height:7px;border-radius:50%;border:1px solid #8a9eb6;flex:none}.nav-dot.done{background:#64d5b2;border-color:#64d5b2}.nav-overview{margin-top:10px;font-weight:650}.sidebar-bottom{display:flex;flex-wrap:wrap;gap:6px;margin-top:23px}.sidebar-bottom button{border:1px solid #ffffff30;border-radius:6px;color:#dce7f5;background:transparent;padding:6px 9px;font-size:11px}.sidebar-bottom button:hover{background:#ffffff18}main{width:100%;max-width:1120px;margin:auto;padding:34px 46px 64px;min-width:0}.hero{border-radius:14px;background:linear-gradient(125deg,#102d49,#164b66 70%,#14697a);color:#fff;padding:33px 36px 30px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-70px;top:-95px;width:300px;height:300px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.hero .eyebrow{color:#b3e4ef}h1,h2,h3{line-height:1.22;margin:0;font-weight:750;letter-spacing:-.025em}h1{font-size:clamp(28px,3.7vw,43px);margin:10px 0 12px;max-width:680px}h2{font-size:26px}h3{font-size:20px}.hero p{color:#dbedf5;max-width:680px;margin:0}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}.meta span{font-size:12px;border:1px solid #ffffff35;border-radius:6px;padding:4px 9px;background:#ffffff08}.legend{display:flex;flex-wrap:wrap;gap:14px;margin:17px 0 28px;font-size:12px;color:var(--muted)}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}.overview{padding:25px 28px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:32px;box-shadow:var(--shadow)}.overview h2{margin:4px 0 12px}.overview h3{margin:26px 0 10px}.diagram{padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:18px 0}.diagram svg{width:100%;height:auto;display:block;max-height:300px}.node{fill:var(--node);stroke:var(--nodestroke)}.svg-label{fill:var(--ink)}.svg-sub{fill:var(--muted)}.diagram-caption{text-align:center;color:var(--muted);font-size:12px}.table-wrap{overflow-x:auto;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{background:var(--bg);font-weight:700;color:var(--muted)}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}.phase{margin-top:40px}.phase-title{display:flex;gap:15px;align-items:flex-start;margin:0 0 19px}.phase-index{background:var(--nav);color:white;border-radius:9px;display:grid;place-items:center;flex:none;width:49px;height:49px;font-size:22px;font-weight:700}.phase-title p{color:var(--muted);margin:6px 0 0;font-size:14px}.phase-title .eyebrow{margin-bottom:3px}.task-card{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:24px;padding:23px;box-shadow:var(--shadow);scroll-margin-top:16px}.task-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}.task-num{border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--accent);font-size:20px;font-weight:750;line-height:1}.task-head>div{flex:1}.task-head .eyebrow{font-size:10px;margin-bottom:4px}.complete{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer}.complete input{accent-color:#248261;width:17px;height:17px}.task-card.completed .task-num{background:var(--expectbg);border-color:var(--expectline)}.panel{border-radius:7px;border-left:4px solid var(--stripe);background:var(--panelbg);padding:15px 18px;margin:12px 0}.panel.task{--stripe:var(--taskline);--panelbg:var(--taskbg)}.panel.solution{--stripe:var(--solline);--panelbg:var(--solbg)}.panel.verify{--stripe:var(--verifyline);--panelbg:var(--verifybg)}.panel.expected{--stripe:var(--expectline);--panelbg:var(--expectbg)}.panel.restore{--stripe:var(--restoreline);--panelbg:var(--restorebg)}.panel.note{--stripe:#8394a6;--panelbg:var(--notebg)}.panel-label{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--stripe);margin-bottom:7px}.panel p{margin:7px 0 12px}.panel>:last-child{margin-bottom:0}p{margin:10px 0 14px}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}p code,td code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}.code{margin:12px 0 16px;background:var(--code);border-radius:8px;overflow:hidden;color:var(--codeink);border:1px solid #33465b}.codebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-bottom:1px solid #ffffff18;background:#ffffff07;color:#b9d3e9;font-size:11px;letter-spacing:.035em;font-weight:650}.copy{border:1px solid #ffffff35;color:#e9f2ff;background:transparent;border-radius:5px;padding:3px 9px;font-size:11px}.copy:hover{background:#ffffff15}pre{margin:0;padding:14px 16px;overflow-x:auto;line-height:1.55;tab-size:3;font-size:13px}pre code{font-size:inherit;color:inherit;white-space:pre}.notes-label{display:block;font-weight:700;margin-top:18px}textarea{display:block;width:100%;min-height:100px;margin:8px 0;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;resize:vertical}.small{font-size:12px;color:var(--muted)}footer{font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:900px){.shell{grid-template-columns:220px minmax(0,1fr)}.sidebar{padding:20px 12px}main{padding:24px 20px}.hero{padding:26px}.task-card{padding:17px}.panel{padding:12px 13px}.overview{padding:20px}}
+@media(max-width:660px){.shell{display:block}.sidebar{height:auto;position:static;padding:18px}.sidebar nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}.sidebar nav .nav-task{padding-left:8px}.sidebar nav .nav-phase{grid-column:1/-1}.progress{margin:15px 0 8px}.sidebar-bottom{margin-top:12px}main{padding:16px 12px}.hero{padding:24px 19px}.task-card{padding:13px}.task-head{gap:8px}.task-head h3{font-size:17px}.panel{padding:10px 12px}.overview{padding:17px}.diagram{padding:4px}.phase-title h2{font-size:22px}}
+@media print{html{color-scheme:light!important}body{background:white;color:#111;font-size:11pt}.shell{display:block}.sidebar,.copy,.complete,.legend,textarea,.notes-label,.small{display:none!important}main{max-width:none;padding:0}.hero{background:white!important;color:#111!important;padding:10px 0 20px;border-bottom:2px solid #222;border-radius:0}.hero p,.hero .eyebrow{color:#333}.hero:after{display:none}.meta span{border-color:#aaa}.phase-title{break-after:avoid}.task-card,.overview{background:white;border:1px solid #ccc;box-shadow:none}.task-head,.panel-label,.codebar{break-after:avoid}.panel{background:white!important;color:#111!important}.code{background:#f5f6f8!important;color:#111!important;border-color:#aaa;break-inside:avoid}.codebar{color:#333;background:#eee;border-color:#aaa}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}pre code{white-space:pre-wrap}.diagram{background:white}.node{fill:white;stroke:#888}.svg-label,.svg-sub{fill:#333}a{color:#111}footer{color:#333}}
+</style></head><body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="logo">A</span><span>ARISTA LABS<small>UCN · Solution series</small></span></a><div class="progress"><div><span>Lab progress</span><strong id="progress-text">0 / 11</strong></div><div class="track"><div id="progress-bar"></div></div></div><nav><a class="nav-overview" href="#overview">Topology & addressing</a><a class="nav-phase" href="#phase1"><span>01</span>Layer 2 & MLAG</a><a class="nav-task" href="#t1"><span class="nav-dot" data-dot="1"></span>01 &nbsp;Deploy & EOS CLI</a><a class="nav-task" href="#t2"><span class="nav-dot" data-dot="2"></span>02 &nbsp;MLAG peer-link</a><a class="nav-task" href="#t3"><span class="nav-dot" data-dot="3"></span>03 &nbsp;MLAG downstream</a><a class="nav-task" href="#t4"><span class="nav-dot" data-dot="4"></span>04 &nbsp;VLAN & trunk</a><a class="nav-task" href="#t5"><span class="nav-dot" data-dot="5"></span>05 &nbsp;Linux bonding</a><a class="nav-phase" href="#phase2"><span>02</span>Routing & gateway</a><a class="nav-task" href="#t6"><span class="nav-dot" data-dot="6"></span>06 &nbsp;Configure VARP</a><a class="nav-task" href="#t7"><span class="nav-dot" data-dot="7"></span>07 &nbsp;H2 migration & routes</a><a class="nav-task" href="#t8"><span class="nav-dot" data-dot="8"></span>08 &nbsp;VRRP migration</a><a class="nav-phase" href="#phase3"><span>03</span>Break/fix & restore</a><a class="nav-task" href="#t9"><span class="nav-dot" data-dot="9"></span>09 &nbsp;Fault A · LACP</a><a class="nav-task" href="#t10"><span class="nav-dot" data-dot="10"></span>10 &nbsp;Fault B · LF1</a><a class="nav-task" href="#t11"><span class="nav-dot" data-dot="11"></span>11 &nbsp;Restore VARP</a><a class="nav-overview" href="#evidence">Evidence & troubleshooting</a></nav><div class="sidebar-bottom"><button id="theme">Switch theme</button><button id="print" onclick="window.print()">Print / PDF</button><button id="reset">Reset progress</button></div></aside><main><header class="hero" id="top"><div class="eyebrow">ARISTA UCN / LAB 01 / SOLUTION GUIDE</div><h1>MLAG, LACP &amp;<br>Gateway Redundancy</h1><p>Bangun dual-homed Linux bond, buktikan L2 bridging dan inter-VLAN routing, lalu ukur recovery saat member atau peer gagal.</p><div class="meta"><span>cEOS 4.35.0F</span><span>Containerlab · Kubuntu</span><span>3 phases</span><span>11 tasks</span></div></header><div class="legend"><span><i style="--c:var(--taskline)"></i>Task</span><span><i style="--c:var(--solline)"></i>Solution</span><span><i style="--c:var(--verifyline)"></i>Verification</span><span><i style="--c:var(--expectline)"></i>Expected result</span><span><i style="--c:var(--restoreline)"></i>Restore</span></div><section id="overview" class="overview"><div class="eyebrow">LAB REFERENCE</div><h2>Topologi & addressing</h2><p>Satu YAML untuk seluruh roadmap: enam cEOS dan empat Linux container. Nama interface YAML <code>eth3</code> pada cEOS menjadi <code>Ethernet3</code> di CLI. Linux memakai nama <code>eth3</code> langsung.</p>
+<div class="diagram"><svg viewBox="0 0 760 290" role="img" aria-label="Jalur aktif Lab 01: H1 dual-homed ke LF1 dan LF2, LF2 ke SP2, SP2 ke LF3, LF3 ke H2" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2" fill="#157d80"/></marker></defs><g fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#a57bd7" d="M166 125H302M166 137H302"/><path stroke="#157d80" d="M117 160V200L234 239M351 160V200L234 239"/><path stroke="#3476ba" d="M351 105V47H515V105"/><path stroke="#157d80" d="M515 160V239"/></g><g class="node" stroke-width="1.5"><rect x="68" y="105" width="98" height="55" rx="9"/><rect x="302" y="105" width="98" height="55" rx="9"/><rect x="466" y="105" width="98" height="55" rx="9"/><rect x="384" y="16" width="98" height="55" rx="9"/><rect x="182" y="239" width="104" height="42" rx="8"/><rect x="463" y="239" width="104" height="42" rx="8"/></g><g class="svg-label" font-size="17" font-weight="700" text-anchor="middle"><text x="117" y="138">LF1</text><text x="351" y="138">LF2</text><text x="515" y="138">LF3</text><text x="433" y="50">SP2</text><text x="234" y="265">H1</text><text x="515" y="265">H2</text></g><g class="svg-sub" font-size="12" text-anchor="middle"><text x="234" y="101">Po1000 · MLAG peer-link</text><text x="234" y="119">Et3 / Et4</text><text x="234" y="190">Po10 / MLAG 10</text><text x="234" y="206">bond0 · VLAN 110</text><text x="328" y="79">Et2</text><text x="539" y="79">Et2</text><text x="356" y="32">Et2</text><text x="510" y="32">Et3</text><text x="564" y="196">Et3 → eth1</text><text x="620" y="216">VLAN 110 → 120</text></g></svg><div class="diagram-caption">Jalur aktif saja · kabel cadangan tidak ditampilkan · port mapping lengkap di tabel</div></div><div class="table-wrap"><table><thead><tr><th>Sisi A</th><th>Sisi B</th><th>Peran aktif</th></tr></thead><tbody><tr><td>LF1 Et3, Et4</td><td>LF2 Et3, Et4</td><td>Po1000 · peer-link</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 Et5 / LF2 Et5</td><td>bond0 · Po10 / MLAG 10</td></tr><tr><td>LF2 Et2</td><td>SP2 Et2</td><td>Trunk VLAN 110/120</td></tr><tr><td>SP2 Et3</td><td>LF3 Et2</td><td>Trunk VLAN 110/120</td></tr><tr><td>LF3 Et3</td><td>H2 eth1</td><td>Access VLAN 110 → 120</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Segment</th><th>LF1</th><th>LF2</th><th>VIP / Host</th></tr></thead><tbody><tr><td>Peer VLAN 4094</td><td>10.255.255.1/30</td><td>10.255.255.2/30</td><td>Hanya peer-link</td></tr><tr><td>Users VLAN 110</td><td>10.110.0.2/24</td><td>10.110.0.3/24</td><td>VIP 10.110.0.1</td></tr><tr><td>Servers VLAN 120</td><td>10.120.0.2/24</td><td>10.120.0.3/24</td><td>VIP 10.120.0.1</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Phase 1 · L2</th><th>Phase 2–3 · L3</th><th>Next hop untuk subnet remote</th></tr></thead><tbody><tr><td>H1 bond0</td><td>10.110.0.11/24</td><td>10.110.0.11/24</td><td>10.110.0.1</td></tr><tr><td>H2 eth1</td><td>10.110.0.12/24</td><td><strong>10.120.0.12/24</strong></td><td>10.120.0.1</td></tr></tbody></table></div><p>SP2 dan LF3 hanya menjadi transit L2. H2 sengaja melalui LF2 agar LF1 dapat diuji failure tanpa ikut memutus H2.</p></section><section class="phase" id="phase1"><div class="phase-title"><span class="phase-index">01</span><div><div class="eyebrow">PHASE 1</div><h2>Layer 2, LACP & MLAG</h2><p>Checkpoint Bangun · peer-link, downstream, trunk dan Linux bonding.</p></div></div><article class="task-card" id="t1"><header class="task-head"><span class="task-num">01</span><div><div class="eyebrow">TASK 01</div><h3>Deploy dan kenali EOS</h3></div><label class="complete"><input type="checkbox" data-task="1"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Deploy topologi asli ucn.clab.yml dengan prefix kosong, verifikasi versi cEOS dan akses CLI.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Dari direktori lab di Kubuntu. Pastikan nama container belum digunakan oleh lab lain. Image Linux: <code>nicolaka/netshoot:v0.13</code>.</p><div class="code"><div class="codebar"><span>KUBUNTU · Deploy</span><button class="copy" type="button">Copy</button></div><pre><code>docker ps -a --format &#x27;{{.Names}}&#x27;
+docker image inspect ceos:4.35.0F --format &#x27;{{.RepoTags}}&#x27;
+sudo modprobe bonding
+sudo containerlab deploy -t ucn.clab.yml
+sudo containerlab inspect -t ucn.clab.yml
+docker exec -it LF1 Cli</code></pre></div><p>Jika image cEOS belum ada, impor arsip yang kamu unduh dari Arista. Sesuaikan path.</p><div class="code"><div class="codebar"><span>KUBUNTU · Opsional</span><button class="copy" type="button">Copy</button></div><pre><code>docker import /path/ke/cEOS-lab-4.35.0F.tar.xz ceos:4.35.0F</code></pre></div><p>Buka terminal terpisah untuk LF2, SP2, dan LF3 dengan mengganti nama pada perintah <code>docker exec -it LF1 Cli</code>. <code>enable</code> masuk privileged EXEC, <code>configure terminal</code> mengubah running-config, <code>end</code> kembali ke EXEC, dan <code>write memory</code> menyimpan startup-config.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>EOS · LF1, LF2, SP2, LF3</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+show version
+show interfaces status</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Enam cEOS dan empat Linux container tersedia. EOS versi 4.35.0F, CLI responsif, dan port data awal shutdown. SP1, LF4, H3, EXT1 dicadangkan. Gunakan sudo docker bila diperlukan.</p></div></article><article class="task-card" id="t2"><header class="task-head"><span class="task-num">02</span><div><div class="eyebrow">TASK 02</div><h3>Bangun MLAG peer-link</h3></div><label class="complete"><input type="checkbox" data-task="2"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Buat Po1000 dengan LACP Et3/Et4 pada kedua leaf. Gunakan VLAN 4094 dan domain RACK-A untuk MLAG control traffic.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Po1000 adalah LAG lokal biasa, bukan MLAG downstream. Trunk group membatasi VLAN 4094 ke peer-link; VLAN 110/120 tetap perlu melewati peer-link.</p><div class="code"><div class="codebar"><span>LF1 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+vlan 110
+   name USERS
+vlan 120
+   name SERVERS
+vlan 4094
+   name MLAG_PEER
+   trunk group MLAG-PEER
+no spanning-tree vlan-id 4094
+interface Port-Channel1000
+   description MLAG peer-link
+   switchport mode trunk
+   switchport trunk group MLAG-PEER
+interface Ethernet3-4
+   channel-group 1000 mode active
+   no shutdown
+interface Vlan4094
+   no autostate
+   ip address 10.255.255.1/30
+mlag configuration
+   domain-id RACK-A
+   local-interface Vlan4094
+   peer-address 10.255.255.2
+   peer-link Port-Channel1000
+end</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+vlan 110
+   name USERS
+vlan 120
+   name SERVERS
+vlan 4094
+   name MLAG_PEER
+   trunk group MLAG-PEER
+no spanning-tree vlan-id 4094
+interface Port-Channel1000
+   description MLAG peer-link
+   switchport mode trunk
+   switchport trunk group MLAG-PEER
+interface Ethernet3-4
+   channel-group 1000 mode active
+   no shutdown
+interface Vlan4094
+   no autostate
+   ip address 10.255.255.2/30
+mlag configuration
+   domain-id RACK-A
+   local-interface Vlan4094
+   peer-address 10.255.255.1
+   peer-link Port-Channel1000
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF1 · Setelah kedua peer dikonfigurasi</span><button class="copy" type="button">Copy</button></div><pre><code>show port-channel dense
+show lldp neighbors
+show interfaces trunk
+show ip interface brief
+ping 10.255.255.2
+show mlag</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Verifikasi arah sebaliknya</span><button class="copy" type="button">Copy</button></div><pre><code>show port-channel dense
+show mlag
+ping 10.255.255.1</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Po1000 berisi dua member bundled; peer ping sukses; MLAG state Active, peer-link Up, local interface Up. Jangan lanjut jika peer belum sehat.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p><code>no autostate</code> dapat membuat SVI terlihat up walaupun jalur L2 belum berfungsi. Buktikan reachability dengan ping peer.</p></div></article><article class="task-card" id="t3"><header class="task-head"><span class="task-num">03</span><div><div class="eyebrow">TASK 03</div><h3>Bentuk MLAG downstream ke H1</h3></div><label class="complete"><input type="checkbox" data-task="3"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Konfigurasikan Po10 access VLAN 110, MLAG ID 10 dan LACP active pada Et5 kedua leaf.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Perintah <code>mlag 10</code> mengaitkan dua port-channel lokal sehingga H1 melihat satu LACP partner system ID. EOS tidak memerlukan aktivasi feature vPC.</p><div class="code"><div class="codebar"><span>LF1 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Port-Channel10
+   description H1 bond0
+   switchport mode access
+   switchport access vlan 110
+   spanning-tree portfast
+   mlag 10
+interface Ethernet5
+   channel-group 10 mode active
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Port-Channel10
+   description H1 bond0
+   switchport mode access
+   switchport access vlan 110
+   spanning-tree portfast
+   mlag 10
+interface Ethernet5
+   channel-group 10 mode active
+   no shutdown
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show mlag
+show mlag interfaces
+show port-channel dense</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Po10 terbentuk pada kedua leaf. Status active-full baru menjadi target setelah Linux bond di Task 05 aktif.</p></div></article><article class="task-card" id="t4"><header class="task-head"><span class="task-num">04</span><div><div class="eyebrow">TASK 04</div><h3>Bangun jalur Layer 2 ke H2</h3></div><label class="complete"><input type="checkbox" data-task="4"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Aktifkan trunk VLAN 110/120 melalui LF2–SP2–LF3 dan access VLAN 110 pada LF3 Et3.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>LF2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Ethernet2
+   description LAB01 trunk to SP2
+   switchport mode trunk
+   switchport trunk allowed vlan 110,120
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>SP2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+vlan 110
+   name USERS
+vlan 120
+   name SERVERS
+interface Ethernet2-3
+   switchport mode trunk
+   switchport trunk allowed vlan 110,120
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>LF3 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+vlan 110
+   name USERS
+vlan 120
+   name SERVERS
+interface Ethernet2
+   switchport mode trunk
+   switchport trunk allowed vlan 110,120
+   no shutdown
+interface Ethernet3
+   switchport mode access
+   switchport access vlan 110
+   spanning-tree portfast
+   no shutdown
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF2, SP2 &amp; LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show interfaces trunk
+show vlan
+show lldp neighbors
+show spanning-tree vlan 110</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Trunk mengizinkan VLAN 110 dan 120, port yang digunakan berada pada jalur forwarding VLAN 110. H2 masih access VLAN 110.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Jangan aktifkan semua uplink cadangan. Jalur tunggal via LF2 sengaja digunakan untuk fault LF1 di Phase 3. Ini bukan desain L3 leaf-spine produksi.</p></div></article><article class="task-card" id="t5"><header class="task-head"><span class="task-num">05</span><div><div class="eyebrow">TASK 05</div><h3>Konfigurasi Linux bond dan uji L2</h3></div><label class="complete"><input type="checkbox" data-task="5"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Bentuk bond 802.3ad pada H1, pasang IP 10.110.0.11/24 pada bond0 dan IP 10.110.0.12/24 pada H2 eth1.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Jalankan script bawaan lab dari direktori asal. File script tidak ikut dalam upload README, jadi isi aslinya tidak diperiksa; hasil konfigurasi diverifikasi langsung di bawah.</p><div class="code"><div class="codebar"><span>KUBUNTU · Metode utama (script asli)</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -i H1 sh -s &lt; hosts/h1.sh
+docker exec -i H2 sh -s -- l2 &lt; hosts/h2.sh</code></pre></div><p>Alternatif manual berikut hanya untuk host yang masih fresh dan jika script tidak tersedia. Jangan jalankan setelah script berhasil. Kernel bonding harus tersedia dan container perlu NET_ADMIN.</p><div class="code"><div class="codebar"><span>KUBUNTU · Alternatif manual H1</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it H1 sh
+ip link add bond0 type bond mode 802.3ad miimon 100 lacp_rate fast
+ip link set eth1 down
+ip link set eth2 down
+ip link set eth1 master bond0
+ip link set eth2 master bond0
+ip link set eth1 up
+ip link set eth2 up
+ip link set bond0 up
+ip addr replace 10.110.0.11/24 dev bond0
+exit</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Alternatif manual H2</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H2 ip link set eth1 up
+docker exec H2 ip addr replace 10.110.0.12/24 dev eth1</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>KUBUNTU · Host verification</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 ip -br addr
+docker exec H2 ip -br addr
+docker exec H1 cat /proc/net/bonding/bond0
+docker exec H1 ping -I bond0 -c 5 10.110.0.12
+docker exec H1 ip neigh show dev bond0</code></pre></div><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show mlag
+show mlag interfaces
+show port-channel dense
+show lacp peer
+show lldp neighbors
+show spanning-tree vlan 110
+show mac address-table vlan 110</code></pre></div><div class="code"><div class="codebar"><span>SP2</span><button class="copy" type="button">Copy</button></div><pre><code>show spanning-tree vlan 110</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Po10 active-full, kedua slave MII up dan aggregator ID sama; active aggregator berisi dua port. Ping H1 → H2 sukses dan neighbor H1 untuk H2 berisi MAC host tujuan, bukan MAC gateway.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p><strong>Checkpoint Bangun:</strong> simpan LLDP, STP, Po1000, MLAG interfaces, Linux bonding, dan ping L2.</p></div></article></section><section class="phase" id="phase2"><div class="phase-title"><span class="phase-index">02</span><div><div class="eyebrow">PHASE 2</div><h2>Inter-VLAN routing & gateway redundancy</h2><p>Checkpoint Verifikasi · VARP, migrasi H2, dan perbandingan VRRP.</p></div></div><article class="task-card" id="t6"><header class="task-head"><span class="task-num">06</span><div><div class="eyebrow">TASK 06</div><h3>Aktifkan inter-VLAN routing dan VARP</h3></div><label class="complete"><input type="checkbox" data-task="6"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Konfigurasikan SVI VLAN 110/120 dengan IP unik pada setiap peer, virtual IP yang sama dan virtual MAC 001c.7300.0099.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>VARP memungkinkan kedua peer menerima traffic ke virtual MAC yang sama. H2 baru dipindah subnet pada task berikutnya.</p><div class="code"><div class="codebar"><span>LF1 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+ip virtual-router mac-address 001c.7300.0099
+interface Vlan110
+   ip address 10.110.0.2/24
+   ip virtual-router address 10.110.0.1
+interface Vlan120
+   ip address 10.120.0.2/24
+   ip virtual-router address 10.120.0.1
+end</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+ip routing
+ip virtual-router mac-address 001c.7300.0099
+interface Vlan110
+   ip address 10.110.0.3/24
+   ip virtual-router address 10.110.0.1
+interface Vlan120
+   ip address 10.120.0.3/24
+   ip virtual-router address 10.120.0.1
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show ip virtual-router
+show ip interface brief
+show ip route connected
+show ip arp</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>VLAN 110 dan 120 mempunyai virtual IP .1 pada kedua peer; connected route tersedia ketika SVI operasional. Jika SVI VLAN 120 belum up, selesaikan migrasi H2 sebelum menyimpulkan kegagalan.</p></div></article><article class="task-card" id="t7"><header class="task-head"><span class="task-num">07</span><div><div class="eyebrow">TASK 07</div><h3>Pindahkan H2 ke VLAN 120 dan uji routing</h3></div><label class="complete"><input type="checkbox" data-task="7"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Ganti access VLAN LF3 Et3 menjadi 120. Ubah IP H2 menjadi 10.120.0.12/24, gateway menuju subnet H1 melalui 10.120.0.1. IP H1 tetap.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>LF3 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Ethernet3
+   switchport access vlan 120
+end</code></pre></div><p>Perubahan IP <strong>wajib</strong>. Jalankan script l3 asli bila tersedia.</p><div class="code"><div class="codebar"><span>KUBUNTU · Script H2</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -i H2 sh -s -- l3 &lt; hosts/h2.sh</code></pre></div><p>Berikut konfigurasi manual pengganti script l3 (bila tidak menggunakan script). Menghapus hanya IP data lama, bukan IP management eth0.</p><div class="code"><div class="codebar"><span>KUBUNTU · Alternatif manual H2</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H2 ip addr del 10.110.0.12/24 dev eth1
+docker exec H2 ip addr replace 10.120.0.12/24 dev eth1
+docker exec H2 ip link set eth1 up</code></pre></div><p>Pastikan specific route tersedia pada kedua host. Perintah replace aman digunakan juga setelah script selesai. Default route management tetap dipertahankan.</p><div class="code"><div class="codebar"><span>KUBUNTU · H1 &amp; H2 routes</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 ip route replace 10.120.0.0/24 via 10.110.0.1 dev bond0
+docker exec H2 ip route replace 10.110.0.0/24 via 10.120.0.1 dev eth1
+docker exec H1 ip neigh flush dev bond0
+docker exec H2 ip neigh flush dev eth1</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>KUBUNTU · Routed test</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H2 ip -br addr show dev eth1
+docker exec H1 ip route get 10.120.0.12
+docker exec H2 ip route get 10.110.0.11
+docker exec H1 ping -I bond0 -c 5 10.110.0.1
+docker exec H2 ping -I eth1 -c 5 10.120.0.1
+docker exec H1 ping -I bond0 -c 5 10.120.0.12
+docker exec H2 ping -I eth1 -c 5 10.110.0.11
+docker exec H1 ip neigh show dev bond0
+docker exec H2 ip neigh show dev eth1</code></pre></div><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show ip virtual-router
+show ip interface brief
+show ip route connected
+show ip arp</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Ping gateway dan inter-subnet sukses dua arah. H1 melihat 10.110.0.1 pada MAC 00:1c:73:00:00:99. Pada LF1 traffic ke H2 dapat melewati peer-link menuju LF2.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>Untuk membuktikan forwarding melalui kedua leaf, shutdown Et5 satu leaf bergantian, ping, lalu no shutdown sebelum berpindah sisi. Gunakan pola perintah di Task 09; pada tahap ini gateway masih VARP.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><p>Simpan checkpoint VARP sebelum mengganti mekanisme gateway.</p><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>copy running-config flash:lab01-varp.cfg
+write memory</code></pre></div><div class="code"><div class="codebar"><span>SP2 &amp; LF3</span><button class="copy" type="button">Copy</button></div><pre><code>write memory</code></pre></div></div></article><article class="task-card" id="t8"><header class="task-head"><span class="task-num">08</span><div><div class="eyebrow">TASK 08</div><h3>Ganti VARP dengan VRRP</h3></div><label class="complete"><input type="checkbox" data-task="8"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Gunakan VIP yang sama, tetapi VRRP group 110 dan 120 dengan priority LF1 120 dan LF2 100. Jangan menjalankan dua mekanisme sekaligus.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Langkah A: hapus VARP di <strong>kedua leaf</strong> sebelum memasang VRRP pada salah satu leaf.</p><div class="code"><div class="codebar"><span>LF1 &amp; LF2 · Remove VARP</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Vlan110
+   no ip virtual-router address 10.110.0.1
+interface Vlan120
+   no ip virtual-router address 10.120.0.1
+exit
+no ip virtual-router mac-address
+end</code></pre></div><p>Langkah B: konfigurasikan VRRP pada kedua peer.</p><div class="code"><div class="codebar"><span>LF1 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Vlan110
+   vrrp 110 priority-level 120
+   vrrp 110 ipv4 10.110.0.1
+interface Vlan120
+   vrrp 120 priority-level 120
+   vrrp 120 ipv4 10.120.0.1
+end</code></pre></div><div class="code"><div class="codebar"><span>LF2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Vlan110
+   vrrp 110 priority-level 100
+   vrrp 110 ipv4 10.110.0.1
+interface Vlan120
+   vrrp 120 priority-level 100
+   vrrp 120 ipv4 10.120.0.1
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show vrrp
+show mlag interfaces</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 ip neigh flush dev bond0
+docker exec H2 ip neigh flush dev eth1
+docker exec H1 ping -I bond0 -c 5 10.120.0.12
+docker exec H1 ip neigh show dev bond0
+docker exec H2 ping -I eth1 -c 5 10.110.0.11</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>VRRP memilih Master dan Backup (target LF1 Master, LF2 Backup; verifikasi aktual). Gateway MAC group 110 adalah 00:00:5e:00:01:6e, berbeda dari VARP. MLAG tetap active-full dan routed ping berhasil.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p><strong>Checkpoint Verifikasi:</strong> simpan route host, ping dua arah, gateway MAC VARP/VRRP, dan peran tiap peer. Pertahankan VRRP untuk dua fault berikut.</p></div></article></section><section class="phase" id="phase3"><div class="phase-title"><span class="phase-index">03</span><div><div class="eyebrow">PHASE 3</div><h2>Break/fix & recovery</h2><p>Checkpoint Break/fix · uji kegagalan, recovery, dan baseline sehat.</p></div></div><article class="task-card" id="t9"><header class="task-head"><span class="task-num">09</span><div><div class="eyebrow">TASK 09</div><h3>Fault A — putus satu member LACP</h3></div><label class="complete"><input type="checkbox" data-task="9"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Shutdown LF1 Et5 tanpa memutus peer-link. Amati beda antara member failure dan gateway failure.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Mulai ping kontinu di terminal tersendiri. Akhiri Ctrl-C setelah fault dan recovery untuk mencatat loss.</p><div class="code"><div class="codebar"><span>KUBUNTU · Continuous ping</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 ping -D -i 0.5 10.120.0.12</code></pre></div><div class="code"><div class="codebar"><span>LF1 · Inject fault</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Ethernet5
+   shutdown
+end
+show mlag interfaces
+show vrrp</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>KUBUNTU</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 cat /proc/net/bonding/bond0</code></pre></div><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show mlag
+show mlag interfaces
+show port-channel dense
+show lacp peer
+show vrrp</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>H1 menggunakan LF2; MLAG peer adjacency tetap aktif, satu sisi Po10 hilang. Ping seharusnya pulih setelah konvergensi; VRRP tidak wajib berpindah karena peer-link dan SVI masih berfungsi.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>LF1 · Restore</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
+interface Ethernet5
+   no shutdown
+end</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Retest</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 cat /proc/net/bonding/bond0
+docker exec H1 ping -I bond0 -c 10 10.120.0.12</code></pre></div><p>Pastikan Po10 active-full, kedua slave kembali satu aggregator. Catat loss sebelum lanjut.</p></div></article><article class="task-card" id="t10"><header class="task-head"><span class="task-num">10</span><div><div class="eyebrow">TASK 10</div><h3>Fault B — LF1 berhenti memproses paket</h3></div><label class="complete"><input type="checkbox" data-task="10"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Bekukan LF1 untuk menguji recovery MLAG, LACP dan VRRP secara bersamaan. Pastikan LF1 Master, kedua member sehat, H2 reachable.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Mulai ping kontinu baru. Docker pause mempertahankan veth dan carrier, berbeda dari mencabut kabel. Uji ini tidak menjamin perilaku identik dengan power failure perangkat fisik.</p><div class="code"><div class="codebar"><span>KUBUNTU · Terminal 1</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 ping -D -i 0.5 10.120.0.12</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Terminal 2</span><button class="copy" type="button">Copy</button></div><pre><code>docker pause LF1
+docker exec LF2 Cli -p 15 -c &#x27;show vrrp&#x27;
+docker exec LF2 Cli -p 15 -c &#x27;show mlag&#x27;
+docker exec H1 cat /proc/net/bonding/bond0</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>KUBUNTU · Ulangi setelah timer berjalan</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec LF2 Cli -p 15 -c &quot;show vrrp&quot;
+docker exec LF2 Cli -p 15 -c &quot;show mlag&quot;
+docker exec LF2 Cli -p 15 -c &quot;show mlag interfaces&quot;
+docker exec H1 cat /proc/net/bonding/bond0</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Target: LF2 menjadi Master, H1 memakai member LF2, ping pulih. MII dapat tetap up meskipun LACP telah mengeluarkan member dari aggregator. Catat hasil aktual, termasuk apabila cEOS tidak berperilaku seperti target.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>KUBUNTU · Restore</span><button class="copy" type="button">Copy</button></div><pre><code>docker unpause LF1
+docker exec LF1 Cli -p 15 -c &#x27;show mlag interfaces&#x27;
+docker exec LF1 Cli -p 15 -c &#x27;show vrrp&#x27;
+docker exec H1 cat /proc/net/bonding/bond0
+docker exec H1 ping -I bond0 -c 10 10.120.0.12
+docker exec H2 ping -I eth1 -c 10 10.110.0.11</code></pre></div><p>Tunggu MLAG adjacency stabil, Po10 active-full, kedua slave satu aggregator, dan VRRP stabil. Jika tertunda, periksa <code>show mlag detail</code> serta <code>show lacp peer</code>. Akhiri ping kontinu dan simpan loss.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p>LF2 tidak menjadi target pause pada lab asli karena LF2 adalah satu-satunya jalur H2. Memutus LF2 akan memutus jalur data ke H2 meskipun MLAG host masih memiliki LF1.</p></div></article><article class="task-card" id="t11"><header class="task-head"><span class="task-num">11</span><div><div class="eyebrow">TASK 11</div><h3>Pulihkan VARP dan simpan checkpoint</h3></div><label class="complete"><input type="checkbox" data-task="11"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Kembalikan lab ke checkpoint VARP yang sehat dan kumpulkan bukti tracker.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Hapus VRRP pada kedua leaf terlebih dahulu, lalu restore file VARP yang dibuat pada Task 07.</p><div class="code"><div class="codebar"><span>LF1 &amp; LF2 · Remove VRRP</span><button class="copy" type="button">Copy</button></div><pre><code>enable
+configure terminal
+interface Vlan110
+   no vrrp 110
+interface Vlan120
+   no vrrp 120
+end</code></pre></div><div class="code"><div class="codebar"><span>LF1 &amp; LF2 · Restore checkpoint</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:lab01-varp.cfg
+write memory</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Clear neighbor cache</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 ip neigh flush dev bond0
+docker exec H2 ip neigh flush dev eth1</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>LF1 &amp; LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show mlag
+show mlag interfaces
+show ip virtual-router
+show vrrp</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec H1 ping -I bond0 -c 5 10.120.0.12
+docker exec H2 ping -I eth1 -c 5 10.110.0.11
+docker exec H1 ip neigh show dev bond0
+docker exec H1 cat /proc/net/bonding/bond0</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>VARP aktif kembali, VRRP group sudah dihapus, virtual MAC 00:1c:73:00:00:99, Po10 active-full, ping routed dua arah sukses. LF3 Et3 tetap VLAN 120 dan H2 tetap IP 10.120.0.12/24.</p></div><div class="panel note"><div class="panel-label">DESIGN NOTE</div><p><strong>Checkpoint Break/fix:</strong> simpan waktu mulai/pulih, packet loss, MLAG/LACP/VRRP saat fault dan retest kedua skenario.</p></div></article></section><section class="overview" id="evidence"><div class="eyebrow">LAB CLOSEOUT</div><h2>Evidence & troubleshooting</h2><div class="table-wrap"><table><thead><tr><th>Checkpoint</th><th>Bukti yang disimpan</th></tr></thead><tbody><tr><td>Bangun</td><td>LLDP, STP, Po1000 dua member, Po10 active-full, bond aggregator dua slave, ping L2.</td></tr><tr><td>Verifikasi</td><td>Route host, ping routed dua arah, MAC VARP dan VRRP, peran masing-masing peer.</td></tr><tr><td>Break/fix</td><td>Waktu mulai/pulih, packet loss aktual, status MLAG/LACP/VRRP, hasil retest.</td></tr></tbody></table></div><label class="notes-label" for="notes">Catatan hasil lab</label><textarea id="notes" placeholder="Catat command yang invalid, hasil ping, atau perilaku cEOS yang berbeda..."></textarea><p class="small">Checklist dan catatan tersimpan lokal di browser jika penyimpanan file lokal didukung.</p><h3>Jika hasil berbeda</h3><div class="table-wrap"><table><thead><tr><th>Gejala</th><th>Pemeriksaan pertama</th></tr></thead><tbody><tr><td>Peer SVI up, MLAG inactive</td><td>Ping peer; periksa domain-id, peer-address, Po1000, VLAN 4094 dan trunk group. no autostate bukan bukti jalur L2 sehat.</td></tr><tr><td>Peer active, Po10 belum active-full</td><td>Cocokkan MLAG ID, VLAN access, LACP active Et5; periksa partner MAC dan aggregator ID H1.</td></tr><tr><td>Ping L2 berhasil, routed gagal</td><td>Cek LF3 Et3 VLAN 120, IP H2, specific route dua arah, trunk VLAN 120, status SVI.</td></tr><tr><td>Bond operation not supported</td><td>sudo modprobe bonding; pastikan driver bonding host dan NET_ADMIN container.</td></tr><tr><td>Config lama muncul saat deploy ulang</td><td>Startup-config mungkin tersimpan di direktori lab; arsipkan hasil sebelum reset.</td></tr></tbody></table></div><h3>Stop atau reset lab</h3><p>Untuk berhenti tanpa meminta cleanup:</p><div class="code"><div class="codebar"><span>KUBUNTU</span><button class="copy" type="button">Copy</button></div><pre><code>sudo containerlab destroy -t ucn.clab.yml</code></pre></div><p>Saat deploy kembali, jalankan ulang script H1 dan H2 sesuai fase karena state Linux bersifat runtime. Pastikan checkpoint sudah dicadangkan sebelum cleanup.</p><div class="code"><div class="codebar"><span>KUBUNTU · Reset lab (destructive)</span><button class="copy" type="button">Copy</button></div><pre><code>sudo containerlab destroy -t ucn.clab.yml --cleanup
+sudo containerlab deploy -t ucn.clab.yml</code></pre></div><h3>Referensi dan catatan revisi</h3><ul><li><a href="https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation">Arista EOS — Multi-Chassis Link Aggregation</a></li><li><a href="https://www.arista.com/en/um-eos/eos-port-channels-and-lacp">Arista EOS — Port Channels and LACP</a></li><li><a href="https://www.arista.com/en/um-eos/eos-vrrp-and-varp">Arista EOS — VRRP and VARP</a></li><li><a href="https://containerlab.dev/manual/kinds/ceos/">Containerlab — Arista cEOS</a></li></ul><p>Basis: README(1).md yang diunggah. Revisi: pecah menjadi task, ganti command port-channel yang invalid, gunakan show lacp peer (terdokumentasi Arista), tambahkan konfigurasi IP dan route host eksplisit serta alternatif manual untuk host fresh. Seluruh alamat, port, MLAG ID, virtual MAC, prioritas VRRP, dan dua fault asli dipertahankan. Script host tidak disertakan pada upload. Command belum dieksekusi langsung pada cEOS 4.35.0F; catat perbedaan aktual jika ada. Diagram hanya menunjukkan jalur aktif.</p></section><footer>Arista UCN · Lab 01 · Solution Guide v2.0 · Offline HTML</footer></main></div><script>(()=>{const key='arista-lab01-v2';let data={done:{},notes:'',theme:'light'};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');data={...data,...saved,done:saved.done||{}}}catch(e){}const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}};const update=()=>{const checks=[...document.querySelectorAll('[data-task]')];checks.forEach(c=>{c.checked=!!data.done[c.dataset.task];c.closest('.task-card').classList.toggle('completed',c.checked);document.querySelector('[data-dot="'+c.dataset.task+'"]').classList.toggle('done',c.checked)});const n=checks.filter(c=>c.checked).length;document.getElementById('progress-text').textContent=n+' / '+checks.length;document.getElementById('progress-bar').style.width=(100*n/checks.length)+'%'};document.querySelectorAll('[data-task]').forEach(c=>c.addEventListener('change',()=>{data.done[c.dataset.task]=c.checked;save();update()}));const notes=document.getElementById('notes');notes.value=data.notes;notes.addEventListener('input',()=>{data.notes=notes.value;save()});const theme=()=>{document.documentElement.dataset.theme=data.theme;document.getElementById('theme').textContent=data.theme==='dark'?'Light mode':'Dark mode'};document.getElementById('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';save();theme()});document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset checklist? Catatan tidak akan dihapus.')){data.done={};save();update()}});document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const text=b.closest('.code').querySelector('code').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}b.textContent=ok?'Copied!':'Select manually';setTimeout(()=>b.textContent='Copy',1700)}));if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){document.querySelectorAll('nav a.active').forEach(a=>a.classList.remove('active'));const a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.classList.add('active')}}},{rootMargin:'-5% 0px -80% 0px'});document.querySelectorAll('.task-card,#overview,#evidence').forEach(e=>obs.observe(e))}theme();update()})();</script></body></html>

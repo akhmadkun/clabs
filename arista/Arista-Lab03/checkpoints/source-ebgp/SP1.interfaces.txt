@@ -1,0 +1,10 @@
+                                                                        Address
+Interface       IP Address          Status     Protocol          MTU    Owner  
+--------------- ------------------- ---------- ------------- ---------- -------
+Ethernet1       10.0.1.0/31         up         up               1500           
+Ethernet2       10.0.1.2/31         up         up               1500           
+Ethernet3       10.0.1.4/31         up         up               1500           
+Ethernet4       10.0.1.6/31         up         up               1500           
+Loopback0       10.255.0.101/32     up         up              65535           
+Management0     172.20.20.8/24      up         up               1500           
+

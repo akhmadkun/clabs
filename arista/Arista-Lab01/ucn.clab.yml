@@ -1,0 +1,54 @@
+name: ucn
+prefix: ""
+topology:
+  kinds:
+    arista_ceos:
+      image: ceos:4.35.0F
+    linux:
+      image: nicolaka/netshoot:v0.13
+      cmd: sleep infinity
+      cap-add: [NET_ADMIN]
+  nodes:
+    SP1:
+      kind: arista_ceos
+      startup-config: startup/SP1.cfg
+    SP2:
+      kind: arista_ceos
+      startup-config: startup/SP2.cfg
+    LF1:
+      kind: arista_ceos
+      startup-config: startup/LF1.cfg
+    LF2:
+      kind: arista_ceos
+      startup-config: startup/LF2.cfg
+    LF3:
+      kind: arista_ceos
+      startup-config: startup/LF3.cfg
+    LF4:
+      kind: arista_ceos
+      startup-config: startup/LF4.cfg
+    H1:
+      kind: linux
+    H2:
+      kind: linux
+    H3:
+      kind: linux
+    EXT1:
+      kind: linux
+  links:
+    - endpoints: ["SP1:eth1", "LF1:eth1"]
+    - endpoints: ["SP1:eth2", "LF2:eth1"]
+    - endpoints: ["SP1:eth3", "LF3:eth1"]
+    - endpoints: ["SP1:eth4", "LF4:eth1"]
+    - endpoints: ["SP2:eth1", "LF1:eth2"]
+    - endpoints: ["SP2:eth2", "LF2:eth2"]
+    - endpoints: ["SP2:eth3", "LF3:eth2"]
+    - endpoints: ["SP2:eth4", "LF4:eth2"]
+    - endpoints: ["LF1:eth3", "LF2:eth3"]
+    - endpoints: ["LF1:eth4", "LF2:eth4"]
+    - endpoints: ["LF1:eth5", "H1:eth1"]
+    - endpoints: ["LF2:eth5", "H1:eth2"]
+    - endpoints: ["LF3:eth3", "H2:eth1"]
+    - endpoints: ["LF4:eth3", "H3:eth1"]
+    - endpoints: ["LF3:eth4", "H3:eth2"]
+    - endpoints: ["LF4:eth4", "EXT1:eth1"]
