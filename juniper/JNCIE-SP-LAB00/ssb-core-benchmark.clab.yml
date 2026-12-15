@@ -1,0 +1,133 @@
+name: jncie-ssb-benchmark
+prefix: ''
+mgmt:
+  network: jncie-ssb-benchmark-mgmt
+  ipv4-subnet: 172.29.91.0/24
+topology:
+  kinds:
+    juniper_vjunosrouter:
+      image: vrnetlab/juniper_vjunos-router:25.4R1.12
+      exec:
+      - sh -c 'nohup /.venv/bin/python3 -m http.server 81 --bind 0.0.0.0 --directory
+        /labconfigs >/tmp/config-http.log 2>&1 &'
+    linux:
+      image: nicolaka/netshoot:v0.13
+      cmd: sleep infinity
+  nodes:
+    r1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.11
+      binds:
+      - ./configs_ssb_benchmark/r1:/labconfigs:rw
+    r2:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.12
+      binds:
+      - ./configs_ssb_benchmark/r2:/labconfigs:rw
+    r3:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.13
+      binds:
+      - ./configs_ssb_benchmark/r3:/labconfigs:rw
+    r4:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.14
+      binds:
+      - ./configs_ssb_benchmark/r4:/labconfigs:rw
+    r5:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.15
+      binds:
+      - ./configs_ssb_benchmark/r5:/labconfigs:rw
+    r6:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.16
+      binds:
+      - ./configs_ssb_benchmark/r6:/labconfigs:rw
+    r7:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.17
+      binds:
+      - ./configs_ssb_benchmark/r7:/labconfigs:rw
+    r8:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.18
+      binds:
+      - ./configs_ssb_benchmark/r8:/labconfigs:rw
+    rr:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 172.29.91.19
+      binds:
+      - ./configs_ssb_benchmark/rr:/labconfigs:rw
+    core-sw:
+      kind: linux
+      mgmt-ipv4: 172.29.91.100
+      exec:
+      - ip link add br-core type bridge
+      - ip link set br-core up
+      - ip link set eth1 master br-core
+      - ip link set eth2 master br-core
+      - ip link set eth3 master br-core
+      - ip link set eth4 master br-core
+      - ip link set eth5 master br-core
+      - ip link set eth6 master br-core
+      - ip link set eth7 master br-core
+      - ip link set eth8 master br-core
+      - ip link set eth9 master br-core
+      - ip link set eth10 master br-core
+      - ip link set eth11 master br-core
+    vr1:
+      kind: linux
+      mgmt-ipv4: 172.29.91.101
+    vr2:
+      kind: linux
+      mgmt-ipv4: 172.29.91.102
+    s1:
+      kind: linux
+      mgmt-ipv4: 172.29.91.110
+  links:
+  - endpoints:
+    - r1:eth5
+    - core-sw:eth1
+  - endpoints:
+    - r2:eth5
+    - core-sw:eth2
+  - endpoints:
+    - r3:eth5
+    - core-sw:eth3
+  - endpoints:
+    - r4:eth5
+    - core-sw:eth4
+  - endpoints:
+    - r5:eth5
+    - core-sw:eth5
+  - endpoints:
+    - r6:eth5
+    - core-sw:eth6
+  - endpoints:
+    - r7:eth5
+    - core-sw:eth7
+  - endpoints:
+    - r8:eth5
+    - core-sw:eth8
+  - endpoints:
+    - rr:eth2
+    - core-sw:eth9
+  - endpoints:
+    - vr1:eth1
+    - core-sw:eth10
+  - endpoints:
+    - vr2:eth1
+    - core-sw:eth11
+  - endpoints:
+    - r1:eth2
+    - r2:eth2
+  - endpoints:
+    - r1:eth3
+    - r2:eth3
+  - endpoints:
+    - r5:eth2
+    - r6:eth2
+  - endpoints:
+    - r5:eth3
+    - r6:eth3

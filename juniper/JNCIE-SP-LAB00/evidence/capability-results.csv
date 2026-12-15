@@ -1,0 +1,18 @@
+Feature,A CP,A DP,A Evidence,B CP,B DP,B Evidence,Planned detailed qualification
+CLI / load override / rollback,Untested,Untested,,Untested,Untested,,LAB00
+IPv4/IPv6 forwarding,Untested,Untested,,Untested,Untested,,LAB00
+OSPF/IS-IS/BFD,Untested,Untested,,Untested,Untested,,LAB00 / LAB02
+MP-BGP / RR,Untested,Untested,,Untested,Untested,,LAB00 / LAB03
+LACP and VLAN tagging,Untested,Untested,,Untested,Untested,,LAB01
+LDP forwarding,Untested,Untested,,Untested,Untested,,LAB00 / LAB04
+RSVP-TE and protection,Untested,Untested,,Untested,Untested,,LAB04
+SR-MPLS and TI-LFA,Untested,Untested,,Untested,Untested,,LAB05
+L3VPN / VRF table label,Untested,Untested,,Untested,Untested,,LAB06
+L2Circuit / BGP L2VPN,Untested,Untested,,Untested,Untested,,LAB07
+VPLS / normalization,Untested,Untested,,Untested,Untested,,LAB07
+EVPN-MPLS multihoming,Untested,Untested,,Untested,Untested,,LAB07
+PIM / NG-MVPN,Untested,Untested,,Untested,Untested,,LAB06
+CoS classifier/policer/scheduler,Untested,Untested,,Untested,Untested,,LAB09
+Junos scripts,Untested,Untested,,Untested,Untested,,LAB01
+Telemetry / sampling,Untested,Untested,,Untested,Untested,,LAB09
+L2VPN stitching iw0/l2iw,Untested,Untested,,Untested,Untested,,LAB07 / LAB11

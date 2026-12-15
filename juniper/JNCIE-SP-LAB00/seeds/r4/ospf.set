@@ -1,0 +1,28 @@
+set system host-name r4
+set routing-options router-id 4.4.4.4
+set routing-options autonomous-system 65000
+set interfaces lo0 unit 0 family inet address 4.4.4.4/32
+set interfaces lo0 unit 0 family inet6 address 2001:db8:ffff::4/128
+set interfaces ge-0/0/0 description CORE-R2
+set interfaces ge-0/0/0 unit 0 family inet address 10.10.24.2/30
+set interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:24::2/64
+set interfaces ge-0/0/1 description CORE-R3
+set interfaces ge-0/0/1 unit 0 family inet address 10.10.34.2/30
+set interfaces ge-0/0/1 unit 0 family inet6 address 2001:db8:34::2/64
+set interfaces ge-0/0/2 description CORE-R6
+set interfaces ge-0/0/2 unit 0 family inet address 10.10.46.1/30
+set interfaces ge-0/0/2 unit 0 family inet6 address 2001:db8:46::1/64
+set protocols ospf area 0.0.0.0 interface lo0.0 passive
+set protocols ospf3 area 0.0.0.0 interface lo0.0 passive
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 bfd-liveness-detection minimum-interval 1000
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 bfd-liveness-detection multiplier 3
+set protocols ospf3 area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 bfd-liveness-detection minimum-interval 1000
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 bfd-liveness-detection multiplier 3
+set protocols ospf3 area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 bfd-liveness-detection minimum-interval 1000
+set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 bfd-liveness-detection multiplier 3
+set protocols ospf3 area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solution Guide</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#f2f5f9;color:#142d42}aside{position:fixed;inset:0 auto 0 0;width:235px;background:#102c42;color:#e2edf5;padding:22px;overflow:auto}aside a{display:block;color:#d8e7f0;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff18}main{margin-left:235px;padding:32px;max-width:1200px}header,section{background:white;border:1px solid #d7e2ec;border-radius:12px;padding:22px;margin-bottom:18px}h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:30px}h2{font-size:22px}h3{font-size:16px;margin-top:18px}.tag{font-size:12px;font-weight:800;letter-spacing:1.4px;color:#087d80}.note{border-left:4px solid #b57936;background:#fff8e9;padding:12px 14px;margin:12px 0}.verify{border-left:4px solid #18816e;padding:10px 14px;background:#edf8f3}.code{position:relative;background:#102537;color:#e0ecf5;border-radius:8px;padding:14px;margin:12px 0}.code small{display:block;color:#8bd5d2;font-weight:bold;padding-right:70px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 Consolas,monospace;margin:10px 0 0}button{background:#0d6571;color:white;border:0;border-radius:6px;padding:6px 11px;cursor:pointer} .code button{position:absolute;right:8px;top:8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #dce4ec;text-align:left;padding:8px;vertical-align:top}th{background:#e9f0f5}img{max-width:100%;height:auto}a{color:#176978}.dark{background:#111d2a;color:#e1ebf4}.dark section,.dark header{background:#1c2e3d;border-color:#34495a}.dark .note{background:#4a3b28}.dark .verify{background:#193d38}.dark th{background:#283f50}.dark a{color:#8bd5d2}label{display:block;padding:5px 0} @media(max-width:800px){aside{position:static;width:auto}main{margin:0;padding:12px}}@media print{aside,button{display:none}main{margin:0;padding:0}section{break-inside:auto}.code{color:#111;background:#eee}body{background:white;color:#111}}</style><body><aside><div class="tag" style="color:#8bd5d2">JNCIE-SP · LAB00</div><h2>Solution Guide</h2><button onclick="toggle()">Light / dark</button> <button onclick="print()">Print</button><a href="#overview">Overview</a><a href="#deploy">Deployment & staged benchmark</a><a href="#checkpoint">A-W01-01 · Build and load checkpoints</a><a href="#smoke">A-W01-02 · OSPF / IS-IS / BGP / MPLS smoke</a><a href="#blind">A-W01-03 · Blind troubleshooting solution</a><a href="#bbench">Environment B · staged capacity benchmark</a><a href="#matrix">Capability disposition</a></aside><main><header><div class="tag">ROADMAP V1.1 · WEEK 01</div><h1>Solution Guide</h1><p>Step-by-step operational verification and recovery.</p><p><b>Environment A:</b> 7 h &nbsp; | &nbsp; <b>Environment B:</b> 4 h &nbsp; | &nbsp; <b>Platform:</b> vJunos 25.4R1.12</p></header><section id="overview"><h2>Overview</h2><p>Use the fixed topology and original qualification drills from Master Roadmap v1.1, Compact Lab Tasks rows 5–7. This is an original training lab, not a reproduction of SSB solutions.</p><img src="topology.svg" alt="Compact physical topology"><p><a href="addressing.md">Exact link and address plan</a> · <a href="README.md">Deployment README</a></p><div class="note">Open the blind troubleshooting answer section only after the first attempt. Use isolated lab only. Generated full checkpoints contain real lab credentials/configuration; keep them local.</div></section><section id="deploy"><h2>Deployment & staged benchmark</h2><div class="code"><small>HOST · preflight</small><button onclick="copyCode(this)">Copy</button><pre>bash scripts/preflight.sh
+docker pull nicolaka/netshoot:v0.13</pre></div><p>Check subnet overlap and name conflicts first. Deploy and destroy each partial stage; no redeployment is required between configuration checkpoints once full A is up. Use --max-workers 2 if supported; otherwise omit it.</p><div class="code"><small>HOST · stage 2</small><button onclick="copyCode(this)">Copy</button><pre>sudo containerlab deploy -t compact.clab.yml --node-filter r1,r2 --max-workers 2
+# Wait until both guests are ready, SSH and run commit check; record timings.
+bash scripts/benchmark.sh jncie-compact
+sudo containerlab destroy -t compact.clab.yml --node-filter r1,r2</pre></div><div class="code"><small>HOST · stage 4</small><button onclick="copyCode(this)">Copy</button><pre>sudo containerlab deploy -t compact.clab.yml --node-filter r1,r2,r3,r4 --max-workers 2
+bash scripts/benchmark.sh jncie-compact
+sudo containerlab destroy -t compact.clab.yml --node-filter r1,r2,r3,r4</pre></div><div class="code"><small>HOST · full A</small><button onclick="copyCode(this)">Copy</button><pre>sudo containerlab deploy -t compact.clab.yml --max-workers 2
+sudo containerlab inspect -t compact.clab.yml
+bash scripts/benchmark.sh jncie-compact
+docker logs --tail 50 r1
+ssh admin@172.29.90.11</pre></div><div class="verify">Expected: all six guests respond on SSH/NETCONF. The two spare host attachments are intentionally not addressed. Do not use --reconfigure on unrelated labs.</div></section><section id="checkpoint"><h2>A-W01-01 · Build and load checkpoints</h2><p>Run compiler only against fresh lab nodes with a clean candidate. It locks candidate, captures real committed config, merges each scenario, commit-checks, saves hierarchical text, rolls back uncommitted changes, and unlocks. No commit is performed. If baseline exists it is preserved, so do not recapture a dirty lab.</p><div class="code"><small>HOST · one-time setup</small><button onclick="copyCode(this)">Copy</button><pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install junos-eznc
+python scripts/prepare-checkpoints.py --with-broken
+# Use your actual lab login password when prompted.
+docker exec r1 ls -l /labconfigs
+docker exec r1 cat /tmp/config-http.log</pre></div><div class="code"><small>R1 · operational / config</small><button onclick="copyCode(this)">Copy</button><pre>show version
+show interfaces terse | match fxp
+show configuration system management-instance
+show route table mgmt_junos.inet.0
+file copy http://10.0.0.2:81/lab00-smoke.cfg /var/tmp/lab00-smoke.cfg routing-instance mgmt_junos
+configure
+load override http://10.0.0.2:81/lab00-smoke.cfg routing-instance mgmt_junos
+show | compare
+commit check
+commit confirmed 5
+run show interfaces terse
+# Confirm from an independently opened SSH session, then:
+commit
+exit</pre></div><p>Use the same URL on each router: 10.0.0.2 is the local launcher address in your known wrapper, not the host Docker IP. If HTTP fails check routing instance and launcher log; do not commit an incomplete snapshot. If PyEZ fails, use the manual fallback in README.</p><div class="code"><small>R1 · restore test</small><button onclick="copyCode(this)">Copy</button><pre>configure
+load override http://10.0.0.2:81/lab00-base.cfg routing-instance mgmt_junos
+show | compare
+commit check
+commit confirmed 5
+# Verify fresh SSH and then confirm.
+commit
+exit</pre></div><div class="code"><small>HOST · out-of-band console</small><button onclick="copyCode(this)">Copy</button><pre>telnet 172.29.90.11 5000
+# Use existing console credentials; do not change management during qualification.</pre></div><div class="verify">Expected: reconnect before/after profile change, base restores cleanly; no management lockout.</div></section><section id="smoke"><h2>A-W01-02 · OSPF / IS-IS / BGP / MPLS smoke</h2><p>Load the OSPF checkpoint on all six routers using the same workflow; then switch all six to smoke. Measure a representative commit using Junos commit history and a stopwatch. BFD timing is a lab observation, not hardware performance.</p><div class="code"><small>ALL ROUTERS · OSPF profile</small><button onclick="copyCode(this)">Copy</button><pre>configure
+load override http://10.0.0.2:81/lab00-ospf.cfg routing-instance mgmt_junos
+commit check
+commit confirmed 5
+# Verify management, confirm.
+commit
+exit
+show ospf neighbor
+show ospf3 neighbor
+show bfd session
+show route protocol ospf
+show route table inet6.0 protocol ospf3</pre></div><div class="code"><small>ALL ROUTERS · switch to smoke</small><button onclick="copyCode(this)">Copy</button><pre>configure
+load override http://10.0.0.2:81/lab00-smoke.cfg routing-instance mgmt_junos
+commit check
+commit confirmed 5
+# Verify management, confirm.
+commit
+exit
+show isis adjacency
+show isis database
+show ldp neighbor
+show ldp session
+show route table inet.3
+show route table mpls.0
+show bgp summary</pre></div><div class="code"><small>R1 · routing / forwarding</small><button onclick="copyCode(this)">Copy</button><pre>ping 5.5.5.5 source 1.1.1.1 count 5
+ping inet6 2001:db8:ffff::5 source 2001:db8:ffff::1 count 5
+show route 198.18.2.0/24 extensive
+show route forwarding-table destination 198.18.2.2</pre></div><div class="code"><small>HOST · endpoints</small><button onclick="copyCode(this)">Copy</button><pre>docker exec h1 ping -c 5 198.18.2.2
+docker exec h2 ping -c 5 198.18.1.2</pre></div><p>Capture on the actual selected R1 outgoing core interface (eth1 or eth3; check FIB). Run capture in one terminal and ping in another.</p><div class="code"><small>HOST · sample label capture</small><button onclick="copyCode(this)">Copy</button><pre>docker exec r1 tcpdump -ni eth1 -e -c 5 ether proto 0x8847
+# If tcpdump is absent in launcher, use host nsenter:
+# sudo nsenter -t &quot;$(docker inspect -f {{.State.Pid}} r1)&quot; -n tcpdump -ni eth1 -e -c 5 ether proto 0x8847</pre></div><div class="verify">Expected: eight active core links; R3 five BGP peers; other routers one BGP peer each. Two host prefixes are exchanged by BGP only. Both pings pass, and packet capture / forwarding lookup proves whether LDP labels are actually used. If traffic is IP-only, CP pass and MPLS DP unproven; investigate resolution rather than marking success.</div></section><section id="blind"><h2>A-W01-03 · Blind troubleshooting solution</h2><details><summary><b>Reveal only after completing blind attempt</b></summary><p>Fault 1: R6–R4 IS-IS disabled on R6. Fault 2: R5 BGP group has unmatched authentication key. Fault 3: R2 LDP interface towards R4 disabled.</p><div class="code"><small>R6</small><button onclick="copyCode(this)">Copy</button><pre>show isis adjacency
+show configuration protocols isis | display set
+configure
+delete protocols isis interface ge-0/0/0.0 disable
+commit
+exit</pre></div><div class="code"><small>R5</small><button onclick="copyCode(this)">Copy</button><pre>show bgp neighbor 3.3.3.3
+show log messages | match BGP
+configure
+delete protocols bgp group CORE authentication-key
+commit
+exit</pre></div><div class="code"><small>R2</small><button onclick="copyCode(this)">Copy</button><pre>show ldp neighbor
+show configuration protocols ldp | display set
+configure
+delete protocols ldp interface ge-0/0/2.0 disable
+commit
+exit</pre></div><p>Repeat all smoke checks and capture before/after evidence. R6 can still reach the core through R5, so a successful ping alone is not proof of repair.</p></details></section><section id="bbench"><h2>Environment B · staged capacity benchmark</h2><div class="code"><small>HOST</small><button onclick="copyCode(this)">Copy</button><pre>sudo containerlab destroy -t compact.clab.yml
+sudo containerlab deploy -t ssb-core-benchmark.clab.yml --max-workers 2
+sudo containerlab inspect -t ssb-core-benchmark.clab.yml
+bash scripts/benchmark.sh jncie-ssb-benchmark
+docker exec core-sw bridge link
+ssh admin@172.29.91.11</pre></div><p>SSB original p117 shows two direct AE bundles R1–R2 and R5–R6 (ge-0/0/1 and /2); other core connectivity uses VLAN units on ge-0/0/4. Benchmark replicates these physical ingredients with one shared bridge. RR port and external placeholders are provisional; no actual CE routing, VLAN services or SSB checkpoint in B yet.</p><div class="code"><small>R1 / R2 · physical verification</small><button onclick="copyCode(this)">Copy</button><pre>show interfaces terse | match &quot;ge-0/0/[124]&quot;
+configure
+commit check
+exit</pre></div><p>Repeat SSH checks for R1–R8/RR (.11–.19). Record peak and steady memory, CPU, responsiveness and commit timing. Do not claim SSB forwarding pass from a boot benchmark.</p></section><section id="matrix"><h2>Capability disposition</h2><p>Core smoke covers only the profiles supplied here. Detailed qualification is staged with the technology curriculum. Record Pass / Fail / Partial / Untested / N/A for CP and DP separately, citing command/traffic evidence.</p><table><tr><th>Feature family</th><th>Qualification plan</th></tr><tr><td>CLI / load override / rollback</td><td>HTTP recovery now</td></tr><tr><td>IPv4/IPv6 forwarding</td><td>IPv4/IPv6 now</td></tr><tr><td>OSPF/IS-IS/BFD</td><td>OSPF/IS-IS/BFD now</td></tr><tr><td>MP-BGP / RR</td><td>RR IPv4 now; MP families LAB03/06</td></tr><tr><td>LACP and VLAN tagging</td><td>LAB01</td></tr><tr><td>LDP forwarding</td><td>LDP now; advanced LAB04</td></tr><tr><td>RSVP-TE and protection</td><td>LAB04</td></tr><tr><td>SR-MPLS and TI-LFA</td><td>LAB05</td></tr><tr><td>L3VPN / VRF table label</td><td>LAB06</td></tr><tr><td>L2Circuit / BGP L2VPN</td><td>LAB07</td></tr><tr><td>VPLS / normalization</td><td>LAB07</td></tr><tr><td>EVPN-MPLS multihoming</td><td>LAB07</td></tr><tr><td>PIM / NG-MVPN</td><td>LAB06</td></tr><tr><td>CoS classifier/policer/scheduler</td><td>LAB09</td></tr><tr><td>Junos scripts</td><td>LAB01</td></tr><tr><td>Telemetry / sampling</td><td>LAB09</td></tr><tr><td>L2VPN stitching iw0/l2iw</td><td>LAB07/11</td></tr></table></section></main><script>function copyCode(b){const t=b.parentNode.querySelector('pre').innerText;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>b.textContent='Copied').catch(()=>fallback(t,b))}else fallback(t,b)}function fallback(t,b){let x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();try{document.execCommand('copy');b.textContent='Copied'}catch(e){b.textContent='Select text'}x.remove()}function toggle(){document.body.classList.toggle('dark');try{localStorage.setItem('lab00-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}}try{if(localStorage.getItem('lab00-theme')==='dark')document.body.classList.add('dark')}catch(e){}document.querySelectorAll('input[type=checkbox]').forEach(c=>{let k=document.title+'-'+c.id;try{c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',()=>localStorage.setItem(k,c.checked?'1':'0'))}catch(e){}})</script></body></html>

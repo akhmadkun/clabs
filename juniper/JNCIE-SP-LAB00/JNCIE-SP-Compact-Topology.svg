@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="940" viewBox="0 0 1800 940" role="img" aria-labelledby="title desc">
+<title id="title">JNCIE-SP Compact Expert Lab — physical topology</title>
+<desc id="desc">Six Junos routers, two customer hosts, thirteen data-plane links. Management-only S1 is omitted.</desc>
+<defs>
+ <style>
+ text{font-family:Consolas,'Liberation Mono',monospace;fill:#233b4e}
+ .headline{font-size:32px;font-weight:700;letter-spacing:-1px}
+ .subtitle{font-size:17px;fill:#62778a}
+ .zone{font-size:17px;font-weight:700;letter-spacing:1.1px;fill:#516e83}
+ .site{font-size:17px;font-weight:700;fill:#785b31}
+ .subnet{font-size:17px;font-weight:700;fill:#236478}
+ .port{font-size:15px;fill:#324b5f}
+ .accesslabel{font-size:15px;fill:#8a602a}
+ .small{font-size:15px;fill:#607485}
+ .nodeid{font-size:25px;font-weight:bold;fill:white}
+ .core{stroke:#286b80;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .access{stroke:#a77b3d;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .spare{stroke:#8a98a3;stroke-width:3;stroke-dasharray:9 7;fill:none;stroke-linecap:round}
+ .access-spare{stroke:#a77b3d;stroke-width:3;stroke-dasharray:9 7;fill:none;stroke-linecap:round}
+ </style>
+ <g id="router">
+  <path d="M -52 -14 L -52 19 C -52 34 52 34 52 19 L 52 -14 Z" fill="#20536f" stroke="#16465f" stroke-width="1.6"/>
+  <ellipse cx="0" cy="-14" rx="52" ry="20" fill="#397c9c" stroke="#16465f" stroke-width="1.6"/>
+  <g fill="#fff" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M-12 -20 L-34 -27 M-34 -27 L-23 -28 M-34 -27 L-28 -20" fill="none"/>
+   <path d="M12 -20 L34 -27 M34 -27 L23 -28 M34 -27 L28 -20" fill="none"/>
+   <path d="M-12 -8 L-34 -1 M-34 -1 L-23 0 M-34 -1 L-28 -8" fill="none"/>
+   <path d="M12 -8 L34 -1 M34 -1 L23 0 M34 -1 L28 -8" fill="none"/>
+  </g>
+ </g>
+ <g id="host">
+  <rect x="-48" y="-40" width="96" height="64" rx="5" fill="#fff" stroke="#8b6b43" stroke-width="2.5"/>
+  <rect x="-40" y="-32" width="80" height="46" rx="2" fill="#f5e8d3"/>
+  <path d="M-10 25 V35 H-28 V39 H28 V35 H10 V25" fill="#a77b3d"/>
+  <path d="M-22 -17 L-11 -7 L-22 3 M-3 3 H19" stroke="#8b6b43" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+</defs>
+<rect width="1800" height="940" fill="#ffffff"/>
+<text x="55" y="61" class="headline">JNCIE-SP  /  Compact Expert Lab</text>
+<text x="57" y="92" class="subtitle">Environment A · reusable physical topology · LAB00 baseline</text>
+<path d="M55 117 H1745" stroke="#d8e1e8" stroke-width="1.5"/>
+<rect x="300" y="143" width="1200" height="641" rx="20" fill="#f4f9fc" stroke="#d2e1eb" stroke-width="1.6"/>
+<text x="900" y="177" text-anchor="middle" class="zone" style="fill:#235870;font-size:20px">SERVICE PROVIDER BACKBONE</text>
+<text x="420" y="220" text-anchor="middle" class="zone">PE / ACCESS</text>
+<text x="900" y="220" text-anchor="middle" class="zone">P / TRANSIT</text>
+<text x="1380" y="220" text-anchor="middle" class="zone">PE / ACCESS</text>
+<text x="125" y="388" text-anchor="middle" class="site">CUSTOMER A</text>
+<text x="1675" y="388" text-anchor="middle" class="site">CUSTOMER B</text>
+
+<g data-endpoints="r1:eth3 r3:eth1">
+<path d="M472 300 H848" class="core" />
+</g>
+<text x="660" y="281" class="subnet" text-anchor="middle">10.10.13.0/30</text>
+<text x="487" y="325" class="port" text-anchor="start">ge-0/0/2</text>
+<text x="833" y="325" class="port" text-anchor="end">ge-0/0/0</text>
+<g data-endpoints="r2:eth3 r4:eth1">
+<path d="M472 650 H848" class="core" />
+</g>
+<text x="660" y="631" class="subnet" text-anchor="middle">10.10.24.0/30</text>
+<text x="487" y="675" class="port" text-anchor="start">ge-0/0/2</text>
+<text x="833" y="675" class="port" text-anchor="end">ge-0/0/0</text>
+<g data-endpoints="r3:eth3 r5:eth1">
+<path d="M952 300 H1328" class="core" />
+</g>
+<text x="1140" y="281" class="subnet" text-anchor="middle">10.10.35.0/30</text>
+<text x="967" y="325" class="port" text-anchor="start">ge-0/0/2</text>
+<text x="1313" y="325" class="port" text-anchor="end">ge-0/0/0</text>
+<g data-endpoints="r4:eth3 r6:eth1">
+<path d="M952 650 H1328" class="core" />
+</g>
+<text x="1140" y="631" class="subnet" text-anchor="middle">10.10.46.0/30</text>
+<text x="967" y="675" class="port" text-anchor="start">ge-0/0/2</text>
+<text x="1313" y="675" class="port" text-anchor="end">ge-0/0/0</text>
+<g data-endpoints="r1:eth1 r2:eth1">
+<path d="M394 327 V616" class="core" />
+</g>
+<g data-endpoints="r1:eth2 r2:eth2">
+<path d="M446 327 V616" class="spare" />
+</g>
+<text x="378" y="371" class="port" text-anchor="end">ge-0/0/0</text>
+<text x="378" y="580" class="port" text-anchor="end">ge-0/0/0</text>
+<text x="460" y="371" class="port" text-anchor="start">ge-0/0/1</text>
+<text x="460" y="550" class="port" text-anchor="start">ge-0/0/1</text>
+<text x="378" y="465" class="subnet" text-anchor="end">10.10.12.0/30</text>
+<text x="461" y="465" class="small" text-anchor="start">Spare / AE</text>
+<g data-endpoints="r3:eth2 r4:eth2">
+<path d="M900 328 V460 M900 489 V616" class="core" />
+</g>
+<text x="915" y="371" class="port" text-anchor="start">ge-0/0/1</text>
+<text x="915" y="580" class="port" text-anchor="start">ge-0/0/1</text>
+<text x="915" y="406" class="subnet" text-anchor="start">10.10.34.0/30</text>
+<g data-endpoints="r5:eth2 r6:eth2">
+<path d="M1380 328 V616" class="core" />
+</g>
+<text x="1396" y="371" class="port" text-anchor="start">ge-0/0/1</text>
+<text x="1396" y="580" class="port" text-anchor="start">ge-0/0/1</text>
+<text x="1363" y="465" class="subnet" text-anchor="end">10.10.56.0/30</text>
+<g data-endpoints="r2:eth4 r5:eth3">
+<path d="M469 631 L1331 319" class="core" />
+</g>
+<text x="525" y="590" class="port" transform="rotate(-19.9 525 590)">ge-0/0/3</text>
+<text x="1290" y="357" class="port" text-anchor="end" transform="rotate(-19.9 1290 357)">ge-0/0/2</text>
+<text x="1123" y="437" class="subnet" text-anchor="middle">10.10.25.0/30</text>
+<g data-endpoints="r1:eth5 h1:eth1">
+<path d="M367 300 L173 449" class="access" />
+</g>
+<g data-endpoints="r2:eth5 h1:eth2">
+<path d="M367 650 L173 502" class="access-spare" />
+</g>
+<g data-endpoints="r5:eth5 h2:eth1">
+<path d="M1433 300 L1627 449" class="access" />
+</g>
+<g data-endpoints="r6:eth5 h2:eth2">
+<path d="M1433 650 L1627 502" class="access-spare" />
+</g>
+<text x="356" y="286" class="accesslabel" text-anchor="end">ge-0/0/4</text>
+<text x="356" y="680" class="accesslabel" text-anchor="end">ge-0/0/4</text>
+<text x="1444" y="286" class="accesslabel" text-anchor="start">ge-0/0/4</text>
+<text x="1444" y="680" class="accesslabel" text-anchor="start">ge-0/0/4</text>
+<text x="194" y="394" class="accesslabel" text-anchor="start">eth1</text>
+<text x="184" y="565" class="accesslabel" text-anchor="start">eth2</text>
+<text x="1606" y="394" class="accesslabel" text-anchor="end">eth1</text>
+<text x="1616" y="565" class="accesslabel" text-anchor="end">eth2</text>
+<g transform="translate(420 300)"><use href="#router" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#router"/><text x="0" y="23" class="nodeid" text-anchor="middle">R1</text></g>
+<g transform="translate(420 650)"><use href="#router" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#router"/><text x="0" y="23" class="nodeid" text-anchor="middle">R2</text></g>
+<g transform="translate(900 300)"><use href="#router" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#router"/><text x="0" y="23" class="nodeid" text-anchor="middle">R3</text></g>
+<text x="900" y="252" class="small" text-anchor="middle">RR in LAB00</text>
+<g transform="translate(900 650)"><use href="#router" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#router"/><text x="0" y="23" class="nodeid" text-anchor="middle">R4</text></g>
+<g transform="translate(1380 300)"><use href="#router" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#router"/><text x="0" y="23" class="nodeid" text-anchor="middle">R5</text></g>
+<g transform="translate(1380 650)"><use href="#router" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#router"/><text x="0" y="23" class="nodeid" text-anchor="middle">R6</text></g>
+<g transform="translate(125 475)"><use href="#host" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#host"/></g>
+<text x="125" y="583" class="site" text-anchor="middle">H1</text>
+<text x="125" y="608" class="small" text-anchor="middle">198.18.1.2/24</text>
+<text x="125" y="632" class="small" text-anchor="middle">GW 198.18.1.1</text>
+<g transform="translate(1675 475)"><use href="#host" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#host"/></g>
+<text x="1675" y="583" class="site" text-anchor="middle">H2</text>
+<text x="1675" y="608" class="small" text-anchor="middle">198.18.2.2/24</text>
+<text x="1675" y="632" class="small" text-anchor="middle">GW 198.18.2.1</text>
+<text x="900" y="750" class="small" text-anchor="middle">AS 65000  •  lo0: n.n.n.n/32  •  Core IPv4: lower router number .1 / higher .2</text>
+<path d="M55 818 H1745" stroke="#d8e1e8" stroke-width="1.5"/>
+<path d="M57 851 H104" class="core"/><text x="117" y="857" class="small">Active core</text>
+<path d="M320 851 H367" class="access"/><text x="380" y="857" class="small">Active access</text>
+<path d="M620 851 H667" class="spare"/><text x="680" y="857" class="small">Reserved physical link</text>
+<path d="M1060 839 V845 M1060 857 V863 M1040 851 H1080" class="core"/><text x="1093" y="857" class="small">Crossing, not connected</text>
+<text x="57" y="905" class="small">13 physical links · Native Junos interface labels · Management network and S1 omitted for clarity.</text>
+<text x="1743" y="905" class="small" text-anchor="end">compact.clab.yml</text>
+</svg>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>JNCIE-SP | LAB01 Solution Guide v1.1</title><style>
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#162535;--muted:#53667a;--line:#dbe3ec;--nav:#122237;--navink:#dce7f5;--accent:#126b83;--taskbg:#fff6e4;--taskline:#bb7919;--solbg:#f0f6fd;--solline:#3476ba;--verifybg:#f2f2fa;--verifyline:#7864ab;--expectbg:#eaf7ef;--expectline:#28815d;--notebg:#f3f5f8;--restorebg:#fdf2ee;--restoreline:#a45b46;--code:#142236;--codeink:#e6edf6;--node:#eaf2f9;--nodestroke:#8da6c1;--shadow:0 3px 12px #1d344509}
+html[data-theme=dark]{color-scheme:dark;--bg:#101820;--card:#18232f;--ink:#e6edf4;--muted:#a8b8c9;--line:#354455;--nav:#0b1421;--navink:#dce7f5;--accent:#7cd1e2;--taskbg:#30281c;--taskline:#dfad53;--solbg:#182e42;--solline:#78afe9;--verifybg:#29273a;--verifyline:#b6a1ee;--expectbg:#17352b;--expectline:#68c89f;--notebg:#222e3b;--restorebg:#362722;--restoreline:#e3a18b;--code:#0c1623;--codeink:#e6edf6;--node:#253d52;--nodestroke:#80a5c4;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.62}a{color:var(--accent);text-underline-offset:3px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4ba8d4;outline-offset:3px}.shell{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav);color:var(--navink);padding:26px 18px 20px}.brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-weight:750;font-size:15px;letter-spacing:.09em}.brand small{display:block;font-size:11px;color:#99aec7;letter-spacing:.04em;font-weight:500}.logo{width:39px;height:39px;display:grid;place-items:center;border:1px solid #76b6c5;border-radius:10px;color:#a4e2ed;font-size:23px}.progress{margin:26px 0 20px;padding:12px;background:#ffffff0c;border:1px solid #ffffff16;border-radius:9px;font-size:12px}.progress>div:first-child{display:flex;justify-content:space-between}.track{height:6px;background:#ffffff20;border-radius:10px;margin-top:8px;overflow:hidden}#progress-bar{height:100%;width:0;background:#64d5b2;transition:width .2s}nav a{display:block;text-decoration:none;color:#becde0;padding:5px 9px;border-radius:6px;line-height:1.45;font-size:12px}nav a:hover,nav a.active{background:#ffffff13;color:white}nav .nav-phase{color:#fff;font-weight:700;font-size:13px;margin-top:14px}nav .nav-phase span{color:#81c7d6;margin-right:8px}nav .nav-task{padding-left:18px;display:flex;align-items:center;gap:7px}.nav-dot{width:7px;height:7px;border-radius:50%;border:1px solid #8a9eb6;flex:none}.nav-dot.done{background:#64d5b2;border-color:#64d5b2}.nav-overview{margin-top:10px;font-weight:650}.sidebar-bottom{display:flex;flex-wrap:wrap;gap:6px;margin-top:23px}.sidebar-bottom button{border:1px solid #ffffff30;border-radius:6px;color:#dce7f5;background:transparent;padding:6px 9px;font-size:11px}.sidebar-bottom button:hover{background:#ffffff18}main{width:100%;max-width:1120px;margin:auto;padding:34px 46px 64px;min-width:0}.hero{border-radius:14px;background:linear-gradient(125deg,#102d49,#164b66 70%,#14697a);color:#fff;padding:33px 36px 30px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-70px;top:-95px;width:300px;height:300px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.hero .eyebrow{color:#b3e4ef}h1,h2,h3{line-height:1.22;margin:0;font-weight:750;letter-spacing:-.025em}h1{font-size:clamp(28px,3.7vw,43px);margin:10px 0 12px;max-width:680px}h2{font-size:26px}h3{font-size:20px}.hero p{color:#dbedf5;max-width:680px;margin:0}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}.meta span{font-size:12px;border:1px solid #ffffff35;border-radius:6px;padding:4px 9px;background:#ffffff08}.legend{display:flex;flex-wrap:wrap;gap:14px;margin:17px 0 28px;font-size:12px;color:var(--muted)}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}.overview{padding:25px 28px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:32px;box-shadow:var(--shadow)}.overview h2{margin:4px 0 12px}.overview h3{margin:26px 0 10px}.diagram{padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:18px 0}.diagram svg{width:100%;height:auto;display:block;max-height:300px}.node{fill:var(--node);stroke:var(--nodestroke)}.svg-label{fill:var(--ink)}.svg-sub{fill:var(--muted)}.diagram-caption{text-align:center;color:var(--muted);font-size:12px}.table-wrap{overflow-x:auto;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{background:var(--bg);font-weight:700;color:var(--muted)}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}.phase{margin-top:40px}.phase-title{display:flex;gap:15px;align-items:flex-start;margin:0 0 19px}.phase-index{background:var(--nav);color:white;border-radius:9px;display:grid;place-items:center;flex:none;width:49px;height:49px;font-size:22px;font-weight:700}.phase-title p{color:var(--muted);margin:6px 0 0;font-size:14px}.phase-title .eyebrow{margin-bottom:3px}.task-card{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:24px;padding:23px;box-shadow:var(--shadow);scroll-margin-top:16px}.task-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}.task-num{border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--accent);font-size:20px;font-weight:750;line-height:1}.task-head>div{flex:1}.task-head .eyebrow{font-size:10px;margin-bottom:4px}.complete{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer}.complete input{accent-color:#248261;width:17px;height:17px}.task-card.completed .task-num{background:var(--expectbg);border-color:var(--expectline)}.panel{border-radius:7px;border-left:4px solid var(--stripe);background:var(--panelbg);padding:15px 18px;margin:12px 0}.panel.task{--stripe:var(--taskline);--panelbg:var(--taskbg)}.panel.solution{--stripe:var(--solline);--panelbg:var(--solbg)}.panel.verify{--stripe:var(--verifyline);--panelbg:var(--verifybg)}.panel.expected{--stripe:var(--expectline);--panelbg:var(--expectbg)}.panel.restore{--stripe:var(--restoreline);--panelbg:var(--restorebg)}.panel.note{--stripe:#8394a6;--panelbg:var(--notebg)}.panel-label{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--stripe);margin-bottom:7px}.panel p{margin:7px 0 12px}.panel>:last-child{margin-bottom:0}p{margin:10px 0 14px}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}p code,td code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}.code{margin:12px 0 16px;background:var(--code);border-radius:8px;overflow:hidden;color:var(--codeink);border:1px solid #33465b}.codebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-bottom:1px solid #ffffff18;background:#ffffff07;color:#b9d3e9;font-size:11px;letter-spacing:.035em;font-weight:650}.copy{border:1px solid #ffffff35;color:#e9f2ff;background:transparent;border-radius:5px;padding:3px 9px;font-size:11px}.copy:hover{background:#ffffff15}pre{margin:0;padding:14px 16px;overflow-x:auto;line-height:1.55;tab-size:3;font-size:13px}pre code{font-size:inherit;color:inherit;white-space:pre}.notes-label{display:block;font-weight:700;margin-top:18px}textarea{display:block;width:100%;min-height:100px;margin:8px 0;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;resize:vertical}.small{font-size:12px;color:var(--muted)}footer{font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:900px){.shell{grid-template-columns:220px minmax(0,1fr)}.sidebar{padding:20px 12px}main{padding:24px 20px}.hero{padding:26px}.task-card{padding:17px}.panel{padding:12px 13px}.overview{padding:20px}}
+@media(max-width:660px){.shell{display:block}.sidebar{height:auto;position:static;padding:18px}.sidebar nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}.sidebar nav .nav-task{padding-left:8px}.sidebar nav .nav-phase{grid-column:1/-1}.progress{margin:15px 0 8px}.sidebar-bottom{margin-top:12px}main{padding:16px 12px}.hero{padding:24px 19px}.task-card{padding:13px}.task-head{gap:8px}.task-head h3{font-size:17px}.panel{padding:10px 12px}.overview{padding:17px}.diagram{padding:4px}.phase-title h2{font-size:22px}}
+@media print{html{color-scheme:light!important}body{background:white;color:#111;font-size:11pt}.shell{display:block}.sidebar,.copy,.complete,.legend,textarea,.notes-label,.small{display:none!important}main{max-width:none;padding:0}.hero{background:white!important;color:#111!important;padding:10px 0 20px;border-bottom:2px solid #222;border-radius:0}.hero p,.hero .eyebrow{color:#333}.hero:after{display:none}.meta span{border-color:#aaa}.phase-title{break-after:avoid}.task-card,.overview{background:white;border:1px solid #ccc;box-shadow:none}.task-head,.panel-label,.codebar{break-after:avoid}.panel{background:white!important;color:#111!important}.code{background:#f5f6f8!important;color:#111!important;border-color:#aaa;break-inside:avoid}.codebar{color:#333;background:#eee;border-color:#aaa}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}pre code{white-space:pre-wrap}.diagram{background:white}.node{fill:white;stroke:#888}.svg-label,.svg-sub{fill:#333}a{color:#111}footer{color:#333}}
+
+.diagram svg{max-height:none!important;min-width:780px}.diagram{overflow:auto}.panel.trouble{--stripe:var(--restoreline);--panelbg:var(--restorebg)}.checktable td:first-child{white-space:nowrap}.phase-title{scroll-margin-top:20px}.task-card .panel ul{padding-left:20px}.scope{font-size:13px}.hero h1{max-width:none}.diagram svg text{font-family:Consolas,"Liberation Mono",monospace}@media print{.diagram svg{min-width:0}.panel.trouble{background:white!important}.diagram{overflow:visible}}</style></head><body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="logo">J</span><span>JNCIE-SP<small>Compact · Solution Guide</small></span></a><div class="progress"><div><span>Lab progress</span><strong id="progress-text">0 / 9</strong></div><div class="track"><div id="progress-bar"></div></div></div><nav><a class="nav-overview" href="#overview">Topology &amp; addressing</a><a class="nav-phase" href="#phase0"><span>00</span>Start checkpoint</a><a class="nav-task" href="#t1"><span class="nav-dot" data-dot="1"></span>01  Establish the known-good starting state</a><a class="nav-phase" href="#phase1"><span>01</span>AAA &amp; management services</a><a class="nav-task" href="#t2"><span class="nav-dot" data-dot="2"></span>02  Prove AAA fallback and command authorization</a><a class="nav-task" href="#t3"><span class="nav-dot" data-dot="3"></span>03  Qualify authenticated services and SNMPv3</a><a class="nav-phase" href="#phase2"><span>02</span>Routing Engine protection</a><a class="nav-task" href="#t4"><span class="nav-dot" data-dot="4"></span>04  Build an IPv4 Routing Engine protection policy</a><a class="nav-task" href="#t5"><span class="nav-dot" data-dot="5"></span>05  Prove dynamic BGP neighbor authorization</a><a class="nav-phase" href="#phase3"><span>03</span>Interfaces &amp; native scripting</a><a class="nav-task" href="#t6"><span class="nav-dot" data-dot="6"></span>06  Migrate the R1–R2 link to LACP</a><a class="nav-task" href="#t7"><span class="nav-dot" data-dot="7"></span>07  Validate VRRP tracked-uplink behavior</a><a class="nav-task" href="#t8"><span class="nav-dot" data-dot="8"></span>08  Deploy and verify native Junos scripts</a><a class="nav-phase" href="#phase4"><span>04</span>Closeout</a><a class="nav-task" href="#t9"><span class="nav-dot" data-dot="9"></span>09  Save evidence and restore the reusable lab</a><a class="nav-overview" href="#evidence">Evidence &amp; SSB mapping</a></nav><div class="sidebar-bottom"><button id="theme">Switch theme</button><button id="print" onclick="window.print()">Print / PDF</button><button id="reset">Reset progress</button></div></aside><main><header class="hero" id="top"><div class="eyebrow">JNCIE-SP / LAB01 / SOLUTION GUIDE v1.1</div><h1>System Features &amp;<br/>RE Protection</h1><p>Prove management access, protect the Routing Engine, qualify LACP and VRRP, and deploy native Junos scripts. Configure → Explain → Verify → Break → Troubleshoot → Restore.</p><div class="meta"><span>vJunos-router 25.4R1.12</span><span>Week 02</span><span>3 expert drills</span><span>9 tasks</span><span>7h compact allocation</span></div></header><div class="legend"><span><i style="--c:var(--taskline)"></i>Task</span><span><i style="--c:var(--verifyline)"></i>Verification</span><span><i style="--c:var(--solline)"></i>Solution</span><span><i style="--c:var(--expectline)"></i>Expected result</span><span><i style="--c:var(--restoreline)"></i>Restore / troubleshooting</span></div><section class="overview" id="overview"><div class="eyebrow">LAB REFERENCE</div><h2>Topology &amp; addressing</h2><p>Single deployment: six vJunos routers, H1/H2 and existing S1. This is Environment A, not an exact reproduction of the eight-router SSB environment. Start with the supplied standalone LAB01 configuration; all tasks are continuous except deliberate checkpoints. No PyEZ, NETCONF, or generation scripts. Use native Junos CLI. The three SLAX files are native exam-topic exercises only.</p><div class="diagram"><div style="overflow:auto"><svg aria-labelledby="title desc" height="940" role="img" style="width:100%;height:auto" viewbox="0 0 1800 940" width="1800" xmlns="http://www.w3.org/2000/svg">
+<title id="title">JNCIE-SP Compact Expert Lab — physical topology</title>
+<desc id="desc">Six Junos routers, two customer hosts, thirteen data-plane links. Management-only S1 is omitted.</desc>
+<defs>
+<style>
+ text{font-family:Consolas,'Liberation Mono',monospace;fill:#233b4e}
+ .headline{font-size:32px;font-weight:700;letter-spacing:-1px}
+ .subtitle{font-size:17px;fill:#62778a}
+ .zone{font-size:17px;font-weight:700;letter-spacing:1.1px;fill:#516e83}
+ .site{font-size:17px;font-weight:700;fill:#785b31}
+ .subnet{font-size:17px;font-weight:700;fill:#236478}
+ .port{font-size:15px;fill:#324b5f}
+ .accesslabel{font-size:15px;fill:#8a602a}
+ .small{font-size:15px;fill:#607485}
+ .nodeid{font-size:25px;font-weight:bold;fill:white}
+ .core{stroke:#286b80;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .access{stroke:#a77b3d;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .spare{stroke:#8a98a3;stroke-width:3;stroke-dasharray:9 7;fill:none;stroke-linecap:round}
+ .access-spare{stroke:#a77b3d;stroke-width:3;stroke-dasharray:9 7;fill:none;stroke-linecap:round}
+ </style>
+<g id="router">
+<path d="M -52 -14 L -52 19 C -52 34 52 34 52 19 L 52 -14 Z" fill="#20536f" stroke="#16465f" stroke-width="1.6"></path>
+<ellipse cx="0" cy="-14" fill="#397c9c" rx="52" ry="20" stroke="#16465f" stroke-width="1.6"></ellipse>
+<g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+<path d="M-12 -20 L-34 -27 M-34 -27 L-23 -28 M-34 -27 L-28 -20" fill="none"></path>
+<path d="M12 -20 L34 -27 M34 -27 L23 -28 M34 -27 L28 -20" fill="none"></path>
+<path d="M-12 -8 L-34 -1 M-34 -1 L-23 0 M-34 -1 L-28 -8" fill="none"></path>
+<path d="M12 -8 L34 -1 M34 -1 L23 0 M34 -1 L28 -8" fill="none"></path>
+</g>
+</g>
+<g id="host">
+<rect fill="#fff" height="64" rx="5" stroke="#8b6b43" stroke-width="2.5" width="96" x="-48" y="-40"></rect>
+<rect fill="#f5e8d3" height="46" rx="2" width="80" x="-40" y="-32"></rect>
+<path d="M-10 25 V35 H-28 V39 H28 V35 H10 V25" fill="#a77b3d"></path>
+<path d="M-22 -17 L-11 -7 L-22 3 M-3 3 H19" fill="none" stroke="#8b6b43" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path>
+</g>
+</defs>
+<rect fill="#ffffff" height="940" width="1800"></rect>
+<text class="headline" x="55" y="61">JNCIE-SP  /  Compact Expert Lab</text>
+<text class="subtitle" x="57" y="92">Environment A · reusable physical topology · LAB01 baseline</text>
+<path d="M55 117 H1745" stroke="#d8e1e8" stroke-width="1.5"></path>
+<rect fill="#f4f9fc" height="641" rx="20" stroke="#d2e1eb" stroke-width="1.6" width="1200" x="300" y="143"></rect>
+<text class="zone" style="fill:#235870;font-size:20px" text-anchor="middle" x="900" y="177">SERVICE PROVIDER BACKBONE</text>
+<text class="zone" text-anchor="middle" x="420" y="220">PE / ACCESS</text>
+<text class="zone" text-anchor="middle" x="900" y="220">P / TRANSIT</text>
+<text class="zone" text-anchor="middle" x="1380" y="220">PE / ACCESS</text>
+<text class="site" text-anchor="middle" x="125" y="388">CUSTOMER A</text>
+<text class="site" text-anchor="middle" x="1675" y="388">CUSTOMER B</text>
+<g data-endpoints="r1:eth3 r3:eth1">
+<path class="core" d="M472 300 H848"></path>
+</g>
+<text class="subnet" text-anchor="middle" x="660" y="281">10.10.13.0/30</text>
+<text class="port" text-anchor="start" x="487" y="325">ge-0/0/2</text>
+<text class="port" text-anchor="end" x="833" y="325">ge-0/0/0</text>
+<g data-endpoints="r2:eth3 r4:eth1">
+<path class="core" d="M472 650 H848"></path>
+</g>
+<text class="subnet" text-anchor="middle" x="660" y="631">10.10.24.0/30</text>
+<text class="port" text-anchor="start" x="487" y="675">ge-0/0/2</text>
+<text class="port" text-anchor="end" x="833" y="675">ge-0/0/0</text>
+<g data-endpoints="r3:eth3 r5:eth1">
+<path class="core" d="M952 300 H1328"></path>
+</g>
+<text class="subnet" text-anchor="middle" x="1140" y="281">10.10.35.0/30</text>
+<text class="port" text-anchor="start" x="967" y="325">ge-0/0/2</text>
+<text class="port" text-anchor="end" x="1313" y="325">ge-0/0/0</text>
+<g data-endpoints="r4:eth3 r6:eth1">
+<path class="core" d="M952 650 H1328"></path>
+</g>
+<text class="subnet" text-anchor="middle" x="1140" y="631">10.10.46.0/30</text>
+<text class="port" text-anchor="start" x="967" y="675">ge-0/0/2</text>
+<text class="port" text-anchor="end" x="1313" y="675">ge-0/0/0</text>
+<g data-endpoints="r1:eth1 r2:eth1">
+<path class="core" d="M394 327 V616"></path>
+</g>
+<g data-endpoints="r1:eth2 r2:eth2">
+<path class="spare" d="M446 327 V616"></path>
+</g>
+<text class="port" text-anchor="end" x="378" y="371">ge-0/0/0</text>
+<text class="port" text-anchor="end" x="378" y="580">ge-0/0/0</text>
+<text class="port" text-anchor="start" x="460" y="371">ge-0/0/1</text>
+<text class="port" text-anchor="start" x="460" y="550">ge-0/0/1</text>
+<text class="subnet" text-anchor="end" x="378" y="465">10.10.12.0/30</text>
+<text class="small" text-anchor="start" x="461" y="465">Spare / AE</text>
+<g data-endpoints="r3:eth2 r4:eth2">
+<path class="core" d="M900 328 V460 M900 489 V616"></path>
+</g>
+<text class="port" text-anchor="start" x="915" y="371">ge-0/0/1</text>
+<text class="port" text-anchor="start" x="915" y="580">ge-0/0/1</text>
+<text class="subnet" text-anchor="start" x="915" y="406">10.10.34.0/30</text>
+<g data-endpoints="r5:eth2 r6:eth2">
+<path class="core" d="M1380 328 V616"></path>
+</g>
+<text class="port" text-anchor="start" x="1396" y="371">ge-0/0/1</text>
+<text class="port" text-anchor="start" x="1396" y="580">ge-0/0/1</text>
+<text class="subnet" text-anchor="end" x="1363" y="465">10.10.56.0/30</text>
+<g data-endpoints="r2:eth4 r5:eth3">
+<path class="core" d="M469 631 L1331 319"></path>
+</g>
+<text class="port" transform="rotate(-19.9 525 590)" x="525" y="590">ge-0/0/3</text>
+<text class="port" text-anchor="end" transform="rotate(-19.9 1290 357)" x="1290" y="357">ge-0/0/2</text>
+<text class="subnet" text-anchor="middle" x="1123" y="437">10.10.25.0/30</text>
+<g data-endpoints="r1:eth5 h1:eth1">
+<path class="access" d="M367 300 L173 449"></path>
+</g>
+<g data-endpoints="r2:eth5 h1:eth2">
+<path class="access-spare" d="M367 650 L173 502"></path>
+</g>
+<g data-endpoints="r5:eth5 h2:eth1">
+<path class="access" d="M1433 300 L1627 449"></path>
+</g>
+<g data-endpoints="r6:eth5 h2:eth2">
+<path class="access-spare" d="M1433 650 L1627 502"></path>
+</g>
+<text class="accesslabel" text-anchor="end" x="356" y="286">ge-0/0/4</text>
+<text class="accesslabel" text-anchor="end" x="356" y="680">ge-0/0/4</text>
+<text class="accesslabel" text-anchor="start" x="1444" y="286">ge-0/0/4</text>
+<text class="accesslabel" text-anchor="start" x="1444" y="680">ge-0/0/4</text>
+<text class="accesslabel" text-anchor="start" x="194" y="394">eth1</text>
+<text class="accesslabel" text-anchor="start" x="184" y="565">eth2</text>
+<text class="accesslabel" text-anchor="end" x="1606" y="394">eth1</text>
+<text class="accesslabel" text-anchor="end" x="1616" y="565">eth2</text>
+<g transform="translate(420 300)"><use href="#router" xlink:href="#router" xmlns:xlink="http://www.w3.org/1999/xlink"></use><text class="nodeid" text-anchor="middle" x="0" y="23">R1</text></g>
+<g transform="translate(420 650)"><use href="#router" xlink:href="#router" xmlns:xlink="http://www.w3.org/1999/xlink"></use><text class="nodeid" text-anchor="middle" x="0" y="23">R2</text></g>
+<g transform="translate(900 300)"><use href="#router" xlink:href="#router" xmlns:xlink="http://www.w3.org/1999/xlink"></use><text class="nodeid" text-anchor="middle" x="0" y="23">R3</text></g>
+<text class="small" text-anchor="middle" x="900" y="252">RR in LAB01</text>
+<g transform="translate(900 650)"><use href="#router" xlink:href="#router" xmlns:xlink="http://www.w3.org/1999/xlink"></use><text class="nodeid" text-anchor="middle" x="0" y="23">R4</text></g>
+<g transform="translate(1380 300)"><use href="#router" xlink:href="#router" xmlns:xlink="http://www.w3.org/1999/xlink"></use><text class="nodeid" text-anchor="middle" x="0" y="23">R5</text></g>
+<g transform="translate(1380 650)"><use href="#router" xlink:href="#router" xmlns:xlink="http://www.w3.org/1999/xlink"></use><text class="nodeid" text-anchor="middle" x="0" y="23">R6</text></g>
+<g transform="translate(125 475)"><use href="#host" xlink:href="#host" xmlns:xlink="http://www.w3.org/1999/xlink"></use></g>
+<text class="site" text-anchor="middle" x="125" y="583">H1</text>
+<text class="small" text-anchor="middle" x="125" y="608">198.18.1.2/24</text>
+<text class="small" text-anchor="middle" x="125" y="632">GW 198.18.1.1</text>
+<g transform="translate(1675 475)"><use href="#host" xlink:href="#host" xmlns:xlink="http://www.w3.org/1999/xlink"></use></g>
+<text class="site" text-anchor="middle" x="1675" y="583">H2</text>
+<text class="small" text-anchor="middle" x="1675" y="608">198.18.2.2/24</text>
+<text class="small" text-anchor="middle" x="1675" y="632">GW 198.18.2.1</text>
+<text class="small" text-anchor="middle" x="900" y="750">AS 65000  •  lo0: n.n.n.n/32  •  Core IPv4: lower router number .1 / higher .2</text>
+<path d="M55 818 H1745" stroke="#d8e1e8" stroke-width="1.5"></path>
+<path class="core" d="M57 851 H104"></path><text class="small" x="117" y="857">Active core</text>
+<path class="access" d="M320 851 H367"></path><text class="small" x="380" y="857">Active access</text>
+<path class="spare" d="M620 851 H667"></path><text class="small" x="680" y="857">Reserved physical link</text>
+<path class="core" d="M1060 839 V845 M1060 857 V863 M1040 851 H1080"></path><text class="small" x="1093" y="857">Crossing, not connected</text>
+<text class="small" x="57" y="905">13 physical links · Native Junos interface labels · Management network and S1 omitted for clarity.</text>
+<text class="small" text-anchor="end" x="1743" y="905">compact.clab.yml</text>
+</svg></div><div class="diagram-caption">Master compact topology · LAB01 baseline (physical links unchanged). LAB01 temporarily uses the spare R1–R2 member and H1 secondary link.</div></div><div class="table-wrap"><table><thead><tr><th>Link</th><th>Endpoint A</th><th>Endpoint B</th><th>IPv4 A/B</th><th>IPv6 A/B</th></tr></thead><tbody><tr><td>R1–R2</td><td>ge-0/0/0 / eth1</td><td>ge-0/0/0 / eth1</td><td>10.10.12.1 / .2 (/30)</td><td>2001:db8:12::1 / ::2 (/64)</td></tr><tr><td>R1–R2 spare</td><td>ge-0/0/1 / eth2</td><td>ge-0/0/1 / eth2</td><td>Reserved for AE</td><td>—</td></tr><tr><td>R1–R3</td><td>ge-0/0/2 / eth3</td><td>ge-0/0/0 / eth1</td><td>10.10.13.1 / .2 (/30)</td><td>2001:db8:13::1 / ::2 (/64)</td></tr><tr><td>R2–R4</td><td>ge-0/0/2 / eth3</td><td>ge-0/0/0 / eth1</td><td>10.10.24.1 / .2 (/30)</td><td>2001:db8:24::1 / ::2 (/64)</td></tr><tr><td>R3–R4</td><td>ge-0/0/1 / eth2</td><td>ge-0/0/1 / eth2</td><td>10.10.34.1 / .2 (/30)</td><td>2001:db8:34::1 / ::2 (/64)</td></tr><tr><td>R3–R5</td><td>ge-0/0/2 / eth3</td><td>ge-0/0/0 / eth1</td><td>10.10.35.1 / .2 (/30)</td><td>2001:db8:35::1 / ::2 (/64)</td></tr><tr><td>R4–R6</td><td>ge-0/0/2 / eth3</td><td>ge-0/0/0 / eth1</td><td>10.10.46.1 / .2 (/30)</td><td>2001:db8:46::1 / ::2 (/64)</td></tr><tr><td>R5–R6</td><td>ge-0/0/1 / eth2</td><td>ge-0/0/1 / eth2</td><td>10.10.56.1 / .2 (/30)</td><td>2001:db8:56::1 / ::2 (/64)</td></tr><tr><td>R2–R5</td><td>ge-0/0/3 / eth4</td><td>ge-0/0/2 / eth3</td><td>10.10.25.1 / .2 (/30)</td><td>2001:db8:25::1 / ::2 (/64)</td></tr><tr><td>R1–H1</td><td>ge-0/0/4 / eth5</td><td>h1:eth1</td><td>198.18.1.1 / .2 (/24)</td><td>—</td></tr><tr><td>R2–H1</td><td>ge-0/0/4 / eth5</td><td>h1:eth2</td><td>Reserved access</td><td>—</td></tr><tr><td>R5–H2</td><td>ge-0/0/4 / eth5</td><td>h2:eth1</td><td>198.18.2.1 / .2 (/24)</td><td>—</td></tr><tr><td>R6–H2</td><td>ge-0/0/4 / eth5</td><td>h2:eth2</td><td>Reserved access</td><td>—</td></tr></tbody></table></div><p>Loopbacks: Rn = n.n.n.n/32; IPv6 2001:db8:ffff::n/128. AS 65000; R3 is RR. H1’s temporary bridge does not modify management eth0; H2 stays on 198.18.2.2/24. LAB01 servers reside on H1 data plane to avoid guessing the vrnetlab management NAT path.</p><div class="panel note"><div class="panel-label">TRAINING PLAN</div><div class="table-wrap"><table><thead><tr><th>Roadmap drill</th><th>Scope</th><th>First-pass target</th></tr></thead><tbody><tr><td>A-W02-01</td><td>AAA &amp; services</td><td>45 min</td></tr><tr><td>A-W02-02</td><td>RE protection</td><td>45 min</td></tr><tr><td>A-W02-03</td><td>Interfaces and scripts</td><td>45 min</td></tr></tbody></table></div><p>Roadmap allocates 7 hours to compact and 4 hours to Environment B in Week 2. First-pass targets are curriculum targets, not promised completion times; allow extra time for package/service setup, failure recovery and repetition.</p></div><div class="panel note"><div class="panel-label">START SAFELY</div><p>Never replace the management configuration with a partial set file. Use <code>load override</code> only with your verified full local checkpoint and <code>load set</code> for supplied configuration fragments. Root authentication is not changed. Use confirmed commit and an independent management session for changes to AAA, RE protection and interface migration.</p></div></section><section class="phase" id="phase0"><div class="phase-title"><span class="phase-index">00</span><div><div class="eyebrow">PHASE 00</div><h2>Start checkpoint</h2><p>Load the independent LAB01 baseline; no redeployment.</p></div></div><article class="task-card" id="t1"><header class="task-head"><span class="task-num">01</span><div><div class="eyebrow">TASK 01</div><h3>Establish the known-good starting state</h3></div><label class="complete"><input data-task="1" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Load the supplied independent LAB01 startup configuration on all six routers. Verify the eight active core links, route reflection, H1–H2 reachability and management access.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>KUBUNTU · From the running compact lab directory</span><button class="copy" type="button">Copy</button></div><pre><code>unzip JNCIE-SP-LAB01-v1.1.zip -d /tmp/jncie-lab01
+cp -a /tmp/jncie-lab01/JNCIE-SP-LAB01-v1.1/configs_compact/. ./configs_compact/
+docker exec r1 ls -l /labconfigs/lab01-start.cfg</code></pre></div>
+<p>Use the existing compact deployment and bind directories; no redeployment is necessary. This startup configuration is complete and independent of earlier labs. Full override replaces existing configuration, including authentication. The supplied isolated-lab credentials are <code>root / Lab01Root!</code> and <code>admin / admin@123</code>. The management baseline assumes the standard NAT wrapper: fxp0 10.0.0.15/24, gateway 10.0.0.2, mgmt_junos. If the current wrapper uses a different management mode or IP, do not confirm until the management configuration is adjusted and access verified.</p>
+<div class="code"><div class="codebar"><span>R1–R6 · Identical native Junos CLI, one device at a time</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+load override http://10.0.0.2:81/lab01-start.cfg routing-instance mgmt_junos
+show | compare
+commit check
+commit confirmed 5</code></pre></div>
+<p>Open a second SSH session using the supplied lab credentials. If the session succeeds, confirm with <code>commit</code> in configuration mode. Otherwise allow automatic rollback; use the console if required. Repeat on all six routers. Do not confirm if management is broken. Save an optional backup of the old configuration before override if you want to keep earlier work.</p>
+<div class="code"><div class="codebar"><span>R1–R6 · Confirm from configuration mode</span><button class="copy" type="button">Copy</button></div><pre><code>commit
+exit</code></pre></div>
+<p>H1/H2 use the baseline data addresses and routes configured by the original YAML. If you changed them in another exercise, restore the original host state before testing. No prior Junos checkpoint file is required.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1–R6 · Operational</span><button class="copy" type="button">Copy</button></div><pre><code>show isis adjacency
+show bgp summary
+show ldp session
+show route 1.1.1.1/32 exact
+show route 198.18.1.0/24 exact
+show route 198.18.2.0/24 exact</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Data-plane validation</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 ping -c 4 198.18.2.2
+docker exec h2 ping -c 4 198.18.1.2</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Eight unique IS-IS adjacencies; R3 has five iBGP clients and each client has one established RR session. Direct routes on R1/R5 and remote BGP routes elsewhere; host ping succeeds both ways. LDP sessions should be operational on the intended links. Record evidence rather than assuming pass.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>Check the master address table, candidate diff and wrapper HTTP file. Verify management mode and credentials before confirming. If baseline forwarding is not healthy, fix it before grading LAB01.</p></div><p><span class="small">Reference: Roadmap A-W02-01 prerequisite; SSB Ch01 pp.17–18, 136–140 (adapted).</span></p></article></section><section class="phase" id="phase1"><div class="phase-title"><span class="phase-index">01</span><div><div class="eyebrow">PHASE 01</div><h2>AAA &amp; management services</h2><p>A-W02-01 · authentication, services and secure management.</p></div></div><article class="task-card" id="t2"><header class="task-head"><span class="task-num">02</span><div><div class="eyebrow">TASK 02</div><h3>Prove AAA fallback and command authorization</h3></div><label class="complete"><input data-task="2" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>On R1, implement remote-first authentication using the H1 service at 198.18.1.2. A RADIUS-only user must receive view and view-configuration permissions. A local operator and NOC user must remain usable when RADIUS rejects or times out. NOC must be denied clear, configure, edit and start shell. Preserve existing root access. Prove the difference between Access-Reject and no response.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>KUBUNTU · Prepare existing H1 (no new containers)</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 sh
+cat /etc/os-release
+ip -br address
+ip route replace 1.1.1.1/32 via 198.18.1.1 dev eth1
+apk add --no-cache freeradius freeradius-utils chrony net-snmp-tools openssh-client socat
+exit</code></pre></div><p>The shipped netshoot image is expected to be Alpine-based; verify the package manager. Package installation requires repository access. If a package is unavailable, record that service as BLOCKED, use local login tests and continue; do not replace the router topology.</p><div class="code"><div class="codebar"><span>KUBUNTU · Copy service configuration snippets</span><button class="copy" type="button">Copy</button></div><pre><code>cd /tmp/jncie-lab01/JNCIE-SP-LAB01-v1.1
+docker cp services/lab01-radius-client.conf h1:/tmp/lab01-radius-client.conf
+docker cp services/lab01-radius-user.conf h1:/tmp/lab01-radius-user.conf
+docker cp services/lab01-chrony.conf h1:/tmp/lab01-chrony.conf
+docker cp services/lab01-chrony.keys h1:/tmp/lab01-chrony.keys</code></pre></div><div class="code"><div class="codebar"><span>H1 · Configure FreeRADIUS (once; inspect actual paths first)</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 sh
+ls /etc/raddb/clients.conf /etc/raddb/mods-config/files/authorize
+cp -n /etc/raddb/clients.conf /tmp/lab01-clients.original
+cp -n /etc/raddb/mods-config/files/authorize /tmp/lab01-authorize.original
+cat /tmp/lab01-clients.original /tmp/lab01-radius-client.conf &gt; /etc/raddb/clients.conf
+cat /tmp/lab01-radius-user.conf /tmp/lab01-authorize.original &gt; /etc/raddb/mods-config/files/authorize
+radiusd -XC
+radiusd -X</code></pre></div><p>Leave the RADIUS foreground terminal running. If the installed binary is named <code>freeradius</code>, substitute that name. Check debug output for the server ready message. Shared secret and passwords below are isolated lab-only examples.</p><div class="code"><div class="codebar"><span>R1 · Create authorization classes and users</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set system login class LAB01-REMOTE permissions [ view view-configuration ]
+set system login user remote class LAB01-REMOTE
+set system login user lab01ops class operator
+set system login class LAB01-NOC permissions all
+set system login class LAB01-NOC deny-commands "(clear)|(configure)|(edit)|(start shell)"
+set system login user lab01noc class LAB01-NOC
+set system login user lab01ops authentication plain-text-password</code></pre></div><p>At the password prompts enter a lab-only password twice (example <code>Lab01Ops!</code>). Do not paste the password as a command. Then configure the NOC account.</p><div class="code"><div class="codebar"><span>R1 · Continue in configuration mode</span><button class="copy" type="button">Copy</button></div><pre><code>set system login user lab01noc authentication plain-text-password</code></pre></div><p>Enter a different lab-only password twice (example <code>Lab01Noc!</code>). Check that no existing remote template or local accounts would be overwritten; use the known clean baseline. Commit the local users before changing AAA.</p><div class="code"><div class="codebar"><span>R1 · Local account gate</span><button class="copy" type="button">Copy</button></div><pre><code>commit check
+commit confirmed 5</code></pre></div><p>Verify a new local login from H1 and existing root access from Kubuntu; then commit to confirm. The remote template deliberately has no local password.</p><div class="code"><div class="codebar"><span>R1 · RADIUS-first with explicit password fallback</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set system radius-server 198.18.1.2 secret Lab01RadiusOnly
+set system radius-server 198.18.1.2 source-address 1.1.1.1
+set system radius-server 198.18.1.2 timeout 2
+set system radius-server 198.18.1.2 retry 1
+delete system authentication-order
+set system authentication-order [ radius password ]
+show | compare
+commit check
+commit confirmed 5</code></pre></div><p>If the RADIUS server was blocked, leave authentication-order unchanged and test the local roles only; skip the remote-success test. If the RADIUS server was blocked, leave authentication-order unchanged and test the local roles only; skip the remote-success test. If the RADIUS server was blocked, leave authentication-order unchanged and test the local roles only; skip the remote-success test. Keep a root session open. Test all login paths from H1; confirm only after local recovery works. Junos falls back to a configured password method on explicit RADIUS rejection; timeout also permits local fallback. A remote-only account has no local credential to fall back to.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>KUBUNTU · Independent login sessions</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 ssh lab01remote@1.1.1.1
+docker exec -it h1 ssh lab01ops@1.1.1.1
+docker exec -it h1 ssh lab01noc@1.1.1.1</code></pre></div><div class="code"><div class="codebar"><span>Each logged-in Junos CLI session</span><button class="copy" type="button">Copy</button></div><pre><code>show cli authorization
+show interfaces terse</code></pre></div><p>Test <code>configure</code>, <code>start shell</code> and a harmless command completion attempt (<code>clear ?</code>) as NOC; do not clear protocol state. For reject, use an incorrect remote password and test the local account (RADIUS has no matching local account). For timeout, stop the foreground RADIUS daemon using Ctrl-C; retry remote and local logins; restart <code>radiusd -X</code>. Check that remote-only login fails on timeout; local login remains available. Confirm the pending commit only after verifying independent root/local access, then test timeout again if needed.</p></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><div class="table-wrap"><table><thead><tr><th>Case</th><th>Expected evidence</th></tr></thead><tbody><tr><td>Remote valid password</td><td>Access-Accept + remote template, restricted authorization</td></tr><tr><td>Remote incorrect password</td><td>Access-Reject; no local credential, login fails</td></tr><tr><td>Local ops while server running</td><td>Access-Reject for unknown user; valid local login</td></tr><tr><td>Local ops while server stopped</td><td>No RADIUS reply; valid local login</td></tr><tr><td>NOC user</td><td>Operational read commands allowed; listed commands denied</td></tr></tbody></table></div></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>Use <code>ping 198.18.1.2 source 1.1.1.1</code>, H1 <code>ip route get 1.1.1.1</code>, and <code>tcpdump -ni eth1 udp port 1812</code>. Wrong secret can appear as timeout; inspect server debug. If root access fails, let confirmed commit expire or use console; do not change root password. If the built-in remote template already exists, inspect and preserve its original configuration.</p></div><p><span class="small">Reference: SSB Ch01 T1 pp.18–19; solution pp.143–148. Compact adaptation: one router, data-plane H1 service.</span></p></article><article class="task-card" id="t3"><header class="task-head"><span class="task-num">03</span><div><div class="eyebrow">TASK 03</div><h3>Qualify authenticated services and SNMPv3</h3></div><label class="complete"><input data-task="3" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Configure authenticated NTP to H1, a 100k/three-file local syslog archive, remote interactive-command and change logging, and SNMPv3 authPriv read-only access. Show a positive SNMP read and a negative write attempt with an otherwise valid user. Deliberately break NTP authentication and restore it. Do not claim external time accuracy.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>KUBUNTU · Separate terminal — NTP server (no host clock adjustment)</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 chronyd -x -d -f /tmp/lab01-chrony.conf</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Separate terminal — receive syslog</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 socat -u UDP-RECV:514,reuseaddr STDOUT</code></pre></div><div class="code"><div class="codebar"><span>R1 · NTP, syslog and SNMPv3 (from top-level config)</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set system time-zone Asia/Jakarta
+set system ntp authentication-key 1 type md5 value Lab01NtpKey
+set system ntp trusted-key 1
+set system ntp server 198.18.1.2 key 1
+set system ntp source-address 1.1.1.1
+set system syslog file lab01-messages any info
+set system syslog file lab01-messages archive files 3 size 100k
+set system syslog file lab01-commands interactive-commands any
+set system syslog host 198.18.1.2 any notice
+set system syslog host 198.18.1.2 interactive-commands any
+set system syslog host 198.18.1.2 change-log any
+set snmp view LAB01-READ oid .1 include
+set snmp v3 usm local-engine user lab01nms authentication-sha authentication-password Lab01SnmpAuth
+set snmp v3 usm local-engine user lab01nms privacy-aes128 privacy-password Lab01SnmpPriv
+set snmp v3 vacm security-to-group security-model usm security-name lab01nms group LAB01-NMS
+set snmp v3 vacm access group LAB01-NMS default-context-prefix security-model usm security-level privacy read-view LAB01-READ
+show | compare
+commit check
+commit</code></pre></div><p>This uses SHA/AES128 instead of the older 3DES SSB example; the requirement is authenticated/encrypted read-only access. NTP is a lab-local time source using the host clock and local stratum, not an external accuracy guarantee. If MD5 is rejected by installed chrony/Junos policy, record the specific compatibility limit rather than silently using unauthenticated NTP.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1 · Operational</span><button class="copy" type="button">Copy</button></div><pre><code>show ntp associations
+show ntp status
+show log lab01-messages | last 20
+show log lab01-commands | last 20
+show snmp v3
+show snmp statistics</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · H1 SNMPv3 tests</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 snmpget -v3 -l authPriv -u lab01nms -a SHA -A Lab01SnmpAuth -x AES -X Lab01SnmpPriv 1.1.1.1 .1.3.6.1.2.1.1.5.0
+docker exec h1 snmpset -v3 -l authPriv -u lab01nms -a SHA -A Lab01SnmpAuth -x AES -X Lab01SnmpPriv 1.1.1.1 .1.3.6.1.2.1.1.5.0 s lab01-denied</code></pre></div><p>Run an operational CLI command on R1 and a harmless configuration commit (e.g. a temporary interface description) to generate syslog events. Verify the collector receives R1 messages. Check NTP after sufficient polling; reach nonzero and selected peer after convergence, not an immediate guarantee.</p><div class="code"><div class="codebar"><span>R1 · Inject NTP key mismatch</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set system ntp authentication-key 1 type md5 value WrongLab01Key
+commit
+run show ntp associations
+run show ntp status</code></pre></div><p>Observe over multiple polls; cached sync state can persist. Restore immediately after collecting evidence.</p></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>SNMP GET returns sysName; SNMP SET rejected (no write-view). Syslog collector receives command/change events, local files exist, and NTP selects the authenticated lab peer after polling. With the wrong key the association fails authentication or loses reachability over time; actual counters/status are evidence.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>H1 <code>ss -lunp</code> and <code>tcpdump -ni eth1 udp port 123 or udp port 514 or udp port 161</code>. Check service startup, routes, credentials, engine ID and security level. SNMP traps and FTP archival are separate SSB exercises; do not score them as complete here.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>R1 · Restore NTP authentication</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set system ntp authentication-key 1 type md5 value Lab01NtpKey
+commit
+run show ntp associations</code></pre></div></div><p><span class="small">Reference: SSB Ch01 T1–T2 pp.18–20; appendix pp.141–142, 149–156. Compact does not implement original boot-server, FTP archival or notification target.</span></p></article></section><section class="phase" id="phase2"><div class="phase-title"><span class="phase-index">02</span><div><div class="eyebrow">PHASE 02</div><h2>Routing Engine protection</h2><p>A-W02-02 · policy and negative testing.</p></div></div><article class="task-card" id="t4"><header class="task-head"><span class="task-num">04</span><div><div class="eyebrow">TASK 04</div><h3>Build an IPv4 Routing Engine protection policy</h3></div><label class="complete"><input data-task="4" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>On R1 protect the RE, not transit traffic. Permit only configured BGP peers on TCP/179, LDP from the intended directly attached neighbors and peer loopbacks, SSH/SNMP/NTP/RADIUS from approved lab sources, and rate-limited ICMP/UDP traceroute (100 kbps / 25k burst). Count allowed traffic; count, log and drop everything else. Use dynamic neighbor-derived prefix matching. Keep IPv6 and management VRF behavior separate; no lockout.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Before applying a filter, inspect <code>show configuration interfaces lo0 | display set</code> and any inherited filter. Do not replace a pre-existing protection filter without understanding it. The baseline has no lab filter. The explicit 10.0.0.0/24 and Docker management range are recovery exceptions for this isolated wrapper; inspect actual source addresses first and narrow them if needed. This is an IPv4 data-plane RE drill, not an assertion that fxp0 is protected by this filter.</p><div class="code"><div class="codebar"><span>R1 · Build filter without attaching</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set policy-options prefix-list LAB01-BGP apply-path "protocols bgp group &lt;*&gt; neighbor &lt;*&gt;"
+set policy-options prefix-list LAB01-CORE 10.10.12.0/30
+set policy-options prefix-list LAB01-CORE 10.10.13.0/30
+set policy-options prefix-list LAB01-CORE 2.2.2.2/32
+set policy-options prefix-list LAB01-CORE 3.3.3.3/32
+set policy-options prefix-list LAB01-MGMT 198.18.1.2/32
+set policy-options prefix-list LAB01-MGMT 10.0.0.0/24
+set policy-options prefix-list LAB01-MGMT 172.29.90.0/24
+set firewall policer LAB01-ICMP if-exceeding bandwidth-limit 100k
+set firewall policer LAB01-ICMP if-exceeding burst-size-limit 25k
+set firewall policer LAB01-ICMP then discard
+set firewall family inet filter LAB01-RE term BGP from source-prefix-list LAB01-BGP
+set firewall family inet filter LAB01-RE term BGP from protocol tcp
+set firewall family inet filter LAB01-RE term BGP from port 179
+set firewall family inet filter LAB01-RE term BGP then count BGP-OK
+set firewall family inet filter LAB01-RE term BGP then accept
+set firewall family inet filter LAB01-RE term LDP from source-prefix-list LAB01-CORE
+set firewall family inet filter LAB01-RE term LDP from protocol [ tcp udp ]
+set firewall family inet filter LAB01-RE term LDP from port 646
+set firewall family inet filter LAB01-RE term LDP then count LDP-OK
+set firewall family inet filter LAB01-RE term LDP then accept
+set firewall family inet filter LAB01-RE term MGMT-TCP from source-prefix-list LAB01-MGMT
+set firewall family inet filter LAB01-RE term MGMT-TCP from protocol tcp
+set firewall family inet filter LAB01-RE term MGMT-TCP from destination-port 22
+set firewall family inet filter LAB01-RE term MGMT-TCP then count SSH-OK
+set firewall family inet filter LAB01-RE term MGMT-TCP then accept
+set firewall family inet filter LAB01-RE term MGMT-UDP from source-prefix-list LAB01-MGMT
+set firewall family inet filter LAB01-RE term MGMT-UDP from protocol udp
+set firewall family inet filter LAB01-RE term MGMT-UDP from port [ 123 161 1812 ]
+set firewall family inet filter LAB01-RE term MGMT-UDP then count UDP-MGMT-OK
+set firewall family inet filter LAB01-RE term MGMT-UDP then accept
+set firewall family inet filter LAB01-RE term ICMP from protocol icmp
+set firewall family inet filter LAB01-RE term ICMP then policer LAB01-ICMP
+set firewall family inet filter LAB01-RE term ICMP then count ICMP-OK
+set firewall family inet filter LAB01-RE term ICMP then accept
+set firewall family inet filter LAB01-RE term TRACE from protocol udp
+set firewall family inet filter LAB01-RE term TRACE from destination-port 33434-33534
+set firewall family inet filter LAB01-RE term TRACE then policer LAB01-ICMP
+set firewall family inet filter LAB01-RE term TRACE then count TRACE-OK
+set firewall family inet filter LAB01-RE term TRACE then accept
+set firewall family inet filter LAB01-RE term DEFAULT then count RE-DROP
+set firewall family inet filter LAB01-RE term DEFAULT then log
+set firewall family inet filter LAB01-RE term DEFAULT then discard
+show | compare
+commit check
+commit</code></pre></div><p>The BGP term matches source peer and either TCP port, so a peer-initiated or locally initiated TCP session can work. UDP source/destination matching permits responses from RADIUS and NTP. IS-IS is CLNS, not IPv4; do not create an IPv4 protocol permit for it. No other IP routing protocols are active in this profile.</p><div class="code"><div class="codebar"><span>R1 · Attach only after reviewing filter order</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set interfaces lo0 unit 0 family inet filter input LAB01-RE
+show | compare
+commit check
+commit confirmed 5</code></pre></div><p>Use a second session from Kubuntu to prove existing access; keep the original open. Verify BGP, LDP and H1–H2 forwarding before confirming. If any baseline operation fails, let rollback occur; inspect counters and adjust legitimate sources based on evidence.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1 · Operational</span><button class="copy" type="button">Copy</button></div><pre><code>show configuration policy-options prefix-list LAB01-BGP | display inheritance
+show bgp summary
+show ldp session
+show firewall filter LAB01-RE
+show firewall log
+show route 198.18.2.0/24 exact</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · H1/H2 positive and negative probes</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 ssh lab01ops@1.1.1.1
+docker exec h1 ping -c 4 1.1.1.1
+docker exec h2 ip route replace 1.1.1.1/32 via 198.18.2.1 dev eth1
+docker exec h2 nc -vz -w 3 1.1.1.1 22
+docker exec h1 nc -vz -w 3 1.1.1.1 179
+docker exec h2 ping -c 4 198.18.1.2</code></pre></div><p>Check counters before/after each probe. H1 TCP/179 is deliberately unauthorized even though H1 can SSH. H2 SSH fails because it is outside the approved sources. Confirm the pending commit only after positive tests and separate management session. Optional bounded policer test: from H1 run <code>ping -c 80 -i 0.02 -s 1200 1.1.1.1</code> (root inside container); compare counters and loss, not hardware throughput claims.</p></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>BGP and LDP remain healthy; approved SSH works, H1→179 and H2→22 do not connect, RE-DROP grows, transit H2→H1 stays reachable. The policer is configured and may show excess drops; virtual implementation and traffic rates determine actual evidence. Note that separate ICMP and TRACE terms can instantiate separate policer counters; do not claim aggregate rate across terms without evidence.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>If H1 permitted traffic fails, check source address, rule order, the generated prefix list and hit counters. If the filter blocks BGP, verify the actual neighbor source and TCP port. If a confirmed commit remains pending, do not run an unrelated commit or commit check until deciding whether to confirm. Management routing-instance and IPv6 are not covered by this IPv4 filter.</p></div><p><span class="small">Reference: SSB Ch01 T3 pp.20–21; solution pp.156–166; theory pp.114–116. Adapted to active compact protocols.</span></p></article><article class="task-card" id="t5"><header class="task-head"><span class="task-num">05</span><div><div class="eyebrow">TASK 05</div><h3>Prove dynamic BGP neighbor authorization</h3></div><label class="complete"><input data-task="5" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Add a legitimate iBGP session between R1 and R2 using the existing loopbacks. Do not edit LAB01-RE or manually add a BGP peer prefix. Demonstrate that R2 is now automatically permitted, while H1 still cannot reach TCP/179. Remove the extra neighbor and prove the allowlist contracts again.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>R1 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set protocols bgp group LAB01-PEER type internal
+set protocols bgp group LAB01-PEER local-address 1.1.1.1
+set protocols bgp group LAB01-PEER family inet unicast
+set protocols bgp group LAB01-PEER neighbor 2.2.2.2
+commit check
+commit</code></pre></div><div class="code"><div class="codebar"><span>R2 · Configuration</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set protocols bgp group LAB01-PEER type internal
+set protocols bgp group LAB01-PEER local-address 2.2.2.2
+set protocols bgp group LAB01-PEER family inet unicast
+set protocols bgp group LAB01-PEER neighbor 1.1.1.1
+commit check
+commit</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1 · Operational</span><button class="copy" type="button">Copy</button></div><pre><code>show configuration policy-options prefix-list LAB01-BGP | display inheritance
+show bgp summary
+show bgp neighbor 2.2.2.2
+show firewall filter LAB01-RE</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Repeat unauthorized test</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 nc -vz -w 3 1.1.1.1 179</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Generated prefix list contains 3.3.3.3 and 2.2.2.2 while the new session exists. Session to R2 is Established without modifying filter terms. H1 still fails TCP/179. After removal, generated list returns to 3.3.3.3 only.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>If new session does not establish, verify R1/R2 loopback reachability and both local addresses. Check for an existing inactive configuration or additional configured neighbor affecting prefix list. Do not use a broad permit as a workaround.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>R1 and R2 · Remove only temporary peer group</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+delete protocols bgp group LAB01-PEER
+commit check
+commit</code></pre></div><div class="code"><div class="codebar"><span>R1 · Record evidence then detach lab filter for Phase 3</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+save /var/tmp/lab01-re-good.cfg
+delete interfaces lo0 unit 0 family inet filter input LAB01-RE
+commit check
+commit</code></pre></div><p>Retain the unattached policy for later review, but detach before moving core interfaces and adding VRRP; otherwise the phase-specific permits would need to change.</p></div><p><span class="small">Reference: SSB Ch01 T3 p.20; Additional Theory pp.114–115.</span></p></article></section><section class="phase" id="phase3"><div class="phase-title"><span class="phase-index">03</span><div><div class="eyebrow">PHASE 03</div><h2>Interfaces &amp; native scripting</h2><p>A-W02-03 · migration, failure, recovery, SLAX.</p></div></div><article class="task-card" id="t6"><header class="task-head"><span class="task-num">06</span><div><div class="eyebrow">TASK 06</div><h3>Migrate the R1–R2 link to LACP</h3></div><label class="complete"><input data-task="6" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Reuse the existing two parallel R1–R2 cables. Migrate the existing IPv4/IPv6 subnet, IS-IS, MPLS and LDP from the first member to ae0. Enable active/fast LACP, require at least one member, and prove a single member failure leaves the bundle usable. No new cable or subnet.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Save a checkpoint on R1 and R2 immediately before the migration. Check that ge-0/0/1 has no logical configuration and no pre-existing AE uses device-count. This procedure deliberately causes a transient link outage between commits; the alternate core path should remain available.</p><div class="code"><div class="codebar"><span>R1 and R2 · Before changes (operational)</span><button class="copy" type="button">Copy</button></div><pre><code>show configuration | save /var/tmp/lab01-pre-ae.cfg
+show interfaces terse
+show configuration chassis aggregated-devices</code></pre></div><div class="code"><div class="codebar"><span>R1 · Move original subnet to ae0</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set chassis aggregated-devices ethernet device-count 1
+delete protocols isis interface ge-0/0/0.0
+delete protocols mpls interface ge-0/0/0.0
+delete protocols ldp interface ge-0/0/0.0
+delete interfaces ge-0/0/0 unit 0
+set interfaces ge-0/0/0 gigether-options 802.3ad ae0
+set interfaces ge-0/0/1 gigether-options 802.3ad ae0
+set interfaces ae0 description LAB01-R1-R2-LACP
+set interfaces ae0 aggregated-ether-options minimum-links 1
+set interfaces ae0 aggregated-ether-options lacp active
+set interfaces ae0 aggregated-ether-options lacp periodic fast
+set interfaces ae0 unit 0 family inet address 10.10.12.1/30
+set interfaces ae0 unit 0 family inet6 address 2001:db8:12::1/64
+set interfaces ae0 unit 0 family iso
+set interfaces ae0 unit 0 family mpls
+set protocols isis interface ae0.0 point-to-point
+set protocols mpls interface ae0.0
+set protocols ldp interface ae0.0
+show | compare
+commit check
+commit confirmed 5</code></pre></div><div class="code"><div class="codebar"><span>R2 · Move original subnet to ae0</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set chassis aggregated-devices ethernet device-count 1
+delete protocols isis interface ge-0/0/0.0
+delete protocols mpls interface ge-0/0/0.0
+delete protocols ldp interface ge-0/0/0.0
+delete interfaces ge-0/0/0 unit 0
+set interfaces ge-0/0/0 gigether-options 802.3ad ae0
+set interfaces ge-0/0/1 gigether-options 802.3ad ae0
+set interfaces ae0 description LAB01-R1-R2-LACP
+set interfaces ae0 aggregated-ether-options minimum-links 1
+set interfaces ae0 aggregated-ether-options lacp active
+set interfaces ae0 aggregated-ether-options lacp periodic fast
+set interfaces ae0 unit 0 family inet address 10.10.12.2/30
+set interfaces ae0 unit 0 family inet6 address 2001:db8:12::2/64
+set interfaces ae0 unit 0 family iso
+set interfaces ae0 unit 0 family mpls
+set protocols isis interface ae0.0 point-to-point
+set protocols mpls interface ae0.0
+set protocols ldp interface ae0.0
+show | compare
+commit check
+commit confirmed 5</code></pre></div><p>Commit both within the confirmation window, verify both management sessions and bundle state, then <code>commit</code> on both. If the image rejects AE or fails to forward, restore the pre-AE checkpoint on both, record capability as blocked, and use the alternative VRRP tracking noted below.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1/R2 · Operational</span><button class="copy" type="button">Copy</button></div><pre><code>show lacp interfaces ae0 extensive
+show interfaces ae0 terse
+show isis adjacency
+show ldp session
+show route 10.10.12.0/30 exact</code></pre></div><div class="code"><div class="codebar"><span>R1 · Single-member fault</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set interfaces ge-0/0/1 disable
+commit
+run show lacp interfaces ae0 extensive
+run show interfaces ae0 terse
+run ping 10.10.12.2 count 5</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Service check</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 ping -c 5 198.18.2.2</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Two synchronized collecting/distributing members before fault; ae0 stays up with one member and direct peer ping succeeds. After restoring, both members return. IS-IS adjacency and LDP should operate on ae0.0. Record real convergence and data-plane evidence, not assumed zero packet loss.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>Check logical unit removal from member interfaces, device-count and LACP actor/partner flags. vJunos virtual link state/AE support is not established by commit alone. If disabling a physical member does not cause a real state change, use the observed LACP state and record partial capability.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>R1 · Restore member</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+delete interfaces ge-0/0/1 disable
+commit
+run show lacp interfaces ae0 extensive</code></pre></div><p>If AE is blocked, restore both devices with <code>load override /var/tmp/lab01-pre-ae.cfg</code>, review, commit confirmed and verify. For the next task track ge-0/0/0.0 instead of ae0.0.</p></div><p><span class="small">Reference: SSB Ch01 T4 pp.21–24; original has two AE pairs, compact has one.</span></p></article><article class="task-card" id="t7"><header class="task-head"><span class="task-num">07</span><div><div class="eyebrow">TASK 07</div><h3>Validate VRRP tracked-uplink behavior</h3></div><label class="complete"><input data-task="7" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Use the two existing H1 cables as one broadcast domain. Keep H1 at 198.18.1.2/24 and its gateway 198.18.1.1. Assign R1 .3, R2 .4 and virtual gateway .1 temporarily. R1 priority 150, R2 100. Track both R1 uplinks with cost 30 each: one failure must not change master, two must cause failover. Prove H1→H2 forwarding and restore physical baseline. Use VRRPv2 default behavior; legacy MD5 authentication is a separate SSB requirement.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>R1/R2 are not originally on a shared L2 segment: separate host NICs must be bridged. H1 is already a Linux netshoot node. No management interface is changed. Save checkpoints and stop service tests first (do not rely on the H1 RADIUS server during the failover). Keep root management sessions open; local root access must have been proved.</p><div class="code"><div class="codebar"><span>R1 and R2 · Operational checkpoint</span><button class="copy" type="button">Copy</button></div><pre><code>show configuration | save /var/tmp/lab01-pre-vrrp.cfg</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU / H1 · Create temporary shared segment</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 sh
+ip -br address
+ip -d link show
+ip route show
+ip route del 198.18.2.0/24 via 198.18.1.1 dev eth1
+ip route del 1.1.1.1/32 via 198.18.1.1 dev eth1
+ip addr del 198.18.1.2/24 dev eth1
+ip link add br-lab01 type bridge
+ip link set eth1 master br-lab01
+ip link set eth2 master br-lab01
+ip link set eth1 up
+ip link set eth2 up
+ip link set br-lab01 up
+ip addr add 198.18.1.2/24 dev br-lab01
+ip route replace 198.18.2.0/24 via 198.18.1.1 dev br-lab01
+ip route replace 1.1.1.1/32 via 198.18.1.1 dev br-lab01
+exit</code></pre></div><p>If H1 already has a bridge or bond, do not blindly run the block. Restore the original host state first. An absent /32 route can be skipped on deletion. Never modify eth0.</p><div class="code"><div class="codebar"><span>R1 · Primary candidate (if AE succeeded)</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+delete interfaces ge-0/0/4 unit 0 family inet address 198.18.1.1/24
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.3/24 vrrp-group 1 virtual-address 198.18.1.1
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.3/24 vrrp-group 1 priority 150
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.3/24 vrrp-group 1 preempt
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.3/24 vrrp-group 1 accept-data
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.3/24 vrrp-group 1 track interface ae0.0 priority-cost 30
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.3/24 vrrp-group 1 track interface ge-0/0/2.0 priority-cost 30
+commit check
+commit confirmed 5</code></pre></div><p>If AE qualification was blocked and the physical baseline restored, substitute <code>ge-0/0/0.0</code> for <code>ae0.0</code> in the track statement and use ge-0/0/0 instead of ae0 for the fault.</p><div class="code"><div class="codebar"><span>R2 · Backup and H1 prefix advertisement</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set interfaces ge-0/0/4 description HOST-H1-SECONDARY
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.4/24 vrrp-group 1 virtual-address 198.18.1.1
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.4/24 vrrp-group 1 priority 100
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.4/24 vrrp-group 1 preempt
+set interfaces ge-0/0/4 unit 0 family inet address 198.18.1.4/24 vrrp-group 1 accept-data
+set policy-options policy-statement LAB01-H1 term H1 from protocol direct
+set policy-options policy-statement LAB01-H1 term H1 from route-filter 198.18.1.0/24 exact
+set policy-options policy-statement LAB01-H1 term H1 then accept
+set policy-options policy-statement LAB01-H1 term OTHER then reject
+set protocols bgp group CORE export LAB01-H1
+commit check
+commit confirmed 5</code></pre></div><p>Verify root management access and VRRP states, then confirm both commits. R2 must advertise H1’s direct prefix so remote return routing can converge when R1 is isolated. BGP best path need not follow VRRP master while both PEs are connected; inspect the actual route on R5.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1/R2 · Operational</span><button class="copy" type="button">Copy</button></div><pre><code>show vrrp detail
+show route 198.18.1.0/24 exact
+show bgp summary</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Observe gateway and service</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 ping -c 5 198.18.1.1
+docker exec h1 ping -c 5 198.18.2.2
+docker exec h1 ip neigh show dev br-lab01</code></pre></div><div class="code"><div class="codebar"><span>R1 · Fault 1 (AE path; use physical alternative if needed)</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set interfaces ae0 disable
+commit
+run show vrrp detail</code></pre></div><p>Expected adjusted priority 120; R1 remains primary. Verify traffic. Then inject second failure.</p><div class="code"><div class="codebar"><span>R1 · Fault 2</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set interfaces ge-0/0/2 disable
+commit
+run show vrrp detail</code></pre></div><div class="code"><div class="codebar"><span>R2/R5 · Verify failover (operational)</span><button class="copy" type="button">Copy</button></div><pre><code>show vrrp detail
+show route 198.18.1.0/24 exact
+show bgp summary</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Actual forwarding</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 ping -c 10 198.18.2.2
+docker exec h2 ping -c 10 198.18.1.2</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><div class="table-wrap"><table><thead><tr><th>State</th><th>R1 effective priority</th><th>Expected master</th></tr></thead><tbody><tr><td>Normal</td><td>150</td><td>R1</td></tr><tr><td>One tracked uplink down</td><td>120</td><td>R1</td></tr><tr><td>Both tracked uplinks down</td><td>90</td><td>R2</td></tr><tr><td>Restored</td><td>150</td><td>R1 (preempt)</td></tr></tbody></table></div><p>H1 retains the same IP and virtual gateway; after BGP withdrawal/hold-timer and route convergence both traffic directions succeed through R2 when R1 loses both uplinks. Evidence must include R5 return route and actual pings, not only VRRP state.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>If both routers report primary, verify bridge membership, IP protocol 112 traffic with <code>tcpdump -ni br-lab01 ip proto 112</code>, VRID and matching timers. If VRRP state is correct but ping fails, check R2 export, BGP RR reachability, return routes and host neighbor cache. R1 RADIUS reachability may fail during the isolation; use preserved management login. If track does not reflect virtual interface state, mark it partial.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>R1 · Restore both tracked uplinks</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+delete interfaces ge-0/0/2 disable
+delete interfaces ae0 disable
+commit
+run show vrrp detail</code></pre></div><p>If using the physical alternative, delete disable from ge-0/0/0 instead of ae0. Verify preemption, route recovery and both pings. Then restore R1/R2 from the pre-VRRP checkpoint, keeping the working AE temporarily.</p><div class="code"><div class="codebar"><span>R1 and R2 · Restore pre-VRRP configuration</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+load override /var/tmp/lab01-pre-vrrp.cfg
+show | compare
+commit check
+commit confirmed 5</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU / H1 · Restore original host interfaces</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec -it h1 sh
+ip route del 198.18.2.0/24 via 198.18.1.1 dev br-lab01
+ip route del 1.1.1.1/32 via 198.18.1.1 dev br-lab01
+ip addr del 198.18.1.2/24 dev br-lab01
+ip link set eth1 nomaster
+ip link set eth2 nomaster
+ip link del br-lab01
+ip link set eth1 up
+ip link set eth2 up
+ip addr replace 198.18.1.2/24 dev eth1
+ip route replace 198.18.2.0/24 via 198.18.1.1 dev eth1
+ip route replace 1.1.1.1/32 via 198.18.1.1 dev eth1
+exit</code></pre></div><p>Restore eth2 administrative state to the value recorded before bridge creation (the default Containerlab link is up; if it was down, set it down). Restore eth2 administrative state to the value recorded before bridge creation (the default Containerlab link is up; if it was down, set it down). Restore eth2 administrative state to the value recorded before bridge creation (the default Containerlab link is up; if it was down, set it down). Verify management and H1–H2 traffic, then confirm both router commits. If AE was used, on both R1/R2 load override /var/tmp/lab01-pre-ae.cfg, review, commit check, commit confirmed 5, verify management and original R1–R2 IP/ISIS/LDP state, then commit. This restores the original logical baseline. Do not leave bridge active or use a duplicate .1 address.</p></div><p><span class="small">Reference: SSB Ch01 T4 p.24; compact uses one VRRP group instead of two VLANs and omits legacy MD5.</span></p></article><article class="task-card" id="t8"><header class="task-head"><span class="task-num">08</span><div><div class="eyebrow">TASK 08</div><h3>Deploy and verify native Junos scripts</h3></div><label class="complete"><input data-task="8" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Deploy the three supplied native SLAX examples on R1: an operational interface report, a commit warning for IPv4 prefix lengths below /24, and a link-event syslog message containing interface details. Demonstrate actual execution; a configuration commit alone is insufficient. The lab supplies examples rather than requiring script authoring.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><div class="code"><div class="codebar"><span>R1 · Operational CLI as root; copy original training examples</span><button class="copy" type="button">Copy</button></div><pre><code>file list /var/db/scripts/op/
+file list /var/db/scripts/commit/
+file list /var/db/scripts/event/
+file copy http://10.0.0.2:81/lab01-if-report.slax /var/db/scripts/op/lab01-if-report.slax routing-instance mgmt_junos
+file copy http://10.0.0.2:81/lab01-mask-check.slax /var/db/scripts/commit/lab01-mask-check.slax routing-instance mgmt_junos
+file copy http://10.0.0.2:81/lab01-link-log.slax /var/db/scripts/event/lab01-link-log.slax routing-instance mgmt_junos</code></pre></div><p>If directories do not exist, create them using Junos root shell <code>mkdir -p /var/db/scripts/op /var/db/scripts/commit /var/db/scripts/event</code>, then return to CLI. These are small original SLAX exercises delivered as files, not configuration-generation dependencies. They are not the exact SSB sample scripts; runtime has not been tested on vJunos.</p><div class="code"><div class="codebar"><span>R1 · Enable op and commit script first</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set system scripts op file lab01-if-report.slax
+set system scripts commit file lab01-mask-check.slax
+commit check
+commit
+run op lab01-if-report</code></pre></div><div class="code"><div class="codebar"><span>R1 · Enable link-change event policy</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set event-options event-script file lab01-link-log.slax
+set event-options policy LAB01-LINK events [ snmp_trap_link_up snmp_trap_link_down ]
+set event-options policy LAB01-LINK then event-script lab01-link-log.slax
+commit check
+commit</code></pre></div></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1 · Operational / configuration tests</span><button class="copy" type="button">Copy</button></div><pre><code>op lab01-if-report
+configure
+set interfaces lo0 unit 99 family inet address 192.0.2.1/23
+commit check
+rollback 0
+exit</code></pre></div><p>The /23 is a candidate-only fault; never commit it. Check that LAB01-MASK warning is printed. To test the link event after restoring physical baseline, use the unused R1–R2 spare ge-0/0/1; first ensure it is not an active AE member.</p><div class="code"><div class="codebar"><span>R1 · Link event (if spare initially up)</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+set interfaces ge-0/0/1 description LAB01-SPARE-LINK
+set interfaces ge-0/0/1 disable
+commit
+run show log lab01-messages | match "LAB01-LINK|SNMP_TRAP_LINK"
+delete interfaces ge-0/0/1 disable
+commit
+run show log lab01-messages | match "LAB01-LINK|SNMP_TRAP_LINK"</code></pre></div><p>If spare was down already, use a controlled active core link fault with alternate path and immediate restore, but only after verifying baseline and saving a checkpoint.</p></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>The op command reports physical interface names, status and description; commit check warns on /23 and does not install it; actual link-down/up event produces LAB01-LINK syslog when event delivery and RPC work. If any script reports syntax/runtime errors, mark that specific type untested/blocked rather than substituting an unrelated result.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>Confirm file names and permissions, actual event ID and event attributes, <code>show log messages | match eventd</code>, and the XML shape via <code>show interfaces descriptions | display xml</code>. Virtual link changes may not emit the same event as hardware. Disable a faulty commit script before retrying a commit; use local checkpoint/rollback if necessary.</p></div><div class="panel restore"><div class="panel-label">RESTORE</div><div class="code"><div class="codebar"><span>R1 · Remove active scripts after collecting evidence</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+delete system scripts op file lab01-if-report.slax
+delete system scripts commit file lab01-mask-check.slax
+delete event-options policy LAB01-LINK
+delete event-options event-script file lab01-link-log.slax
+commit check
+commit</code></pre></div></div><p><span class="small">Reference: SSB Ch01 T5 pp.24–25; compact substitutes original training examples, not original FTP files.</span></p></article></section><section class="phase" id="phase4"><div class="phase-title"><span class="phase-index">04</span><div><div class="eyebrow">PHASE 04</div><h2>Closeout</h2><p>Restore reusable baseline and record evidence.</p></div></div><article class="task-card" id="t9"><header class="task-head"><span class="task-num">09</span><div><div class="eyebrow">TASK 09</div><h3>Save evidence and restore the reusable lab</h3></div><label class="complete"><input data-task="9" type="checkbox"/><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Record observed results for all three drill IDs. Retain a full local copy of the completed configuration, then restore the known-good LAB01 starting state. Return H1/H2 to the original routing state, stop temporary services, verify the underlay and bidirectional traffic. Mark any unavailable platform features as blocked, not passed.</p></div><div class="panel solution"><div class="panel-label">SOLUTION</div><p>Before restoring, ensure the VRRP/AE and event-script tasks have been safely reverted. Keep AAA/filter evidence and save R1 system configuration for review. Full local snapshots contain authentication configuration; keep them private.</p><div class="code"><div class="codebar"><span>R1–R6 · Save learned state in operational mode</span><button class="copy" type="button">Copy</button></div><pre><code>show configuration | save /var/tmp/lab01-complete.cfg</code></pre></div><div class="code"><div class="codebar"><span>R1–R6 · Reload the supplied full startup configuration</span><button class="copy" type="button">Copy</button></div><pre><code>configure
+load override http://10.0.0.2:81/lab01-start.cfg routing-instance mgmt_junos
+show | compare
+commit check
+commit confirmed 5</code></pre></div><p>Verify a second SSH session and commit to confirm each device. If a script or service was left active, inspect the candidate diff and fix before restoring; do not blindly commit through a pending confirmed state.</p><div class="code"><div class="codebar"><span>KUBUNTU · Remove only added host test routes</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 ip route del 1.1.1.1/32 via 198.18.1.1 dev eth1
+docker exec h2 ip route del 1.1.1.1/32 via 198.18.2.1 dev eth1
+docker exec h1 ip -br addr
+docker exec h2 ip -br addr</code></pre></div><p>An absent route can be ignored. Stop the three foreground H1 services with Ctrl-C in their own terminals. If you modified FreeRADIUS files, restore the backups with <code>cp /tmp/lab01-clients.original /etc/raddb/clients.conf</code> and <code>cp /tmp/lab01-authorize.original /etc/raddb/mods-config/files/authorize</code> inside H1. Do not uninstall shared tools or remove existing files unrelated to this lab.</p></div><div class="panel verify"><div class="panel-label">VERIFICATION</div><div class="code"><div class="codebar"><span>R1/R2/R5 · Operational</span><button class="copy" type="button">Copy</button></div><pre><code>show interfaces terse
+show isis adjacency
+show bgp summary
+show ldp session
+show route 198.18.1.0/24 exact
+show route 198.18.2.0/24 exact</code></pre></div><div class="code"><div class="codebar"><span>KUBUNTU · Final traffic</span><button class="copy" type="button">Copy</button></div><pre><code>docker exec h1 ping -c 5 198.18.2.2
+docker exec h2 ping -c 5 198.18.1.2</code></pre></div></div><div class="panel expected"><div class="panel-label">EXPECTED RESULT</div><p>Original eight active links, RR sessions and endpoint routing restored. No temporary VRRP, AE, attached RE filter or AAA change remains unless it was intentionally present in the saved start checkpoint. Evidence and learned configuration retained locally.</p></div><div class="panel trouble"><div class="panel-label">TROUBLESHOOTING / DESIGN NOTES</div><p>If baseline differs, reload the supplied lab01-start.cfg and check H1 bridge membership, host routes, and individual physical links. Do not start the next lab while unexplained baseline differences remain.</p></div><p><span class="small">Reference: Roadmap LAB01 exit evidence; SSB Ch01 p.25 F1 concept. Compact snapshot is not original Environment B F1.</span></p></article></section><section class="overview" id="evidence"><div class="eyebrow">LAB CLOSEOUT</div><h2>Evidence &amp; SSB mapping</h2><div class="table-wrap"><table><thead><tr><th>Drill</th><th>Pass criteria</th></tr></thead><tbody><tr><td>A-W02-01</td><td>RADIUS accept/reject/timeout and local recovery; SNMP read only; authenticated NTP and syslog evidence</td></tr><tr><td>A-W02-02</td><td>Active peer allowed, unauthorized peer denied, dynamic allowlist updates, no forwarding regression</td></tr><tr><td>A-W02-03</td><td>LACP member failure, VRRP two-uplink threshold and restore, three script types execute</td></tr><tr><td>Closeout</td><td>Known-good baseline restored; no unrelated changes</td></tr></tbody></table></div><p>Use PASS only when actual evidence meets every required criterion. PARTIAL if a subtest fails or is unverified, BLOCKED if platform/service setup prevents it. Record actual elapsed time and root cause in roadmap; original SSB tracker is independent.</p><h3>SSB scope and deferred requirements</h3><div class="table-wrap"><table><thead><tr><th>SSB task</th><th>Compact coverage</th><th>Environment B / remaining</th></tr></thead><tbody><tr><td>T1 Initial System Settings (17–19)</td><td>AAA, roles, RADIUS fallback, NTP, local/remote syslog</td><td>Original 8 routers, OoB route/no-readvertise/backup-router, DNS, boot-time NTP, FTP archival, original credentials/services</td></tr><tr><td>T2 SNMP (19–20)</td><td>SNMPv3 SHA/AES read-only, positive/negative queries</td><td>Original 3DES and notification target/traps</td></tr><tr><td>T3 Firewall filters (20–21)</td><td>IPv4 RE, apply-path, permitted peer/ports, drop/log, policer</td><td>Full original AH/BFD/VRRP/RIP/OSPF/RSVP/PIM/IGMP/MSDP permits and management subnet; verify IPv6 separately</td></tr><tr><td>T4 Interface configuration (21–24)</td><td>One AE, one VRRP group with tracked uplinks</td><td>Original two AE pairs, VLAN units, two VRRP groups, MD5 authentication</td></tr><tr><td>T5 Scripting (24–25)</td><td>Three original SLAX examples, local checkpoint</td><td>Exact SSB FTP samples and original F1 on all eight routers</td></tr></tbody></table></div><h3>References</h3><ul><li>SSB workbook: SSB-00-Workbook-and-Tasks.pdf, original pp.17–25</li><li>Detailed solutions: SSB-CH01-System-Features.pdf, original pp.134–184</li><li>Additional theory: SSB-Theory-and-Topology.pdf, original pp.114–117</li><li>Roadmap: JNCIE-SP-Master-Roadmap-v1.1.xlsx, LAB01 / A-W02-01..03</li><li>Junos authentication order: <a href="https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/junos-os-authentication-order.html">https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/junos-os-authentication-order.html</a></li><li>Junos SNMPv3: <a href="https://www.juniper.net/documentation/us/en/software/junos/network-mgmt/topics/topic-map/configure-snmpv3.html">https://www.juniper.net/documentation/us/en/software/junos/network-mgmt/topics/topic-map/configure-snmpv3.html</a></li><li>Junos TCP access restriction for BGP: <a href="https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/tcp_access_restriction.html">https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/tcp_access_restriction.html</a></li><li>Junos NTP: <a href="https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/ntp-edit-system.html">https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/ntp-edit-system.html</a></li><li>Junos AE/LACP: <a href="https://www.juniper.net/documentation/us/en/software/junos/interfaces-ethernet/topics/topic-map/aggregated-ethernet-interfaces-lacp-configure.html">https://www.juniper.net/documentation/us/en/software/junos/interfaces-ethernet/topics/topic-map/aggregated-ethernet-interfaces-lacp-configure.html</a></li><li>Junos VRRP: <a href="https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/vrrp-configuring.html">https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/vrrp-configuring.html</a></li><li>Junos native scripts: <a href="https://www.juniper.net/documentation/us/en/software/junos/automation-scripting/topics/task/junos-script-automation-script-storing-enabling.html">https://www.juniper.net/documentation/us/en/software/junos/automation-scripting/topics/task/junos-script-automation-script-storing-enabling.html</a></li><li>Junos file copy: <a href="https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/file-copy.html">https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/file-copy.html</a></li></ul><p>Static review only: physical mapping, baseline addresses, HTML and file references checked. No live vJunos execution in the authoring environment. Linux service package availability, RADIUS, NTP, firewall/policer, AE, VRRP and SLAX runtime must be qualified locally. No original Environment B configuration included.</p><label class="notes-label" for="notes">Lab notes and evidence</label><textarea id="notes" placeholder="Record actual CLI output, elapsed time, pass/partial/blocked, and root cause..."></textarea><p class="small">Checklist and notes persist locally when browser localStorage is available. Task and solution files use separate storage keys.</p></section><footer>JNCIE-SP · LAB01 · Solution Guide v1.1 · Native Junos CLI · Offline HTML · Design adapted from approved Arista Lab03 v2.1 template</footer></main></div><script>(()=>{const key='jncie-sp-lab01-v1-solution';let data={done:{},notes:'',theme:'light'};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');data={...data,...saved,done:saved.done||{}}}catch(e){}const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}};const update=()=>{const checks=[...document.querySelectorAll('[data-task]')];checks.forEach(c=>{c.checked=!!data.done[c.dataset.task];c.closest('.task-card').classList.toggle('completed',c.checked);document.querySelector('[data-dot="'+c.dataset.task+'"]').classList.toggle('done',c.checked)});const n=checks.filter(c=>c.checked).length;document.getElementById('progress-text').textContent=n+' / '+checks.length;document.getElementById('progress-bar').style.width=(100*n/checks.length)+'%'};document.querySelectorAll('[data-task]').forEach(c=>c.addEventListener('change',()=>{data.done[c.dataset.task]=c.checked;save();update()}));const notes=document.getElementById('notes');notes.value=data.notes;notes.addEventListener('input',()=>{data.notes=notes.value;save()});const theme=()=>{document.documentElement.dataset.theme=data.theme;document.getElementById('theme').textContent=data.theme==='dark'?'Light mode':'Dark mode'};document.getElementById('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';save();theme()});document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset checklist? Notes will be retained.')){data.done={};save();update()}});document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const text=b.closest('.code').querySelector('code').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}b.textContent=ok?'Copied!':'Select manually';setTimeout(()=>b.textContent='Copy',1700)}));if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){document.querySelectorAll('nav a.active').forEach(a=>a.classList.remove('active'));const a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.classList.add('active')}}},{rootMargin:'-5% 0px -80% 0px'});document.querySelectorAll('.task-card,#overview,#evidence').forEach(e=>obs.observe(e))}theme();update()})();</script></body></html>

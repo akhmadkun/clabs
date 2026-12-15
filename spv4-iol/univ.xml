@@ -1,4 +1,4 @@
 <network>
-  <name>univ</name>
+  <name>br-univ</name>
   <bridge name='br-univ' stp='on' delay='0'/>
 </network>

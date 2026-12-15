@@ -1,0 +1,5 @@
+Drill ID,Environment,Feature,Control plane,Data plane,Elapsed minutes,Evidence,Limitations
+A-W01-01,A,HTTP checkpoint and console recovery,Untested,Untested,,,
+A-W01-02,A,Feature smoke and scale,Untested,Untested,,,
+A-W01-03,A,Blind baseline,Untested,Untested,,,
+B-W01,B,Full scale benchmark,Untested,Untested,,,

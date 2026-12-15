@@ -1,0 +1,24 @@
+2026-12-14T14:16:29+07:00
+ 14:16:29 up 10:30,  1 user,  load average: 1.41, 0.72, 0.87
+               total        used        free      shared  buff/cache   available
+Mem:           125Gi        20Gi        91Gi       416Mi        14Gi       104Gi
+Swap:          511Mi          0B       511Mi
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 5700G with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      94%
+Virtualization:                          AMD-V
+r1 Up 27 seconds (health: starting)
+r2 Up 27 seconds (health: starting)
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+ec93fb3c9168   r1        249.84%   2.541GiB / 125.7GiB   2.02%     9.28kB / 126B   71.8MB / 13.8MB   22
+97d076db39a0   r2        252.97%   2.549GiB / 125.7GiB   2.03%     9.06kB / 126B   136MB / 14.4MB    26
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 5  0      0 95703616   1464 15485320    0    0   282  1084 4557    7  2  1 97  0  0  0
+ 5  0      0 95700724   1464 15485348    0    0     0     0 26209 31982  2 13 73  0  0 11
+ 2  0      0 95674304   1464 15485468    0    0     0  5636 25820 39863  4  9 77  0  0 11
+ 3  0      0 95669000   1464 15486284    0    0   564 20024 27973 36542  3 10 76  0  0 11
+ 1  0      0 95639024   1464 15499716    0    0   116  4628 21418 33726  3  6 84  0  0  7
+ 2  0      0 95629240   1464 15499792    0    0     0  3676 14828 27053  2  3 91  0  0  4

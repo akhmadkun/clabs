@@ -1,0 +1,14 @@
+version 1.0;
+ns junos = "http://xml.juniper.net/junos/*/junos";
+ns xnm = "http://xml.juniper.net/xnm/1.1/xnm";
+ns jcs = "http://xml.juniper.net/junos/commit-scripts/1.0";
+import "../import/junos.xsl";
+match / {
+    <op-script-results> {
+        var $rpc = <get-interface-information> { <descriptions>; }
+        var $reply = jcs:invoke($rpc);
+        for-each ($reply/physical-interface) {
+            <output> concat(name, "  ", admin-status, "/", oper-status, "  ", description);
+        }
+    }
+}

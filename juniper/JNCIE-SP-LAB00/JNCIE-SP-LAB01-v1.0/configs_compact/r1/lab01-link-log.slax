@@ -1,0 +1,15 @@
+version 1.0;
+ns junos = "http://xml.juniper.net/junos/*/junos";
+ns xnm = "http://xml.juniper.net/xnm/1.1/xnm";
+ns jcs = "http://xml.juniper.net/junos/commit-scripts/1.0";
+import "../import/junos.xsl";
+match / {
+    <event-script-results> {
+        var $event = event-script-input/trigger-event;
+        var $ifname = $event/attribute-list/attribute[name == "interface-name"]/value;
+        var $rpc = <get-interface-information> { <interface-name> $ifname; <descriptions>; }
+        var $reply = jcs:invoke($rpc);
+        var $desc = $reply/physical-interface/description;
+        expr jcs:syslog("external.notice", concat("LAB01-LINK ", $event/id, " ", $ifname, " ", $desc));
+    }
+}

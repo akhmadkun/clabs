@@ -1,0 +1,27 @@
+lab: LAB00
+training_only: true
+drills:
+- id: A-W01-01
+  points: 25
+  criteria:
+    HTTP full snapshot loads and diff correct: 10
+    commit check / confirmed and management reconnect: 10
+    restore and console tested: 5
+- id: A-W01-02
+  points: 35
+  criteria:
+    2/4/6 scale evidence: 10
+    IGP and BFD verification: 7
+    BGP and LDP resolution: 8
+    bidirectional traffic and actual label capture: 10
+- id: A-W01-03
+  points: 25
+  criteria:
+    three root causes evidenced: 15
+    restored positive and negative verification: 10
+- id: B-W01
+  points: 15
+  criteria:
+    8 plus RR and external placeholders boot: 5
+    benchmark recorded: 5
+    core trunk / AE mapping documented: 5

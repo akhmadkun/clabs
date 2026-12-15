@@ -1,0 +1,37 @@
+set system host-name r4
+set routing-options router-id 4.4.4.4
+set routing-options autonomous-system 65000
+set interfaces lo0 unit 0 family inet address 4.4.4.4/32
+set interfaces lo0 unit 0 family inet6 address 2001:db8:ffff::4/128
+set interfaces ge-0/0/0 description CORE-R2
+set interfaces ge-0/0/0 unit 0 family inet address 10.10.24.2/30
+set interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:24::2/64
+set interfaces ge-0/0/1 description CORE-R3
+set interfaces ge-0/0/1 unit 0 family inet address 10.10.34.2/30
+set interfaces ge-0/0/1 unit 0 family inet6 address 2001:db8:34::2/64
+set interfaces ge-0/0/2 description CORE-R6
+set interfaces ge-0/0/2 unit 0 family inet address 10.10.46.1/30
+set interfaces ge-0/0/2 unit 0 family inet6 address 2001:db8:46::1/64
+set interfaces lo0 unit 0 family iso address 49.0001.0000.0000.0004.00
+set protocols isis level 1 disable
+set protocols isis level 2 wide-metrics-only
+set protocols isis interface lo0.0 passive
+set interfaces ge-0/0/0 unit 0 family iso
+set protocols isis interface ge-0/0/0.0 point-to-point
+set interfaces ge-0/0/1 unit 0 family iso
+set protocols isis interface ge-0/0/1.0 point-to-point
+set interfaces ge-0/0/2 unit 0 family iso
+set protocols isis interface ge-0/0/2.0 point-to-point
+set interfaces ge-0/0/0 unit 0 family mpls
+set protocols mpls interface ge-0/0/0.0
+set protocols ldp interface ge-0/0/0.0
+set interfaces ge-0/0/1 unit 0 family mpls
+set protocols mpls interface ge-0/0/1.0
+set protocols ldp interface ge-0/0/1.0
+set interfaces ge-0/0/2 unit 0 family mpls
+set protocols mpls interface ge-0/0/2.0
+set protocols ldp interface ge-0/0/2.0
+set protocols bgp group CORE type internal
+set protocols bgp group CORE local-address 4.4.4.4
+set protocols bgp group CORE family inet unicast
+set protocols bgp group CORE neighbor 3.3.3.3
