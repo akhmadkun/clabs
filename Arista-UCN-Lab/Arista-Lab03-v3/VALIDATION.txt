@@ -1,0 +1,8 @@
+STATIC VALIDATION — PASS
+Master YAML: 10 nodes / 16 links; 6 device configs generated.
+Addressing: 8 unique /31 networks, 6 unique loopbacks, 6 unique IS-IS NETs; reciprocal BGP neighbors verified.
+Baseline: no OSPF/IS-IS; non-underlay ports shutdown.
+HTML: 14 tasks, 121 labeled CLI blocks, matching progress dots, valid nav targets, reused template JS/CSS.
+SVG: original 16 link groups and 1920x1080 viewBox preserved.
+Syntax references: official EOS online manual (newer revision than cEOS 4.35.0F), ATD and Containerlab.
+LIMITATION: no live cEOS runtime test, no actual SSH/eAPI management settings in project YAML.

@@ -1,0 +1,3 @@
+2026-12-18 01:12:15.099248 Running AsuFastPktTransmit service
+2026-12-18 01:12:15.099436 Config path: /mnt/flash/fastpkttx Max Run Time: 600 Seconds
+2026-12-18 01:12:15.099495 WARNING: /mnt/flash/fastpkttx does not exist. Exiting.
