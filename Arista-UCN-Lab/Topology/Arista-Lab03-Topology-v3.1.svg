@@ -1,6 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc" version="1.1">
-  <title id="title">Lab 03 — OSPF dan IS-IS Underlay</title>
+  <title id="title">Lab 03 — OSPF &amp; IS-IS Underlay</title>
   <desc id="desc">Topologi master: 10 node, 16 kabel. Delapan routed link aktif; peer-link dan host links shutdown. OSPF area 0 atau IS-IS Level 2 bergantian; baseline eBGP.</desc>
   <g font-family="Consolas, 'DejaVu Sans Mono', monospace">
     <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" />

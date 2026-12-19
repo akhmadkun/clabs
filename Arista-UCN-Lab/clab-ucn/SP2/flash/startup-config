@@ -1,0 +1,40 @@
+! Startup-config last modified at Sat Dec 19 18:38:18 2026 by root
+! device: SP2 (cEOSLab, EOS-4.35.0F-44178984.4350F (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$t3uBlKiJMIyyNuZU$xV6d/wPFVwayTqj5W7Sh.jl4fAAdKJObGYqRmPZeMM7xsi17xq5NdeKE1NmiAP87MmaqK9qSfhr2StoOu68FM1
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname SP2
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+interface Ethernet1
+   shutdown
+!
+interface Ethernet2
+   shutdown
+!
+interface Ethernet3
+   shutdown
+!
+interface Ethernet4
+   shutdown
+!
+interface Management0
+   ip address 172.20.20.7/24
+   ipv6 address 3fff:172:20:20::7/64
+!
+no ip routing
+!
+end
