@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id" data-mode="exam" data-lab="master-example"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="id" data-mode="exam" data-lab="master-editor-51"><head><meta charset="utf-8">
 <!-- MASTER v4.0 • Panduan pembuatan Lab01–15
 Lab03 adalah contoh lengkap. Ganti materi, judul, identitas node, diagram SVG,
 addressing, phase, task, evidence dan referensi untuk lab tujuan.
@@ -12,7 +12,7 @@ notes, reset, tema dan print. Jangan menaruh jawaban dalam navigasi atau task.
 Periksa kesesuaian dengan MASTER-ucn.clab.yml dan roadmap. Bedakan uji statis
 dari bukti runtime. Hapus komentar ini saat membuat guide final.
 -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Arista UCN | MASTER Solution Guide v4.0</title><style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Arista UCN | MASTER Solution Guide · Editor</title><style>
 :root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#162535;--muted:#53667a;--line:#dbe3ec;--nav:#122237;--navink:#dce7f5;--accent:#126b83;--taskbg:#fff6e4;--taskline:#bb7919;--solbg:#f0f6fd;--solline:#3476ba;--verifybg:#f2f2fa;--verifyline:#7864ab;--expectbg:#eaf7ef;--expectline:#28815d;--notebg:#f3f5f8;--restorebg:#fdf2ee;--restoreline:#a45b46;--code:#142236;--codeink:#e6edf6;--node:#eaf2f9;--nodestroke:#8da6c1;--shadow:0 3px 12px #1d344509}
 html[data-theme=dark]{color-scheme:dark;--bg:#101820;--card:#18232f;--ink:#e6edf4;--muted:#a8b8c9;--line:#354455;--nav:#0b1421;--navink:#dce7f5;--accent:#7cd1e2;--taskbg:#30281c;--taskline:#dfad53;--solbg:#182e42;--solline:#78afe9;--verifybg:#29273a;--verifyline:#b6a1ee;--expectbg:#17352b;--expectline:#68c89f;--notebg:#222e3b;--restorebg:#362722;--restoreline:#e3a18b;--code:#0c1623;--codeink:#e6edf6;--node:#253d52;--nodestroke:#80a5c4;--shadow:none}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.62}a{color:var(--accent);text-underline-offset:3px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4ba8d4;outline-offset:3px}.shell{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav);color:var(--navink);padding:26px 18px 20px}.brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-weight:750;font-size:15px;letter-spacing:.09em}.brand small{display:block;font-size:11px;color:#99aec7;letter-spacing:.04em;font-weight:500}.logo{width:39px;height:39px;display:grid;place-items:center;border:1px solid #76b6c5;border-radius:10px;color:#a4e2ed;font-size:23px}.progress{margin:26px 0 20px;padding:12px;background:#ffffff0c;border:1px solid #ffffff16;border-radius:9px;font-size:12px}.progress>div:first-child{display:flex;justify-content:space-between}.track{height:6px;background:#ffffff20;border-radius:10px;margin-top:8px;overflow:hidden}#progress-bar{height:100%;width:0;background:#64d5b2;transition:width .2s}nav a{display:block;text-decoration:none;color:#becde0;padding:5px 9px;border-radius:6px;line-height:1.45;font-size:12px}nav a:hover,nav a.active{background:#ffffff13;color:white}nav .nav-phase{color:#fff;font-weight:700;font-size:13px;margin-top:14px}nav .nav-phase span{color:#81c7d6;margin-right:8px}nav .nav-task{padding-left:18px;display:flex;align-items:center;gap:7px}.nav-dot{width:7px;height:7px;border-radius:50%;border:1px solid #8a9eb6;flex:none}.nav-dot.done{background:#64d5b2;border-color:#64d5b2}.nav-overview{margin-top:10px;font-weight:650}.sidebar-bottom{display:flex;flex-wrap:wrap;gap:6px;margin-top:23px}.sidebar-bottom button{border:1px solid #ffffff30;border-radius:6px;color:#dce7f5;background:transparent;padding:6px 9px;font-size:11px}.sidebar-bottom button:hover{background:#ffffff18}main{width:100%;max-width:1120px;margin:auto;padding:34px 46px 64px;min-width:0}.hero{border-radius:14px;background:linear-gradient(125deg,#102d49,#164b66 70%,#14697a);color:#fff;padding:33px 36px 30px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-70px;top:-95px;width:300px;height:300px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.hero .eyebrow{color:#b3e4ef}h1,h2,h3{line-height:1.22;margin:0;font-weight:750;letter-spacing:-.025em}h1{font-size:clamp(28px,3.7vw,43px);margin:10px 0 12px;max-width:680px}h2{font-size:26px}h3{font-size:20px}.hero p{color:#dbedf5;max-width:680px;margin:0}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}.meta span{font-size:12px;border:1px solid #ffffff35;border-radius:6px;padding:4px 9px;background:#ffffff08}.legend{display:flex;flex-wrap:wrap;gap:14px;margin:17px 0 28px;font-size:12px;color:var(--muted)}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}.overview{padding:25px 28px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:32px;box-shadow:var(--shadow)}.overview h2{margin:4px 0 12px}.overview h3{margin:26px 0 10px}.diagram{padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:18px 0}.diagram svg{width:100%;height:auto;display:block;max-height:300px}.node{fill:var(--node);stroke:var(--nodestroke)}.svg-label{fill:var(--ink)}.svg-sub{fill:var(--muted)}.diagram-caption{text-align:center;color:var(--muted);font-size:12px}.table-wrap{overflow-x:auto;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{background:var(--bg);font-weight:700;color:var(--muted)}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}.phase{margin-top:40px}.phase-title{display:flex;gap:15px;align-items:flex-start;margin:0 0 19px}.phase-index{background:var(--nav);color:white;border-radius:9px;display:grid;place-items:center;flex:none;width:49px;height:49px;font-size:22px;font-weight:700}.phase-title p{color:var(--muted);margin:6px 0 0;font-size:14px}.phase-title .eyebrow{margin-bottom:3px}.task-card{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:24px;padding:23px;box-shadow:var(--shadow);scroll-margin-top:16px}.task-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}.task-num{border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--accent);font-size:20px;font-weight:750;line-height:1}.task-head>div{flex:1}.task-head .eyebrow{font-size:10px;margin-bottom:4px}.complete{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer}.complete input{accent-color:#248261;width:17px;height:17px}.task-card.completed .task-num{background:var(--expectbg);border-color:var(--expectline)}.panel{border-radius:7px;border-left:4px solid var(--stripe);background:var(--panelbg);padding:15px 18px;margin:12px 0}.panel.task{--stripe:var(--taskline);--panelbg:var(--taskbg)}.panel.solution{--stripe:var(--solline);--panelbg:var(--solbg)}.panel.verify{--stripe:var(--verifyline);--panelbg:var(--verifybg)}.panel.expected{--stripe:var(--expectline);--panelbg:var(--expectbg)}.panel.restore{--stripe:var(--restoreline);--panelbg:var(--restorebg)}.panel.note{--stripe:#8394a6;--panelbg:var(--notebg)}.panel-label{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--stripe);margin-bottom:7px}.panel p{margin:7px 0 12px}.panel>:last-child{margin-bottom:0}p{margin:10px 0 14px}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}p code,td code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}.code{margin:12px 0 16px;background:var(--code);border-radius:8px;overflow:hidden;color:var(--codeink);border:1px solid #33465b}.codebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-bottom:1px solid #ffffff18;background:#ffffff07;color:#b9d3e9;font-size:11px;letter-spacing:.035em;font-weight:650}.copy{border:1px solid #ffffff35;color:#e9f2ff;background:transparent;border-radius:5px;padding:3px 9px;font-size:11px}.copy:hover{background:#ffffff15}pre{margin:0;padding:14px 16px;overflow-x:auto;line-height:1.55;tab-size:3;font-size:13px}pre code{font-size:inherit;color:inherit;white-space:pre}.notes-label{display:block;font-weight:700;margin-top:18px}textarea{display:block;width:100%;min-height:100px;margin:8px 0;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;resize:vertical}.small{font-size:12px;color:var(--muted)}footer{font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
@@ -29,7 +29,38 @@ html[data-mode=exam] .task-card.revealed .answers{display:block}
 #storage-warning{font-size:12px;color:#ffd7a1}.task-head>div{min-width:0}.task-head h3{overflow-wrap:anywhere}.panel{overflow-wrap:anywhere}.codebar{flex-wrap:wrap}.mode-tip{font-size:12px;color:#adc4d8;margin:8px 0 0}
 @media(max-width:660px){.sidebar{display:block;overflow:visible}.sidebar nav{max-height:185px}.task-head{flex-wrap:wrap}.task-num{font-size:16px}.panel ul{padding-left:18px}.mode{margin-top:12px}}
 @media print{.reveal,.mode-tip{display:none!important}.table-wrap{overflow:visible}table{width:100%;table-layout:fixed;font-size:9pt}td,th,.panel td,.panel th{overflow-wrap:anywhere;padding:4px}tr{break-inside:avoid}.code{break-inside:auto}pre,pre code{white-space:pre-wrap;overflow-wrap:anywhere}.diagram svg{max-height:340px}.panel,.overview,.task-card{overflow:visible}html[data-theme] {--bg:white;--ink:#111;--muted:#333;--card:white;--accent:#115070;--line:#ddd}.panel-label{color:#222}}
-</style></head><body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="logo">A</span><span>ARISTA LABS<small>UCN · Solution series</small></span></a><div class="mode" role="group" aria-label="Mode belajar"><button id="exam" aria-pressed="true">Exam Mode</button><button id="learning" aria-pressed="false">Learning Mode</button></div><p class="mode-tip" id="mode-tip"></p><div hidden id="storage-warning">Penyimpanan lokal tidak tersedia. Perubahan hanya berlaku selama halaman terbuka.</div><div class="progress"><div><span>Lab progress</span><strong id="progress-text">0 / 14</strong></div><div class="track"><div id="progress-bar"></div></div></div><nav><a class="nav-overview" href="#overview">Topology &amp; addressing</a><a class="nav-phase" href="#phase1"><span>01</span>Baseline &amp; eBGP checkpoint</a><a class="nav-task" href="#t1"><span class="nav-dot" data-dot="1"></span>01 &nbsp;Load baseline Lab03</a><a class="nav-task" href="#t2"><span class="nav-dot" data-dot="2"></span>02 &nbsp;Bersihkan Linux data-plane</a><a class="nav-task" href="#t3"><span class="nav-dot" data-dot="3"></span>03 &nbsp;Validasi baseline eBGP &amp; ECMP</a><a class="nav-phase" href="#phase2"><span>02</span>OSPFv2 underlay</a><a class="nav-task" href="#t4"><span class="nav-dot" data-dot="4"></span>04 &nbsp;Remove eBGP</a><a class="nav-task" href="#t5"><span class="nav-dot" data-dot="5"></span>05 &nbsp;Bangun OSPF Area 0</a><a class="nav-task" href="#t6"><span class="nav-dot" data-dot="6"></span>06 &nbsp;Buktikan OSPF forwarding dan ECMP</a><a class="nav-task" href="#t7"><span class="nav-dot" data-dot="7"></span>07 &nbsp;Fault OSPF — satu uplink down</a><a class="nav-task" href="#t8"><span class="nav-dot" data-dot="8"></span>08 &nbsp;Opsional — OSPF cost &amp; timer mismatch</a><a class="nav-phase" href="#phase3"><span>03</span>IS-IS Level 2 underlay</a><a class="nav-task" href="#t9"><span class="nav-dot" data-dot="9"></span>09 &nbsp;Remove OSPF secara eksplisit</a><a class="nav-task" href="#t10"><span class="nav-dot" data-dot="10"></span>10 &nbsp;Bangun IS-IS Level 2</a><a class="nav-task" href="#t11"><span class="nav-dot" data-dot="11"></span>11 &nbsp;Buktikan IS-IS forwarding dan ECMP</a><a class="nav-task" href="#t12"><span class="nav-dot" data-dot="12"></span>12 &nbsp;Fault IS-IS — satu uplink down</a><a class="nav-task" href="#t13"><span class="nav-dot" data-dot="13"></span>13 &nbsp;Opsional — IS-IS metric &amp; adjacency fault</a><a class="nav-phase" href="#phase4"><span>04</span>Restore &amp; evidence</a><a class="nav-task" href="#t14"><span class="nav-dot" data-dot="14"></span>14 &nbsp;Restore eBGP dan validasi akhir</a><a class="nav-overview" href="#evidence">Catatan lab</a></nav><div class="sidebar-bottom"><button id="theme">Switch theme</button><button id="print" onclick="window.print()">Print / PDF</button><button id="reset">Reset progress</button></div></aside><main><header class="hero" id="top"><div class="eyebrow">MASTER v4.0 / CONTOH LAB 03</div><h1>OSPF &amp; IS-IS<br>Underlay Routing</h1><p>Migrasikan eBGP ke OSPF dan IS-IS, buktikan ECMP dan konvergensi, lalu pulihkan eBGP untuk Lab04.</p><div class="meta"><span>cEOS 4.35.0F</span><span>Single deployment</span><span>4 phases</span><span>14 tasks</span></div></header><div class="legend"><span><i style="--c:var(--taskline)"></i>Task</span><span><i style="--c:var(--solline)"></i>Solution</span><span><i style="--c:var(--verifyline)"></i>Verification</span><span><i style="--c:var(--expectline)"></i>Expected result</span><span><i style="--c:var(--restoreline)"></i>Restore</span></div><section class="overview" id="overview"><div class="eyebrow">LAB REFERENCE</div><h2>Topologi &amp; addressing</h2><p>Master topology tidak berubah: 6 cEOS ceos:4.35.0F, 4 Linux dan 16 link fisik. Delapan link routed aktif MTU1600; LF1/LF2 peer-link dan host attachments tetap shutdown. Seluruh checkpoint menggunakan default VRF.</p><div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc" version="1.1">
+</style><style>
+#editor{display:block;width:100%;border:1px solid #547587;border-radius:8px;padding:8px;color:#b6f4ea;background:#163849;font-weight:650;font-size:13px;margin-top:8px}
+#editor[aria-pressed=true],#studio .primary{background:#78ebcf;color:#083036}
+#studio{position:sticky;top:6px;z-index:9;background:#102d43;color:white;border-radius:11px;margin-bottom:16px;box-shadow:0 4px 16px #001d3730;padding:10px 14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+#studio strong{margin-right:auto}#status{flex-basis:100%;font-size:12px;color:#c6dfec}
+#studio button,.insert button{border:1px solid #ffffff38;background:#ffffff0d;color:inherit;font-weight:600;border-radius:6px;font-size:12px;padding:6px 10px}
+#studio button:disabled{opacity:.44;cursor:default}
+#studio button:hover:not(:disabled){box-shadow:0 0 0 1px #78ebcf}
+.insert{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px;color:var(--accent)}
+.insert button{border:1px solid var(--line);background:var(--card)}
+.insert button:hover{border-color:currentColor}
+main :is(h1,h2,h3,h4,p,li,td,th){white-space:pre-line}
+[contenteditable]{cursor:text;outline:1px dashed #36b4a855;outline-offset:2px;min-height:1em;white-space:pre-wrap;scroll-margin:140px}
+[contenteditable]:hover,[contenteditable]:focus{outline:2px solid #1eb89a;border-radius:3px}
+.codebar span[contenteditable]{flex:1}pre code[contenteditable]{display:block;white-space:pre}
+html[data-edit] :is(article,section,header){scroll-margin-top:135px}
+html[data-edit] .mode button{background:transparent;color:#bbcfdf}
+html:not([data-edit]) .insert,#studio[hidden]{display:none}
+@media print{#studio,.insert,#editor{display:none!important}[contenteditable]{outline:none!important}}
+</style>
+<style>
+.phase-tools{margin:0 0 20px;padding:9px;border-radius:9px;background:var(--solbg)}
+.phase-tools button:last-child{color:#bd3f35;margin-left:auto}
+[data-theme=dark] .phase-tools button:last-child{color:#ff9789}
+.phase-title>div{min-width:0;overflow-wrap:anywhere}
+.task-head .delete-tools{margin:0;flex:none}
+.delete-tools button{color:#b12532;border-color:#ce7783;background:#fff5f5}
+html[data-theme=dark] .delete-tools button{color:#ffb7b7;background:#40232a;border-color:#98535e}
+.delete-tools button:hover{background:#a92d39!important;color:white!important}
+html[data-edit] .task-head{flex-wrap:wrap}
+html[data-edit] .task-card{scroll-margin-top:115px}
+</style></head><body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="logo">A</span><span>ARISTA LABS<small>UCN · Solution series</small></span></a><div class="mode" role="group" aria-label="Mode belajar"><button id="exam" aria-pressed="true">Exam Mode</button><button id="learning" aria-pressed="false">Learning Mode</button></div><button id="editor" aria-pressed="false">✎ Editor Mode</button><p class="mode-tip" id="mode-tip"></p><div hidden id="storage-warning">Penyimpanan lokal tidak tersedia. Perubahan hanya berlaku selama halaman terbuka.</div><div class="progress"><div><span>Lab progress</span><strong id="progress-text">0 / 14</strong></div><div class="track"><div id="progress-bar"></div></div></div><nav><a class="nav-overview" href="#overview">Topology &amp; addressing</a><a class="nav-phase" href="#phase1"><span>01</span>Baseline &amp; eBGP checkpoint</a><a class="nav-task" href="#t1"><span class="nav-dot" data-dot="1"></span>01 &nbsp;Load baseline Lab03</a><a class="nav-task" href="#t2"><span class="nav-dot" data-dot="2"></span>02 &nbsp;Bersihkan Linux data-plane</a><a class="nav-task" href="#t3"><span class="nav-dot" data-dot="3"></span>03 &nbsp;Validasi baseline eBGP &amp; ECMP</a><a class="nav-phase" href="#phase2"><span>02</span>OSPFv2 underlay</a><a class="nav-task" href="#t4"><span class="nav-dot" data-dot="4"></span>04 &nbsp;Remove eBGP</a><a class="nav-task" href="#t5"><span class="nav-dot" data-dot="5"></span>05 &nbsp;Bangun OSPF Area 0</a><a class="nav-task" href="#t6"><span class="nav-dot" data-dot="6"></span>06 &nbsp;Buktikan OSPF forwarding dan ECMP</a><a class="nav-task" href="#t7"><span class="nav-dot" data-dot="7"></span>07 &nbsp;Fault OSPF — satu uplink down</a><a class="nav-task" href="#t8"><span class="nav-dot" data-dot="8"></span>08 &nbsp;Opsional — OSPF cost &amp; timer mismatch</a><a class="nav-phase" href="#phase3"><span>03</span>IS-IS Level 2 underlay</a><a class="nav-task" href="#t9"><span class="nav-dot" data-dot="9"></span>09 &nbsp;Remove OSPF secara eksplisit</a><a class="nav-task" href="#t10"><span class="nav-dot" data-dot="10"></span>10 &nbsp;Bangun IS-IS Level 2</a><a class="nav-task" href="#t11"><span class="nav-dot" data-dot="11"></span>11 &nbsp;Buktikan IS-IS forwarding dan ECMP</a><a class="nav-task" href="#t12"><span class="nav-dot" data-dot="12"></span>12 &nbsp;Fault IS-IS — satu uplink down</a><a class="nav-task" href="#t13"><span class="nav-dot" data-dot="13"></span>13 &nbsp;Opsional — IS-IS metric &amp; adjacency fault</a><a class="nav-phase" href="#phase4"><span>04</span>Restore &amp; evidence</a><a class="nav-task" href="#t14"><span class="nav-dot" data-dot="14"></span>14 &nbsp;Restore eBGP dan validasi akhir</a><a class="nav-overview" href="#evidence">Catatan lab</a></nav><div class="sidebar-bottom"><button id="theme">Switch theme</button><button id="print" onclick="window.print()">Print / PDF</button><button id="reset">Reset progress</button></div></aside><main><div id="studio" hidden><strong>Guide editor</strong><button class="author" id="undo">↶ Undo</button><button class="author" id="redo">↷ Redo</button><button class="author" id="addphase">+ Add Phase</button><button class="author" id="addtask" title="Tambahkan ke akhir phase terakhir">+ Add Task</button><button id="preview">Preview</button><button class="primary" id="download" title="Ctrl+S">Save</button><button id="saveAs" title="Ctrl+Shift+S">Save As…</button><span id="status" role="status"></span></div><header class="hero" id="top"><div class="eyebrow">MASTER v4.0 / CONTOH LAB 03</div><h1>OSPF &amp; IS-IS<br>Underlay Routing</h1><p>Migrasikan eBGP ke OSPF dan IS-IS, buktikan ECMP dan konvergensi, lalu pulihkan eBGP untuk Lab04.</p><div class="meta"><span>cEOS 4.35.0F</span><span>Single deployment</span><span>4 phases</span><span>14 tasks</span></div></header><div class="legend"><span><i style="--c:var(--taskline)"></i>Task</span><span><i style="--c:var(--solline)"></i>Solution</span><span><i style="--c:var(--verifyline)"></i>Verification</span><span><i style="--c:var(--expectline)"></i>Expected result</span><span><i style="--c:var(--restoreline)"></i>Restore</span></div><section class="overview" id="overview"><div class="eyebrow">LAB REFERENCE</div><h2>Topologi &amp; addressing</h2><p>Master topology tidak berubah: 6 cEOS ceos:4.35.0F, 4 Linux dan 16 link fisik. Delapan link routed aktif MTU1600; LF1/LF2 peer-link dan host attachments tetap shutdown. Seluruh checkpoint menggunakan default VRF.</p><div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc" version="1.1">
   <title id="title">Lab 03 — OSPF &amp; IS-IS Underlay</title>
   <desc id="desc">Topologi master: 10 node, 16 kabel. Delapan routed link aktif; peer-link dan host links shutdown. OSPF area 0 atau IS-IS Level 2 bergantian; baseline eBGP.</desc>
   <g font-family="Consolas, 'DejaVu Sans Mono', monospace">
@@ -1354,21 +1385,240 @@ try{
  state={...initial,...saved,done:saved.done||{},opened:saved.opened||{}};
 }catch(e){warn()}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){warn()}};
-const cards=checks.map(box=>{
- const id=box.dataset.task, card=box.closest('.task-card'), btn=card.querySelector('.reveal');
- const dot=document.querySelector('[data-dot="'+id+'"]');
+function register(box,marker){
+ const id=box.dataset.progressId ||= box.dataset.task, card=box.closest('.task-card'), btn=card.querySelector('.reveal');
+ const dot=marker||document.querySelector('[data-dot="'+box.dataset.task+'"]');
  box.addEventListener('change',()=>{state.done[id]=box.checked;save();render()});
  btn.addEventListener('click',()=>{state.opened[id]=!state.opened[id];save();render()});
  return {id,card,btn,box,dot};
+}
+const cards=checks.map(box=>register(box));let observer;
+const one=(s,p=document)=>p.querySelector(s), all=(s,p=document)=>Array.from(p.querySelectorAll(s));
+const source=root.cloneNode(true), main=one('main'), studio=byId('studio');
+let editing=false, dirty=false, seq=0, current=0, exported=0;
+const past=[],future=[];
+function status(){
+ dirty=current!==exported;
+ byId('undo').disabled=!past.length;byId('redo').disabled=!future.length;
+ byId('status').textContent=(dirty?'Ada perubahan yang belum disimpan. ':'')+(editing?'Ctrl+S · Save   /   Ctrl+Shift+S · Save As   • '+(target ? target.name : nativeSave ? 'Pilih file saat Save pertama.' : 'Mode unduhan · '+filename)+'':'Preview • Pilih Exam atau Learning di sidebar.');
+ studio.hidden=!editing&&!dirty&&!past.length&&!future.length;
+ all('#studio .author').forEach(x=>x.hidden=!editing);
+ byId('preview').textContent=editing?'Preview':'Edit lagi';
+}
+function record(back,forward){
+ past.push({back,forward,old:current,next:++seq});current=seq;future.length=0;status()
+}
+function historyStep(redo){
+ document.activeElement.blur();
+ const item=(redo?future:past).pop();if(!item)return;
+ (redo?item.forward:item.back)();current=redo?item.next:item.old;
+ (redo?past:future).push(item);sync();status()
+}
+const entries=new WeakMap(cards.map(item=>[item.card,item]));
+let serial=0;
+const pad=n=>String(n).padStart(2,'0');
+function sync(){
+ const phases=all('main .phase'),nav=one('nav'),end=one('a[href="#evidence"]',nav);
+ all('.nav-phase,.nav-task',nav).forEach(a=>a.remove());
+ cards.length=0;
+ phases.forEach((phase,i)=>{
+  const k=i+1;phase.id='phase'+k;
+  one('.phase-index',phase).textContent=pad(k);
+  one('.phase-title .eyebrow',phase).textContent='PHASE '+k;
+  const a=document.createElement('a');a.className='nav-phase';a.href='#'+phase.id;
+  a.innerHTML='<span>'+pad(k)+'</span>';a.append(one('h2',phase).textContent);end.before(a);
+  all('.task-card',phase).forEach(card=>{
+   const item=entries.get(card),{dot,box,btn}=item;
+   cards.push(item);
+   const n=cards.length,link=dot.parentNode;
+   card.id='t'+n;box.dataset.task=n;dot.dataset.dot=n;
+   one('.task-num',card).textContent=pad(n);one('.eyebrow',card).textContent='TASK '+pad(n);
+   one('.answers',card).id='answer-'+n;btn.setAttribute('aria-controls','answer-'+n);
+   link.href='#t'+n;link.replaceChildren(dot,pad(n)+'  '+one('h3',card).textContent);end.before(link)
+  })
+ });
+ one('.meta span:nth-last-child(2)').textContent=phases.length+(phases.length===1?' phase':' phases');
+ one('.meta span:last-child').textContent=cards.length+(cards.length===1?' task':' tasks');
+ byId('addtask').disabled=!phases.length;
+ if(editing)activate(main);
+ render()
+}
+function addPhase(after){
+ const phase=document.createElement('section');phase.className='phase';
+ phase.innerHTML='<div class="phase-title"><span class="phase-index"></span><div><div class="eyebrow"></div><h2>Judul phase baru</h2><p>Tulis tujuan dan prasyarat phase ini.</p></div></div>';
+ const next=after?after.nextElementSibling:byId('evidence');
+ const insert=()=>next.before(phase);
+ insert();record(()=>phase.remove(),insert);sync();selectField(one('h2',phase))
+}
+function removePhase(phase){
+ const tasks=all('.task-card',phase),next=phase.nextElementSibling;
+ if(!confirm('Hapus Phase '+one('.phase-index',phase).textContent+' — '+one('h2',phase).textContent+' beserta '+tasks.length+' task? Periksa kembali rujukan di materi lain. Undo dapat mengembalikannya selama halaman ini terbuka.'))return;
+ const drop=()=>{tasks.forEach(t=>observer?.unobserve(t));phase.remove()};
+ drop();record(()=>{next.before(phase);tasks.forEach(t=>observer?.observe(t))},drop);sync();
+ (next===byId('evidence')?all('.phase').at(-1)||one('.hero'):next).scrollIntoView({block:'start',behavior:'instant'})
+}
+byId('addphase').onclick=()=>addPhase();
+main.addEventListener('click',e=>{
+ const action=e.target.dataset.phaseAction;if(!action||!editing)return;
+ const phase=e.target.closest('.phase');
+ if(action==='task')addTask(phase);
+ if(action==='after')addPhase(phase);
+ if(action==='remove')removePhase(phase)
 });
+const fields='h1,h2,h3,h4,p,li,th,td,pre code,.codebar span,.hero .eyebrow,.meta span:nth-child(-n+2),.diagram-caption,footer';
+function removeTask(card){
+ const phase=card.parentElement,index=all('.task-card',phase).indexOf(card);
+ const title=one('h3',card).textContent.trim(),num=one('.task-num',card).textContent;
+ if(!confirm('Hapus Task '+num+' — '+title+' beserta seluruh solusinya?\n\nNomor task berikutnya akan berubah. Periksa rujukan di teks. Undo tersedia selama halaman ini terbuka.'))return;
+ const drop=()=>{observer?.unobserve(card);card.remove()};
+ const restore=()=>{phase.insertBefore(card,all('.task-card',phase)[index]||null);observer?.observe(card)};
+ drop();record(restore,drop);sync();
+ const anchor=all('.task-card',phase)[index]||all('.task-card',phase).at(-1)||phase;
+ anchor.scrollIntoView({block:'start',behavior:'instant'})
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-remove-task]');
+ if(editing&&b)removeTask(b.closest('.task-card'))
+});
+function activate(p){
+ all('.task-head',p).forEach(h=>{
+  if(!one('[data-remove-task]',h))h.insertAdjacentHTML('beforeend','<span class="insert delete-tools"><button type="button" data-remove-task>Delete Task</button></span>');
+  one('[data-remove-task]',h).setAttribute('aria-label','Delete Task '+one('.task-num',h).textContent+' · '+one('h3',h).textContent)
+ });
+ all('.phase-title',p).forEach(h=>{
+ if(h.nextElementSibling?.classList.contains('phase-tools'))return;
+ h.insertAdjacentHTML('afterend','<div class="insert phase-tools"><button data-phase-action="task">+ Add Task</button><button data-phase-action="after">+ Add Phase After</button><button data-phase-action="remove">Remove Phase</button></div>')
+ });
+ all(fields,p).forEach(x=>{if(!one('a,ul,ol,table',x)&&!x.closest('svg'))x.setAttribute('contenteditable','plaintext-only')});
+ all('.panel,#overview',p).forEach(panel=>{
+ if(one(':scope > .insert',panel))return;
+ const bar=document.createElement('div');bar.className='insert';
+ bar.innerHTML='<button data-add="p">+ Paragraf</button><button data-add="table">+ Add Table</button>'+(panel.closest('.answers')?'<button data-add="cli">+ Add CLI Block</button>':'');
+ panel.append(bar)
+ })
+}
+function clean(p){
+ all('.insert',p).forEach(e=>e.remove());all('[contenteditable]',p).forEach(e=>e.removeAttribute('contenteditable'))
+}
+function edit(on){
+ document.activeElement.blur();editing=on;root.toggleAttribute('data-edit',on);
+ if(on)sync();else clean(main);
+ byId('editor').setAttribute('aria-pressed',String(on));status();render()
+}
+let field,before;
+main.addEventListener('focusin',e=>{if(e.target.isContentEditable){field=e.target;before=field.innerHTML}});
+main.addEventListener('input',e=>{if(e.target.isContentEditable){dirty=true;byId('status').textContent='Sedang mengedit • Ctrl+S untuk menyimpan.';byId('undo').disabled=false}});
+main.addEventListener('focusout',e=>{
+ if(!field||field!==e.target)return;
+ const x=field,old=before;field=null;
+ if(old!==x.innerHTML){
+  const t=x.innerText.replace(/\r/g,'');x.textContent=t;
+  record(()=>x.innerHTML=old,()=>x.textContent=t);sync()
+ }else status()
+});
+function selectField(x){
+ x.scrollIntoView({block:'center',behavior:'instant'});x.focus({preventScroll:true});getSelection().selectAllChildren(x)
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-add]');if(!b)return;
+ const bar=b.parentNode,type=b.dataset.add;
+ const x=document.createElement(type==='p'?'p':'div');
+ if(type==='cli'){
+ x.className='code';x.innerHTML='<div class="codebar"><span>LF1</span><button class="copy" type="button">Copy</button></div><pre><code>Masukkan CLI</code></pre>'
+ }else if(type==='table'){
+ const cols=Number(prompt('Jumlah kolom (1–12)','3'));if(!Number.isInteger(cols)||cols<1||cols>12)return;
+ const rows=Number(prompt('Jumlah baris data (1–100)','2'));if(!Number.isInteger(rows)||rows<1||rows>100)return;
+ x.className='table-wrap';x.innerHTML='<table><thead><tr>'+Array.from({length:cols},(_,i)=>'<th>Kolom '+(i+1)+'</th>').join('')+'</tr></thead><tbody>'+('<tr>'+'<td>…</td>'.repeat(cols)+'</tr>').repeat(rows)+'</tbody></table>'
+ }else x.textContent='Paragraf baru';
+ const parent=bar.parentElement;
+ const add=()=>{parent.insertBefore(x,one(':scope > .insert',parent));activate(parent)};
+ add();record(()=>x.remove(),add);selectField(type==='p'?x:one('[contenteditable]',x))
+});
+byId('addtask').onclick=()=>addTask(all('.phase').at(-1));
+function addTask(phase){
+ const n=cards.length+1,id=String(n),num=id.padStart(2,'0');
+ const card=document.createElement('article');card.className='task-card';card.id='t'+id;
+ card.innerHTML='<header class="task-head"><span class="task-num">'+num+'</span><div><div class="eyebrow">TASK '+num+'</div><h3>Judul task baru</h3></div><label class="complete"><input type="checkbox" data-task="'+id+'"><span>Done</span></label></header><div class="panel task"><div class="panel-label">TASK</div><p>Tulis prasyarat, perangkat, interface, parameter, batasan, dan kriteria lulus.</p></div><button class="reveal" aria-controls="answer-'+id+'">Show Solution</button><div class="answers" id="answer-'+id+'">'+[['solution','Solution','Jelaskan langkah konfigurasi.'],['verify','Verification','Tulis metode pemeriksaan.'],['expected','Expected Result','Tulis hasil yang dapat diukur.']].map(([c,l,t])=>'<div class="panel '+c+'"><div class="panel-label">'+l+'</div><p>'+t+'</p></div>').join('')+'</div>';
+ const link=document.createElement('a');link.className='nav-task';link.href='#t'+id;link.innerHTML='<span class="nav-dot" data-dot="'+id+'"></span>'+num+'  Judul task baru';
+ const box=one('input',card);box.dataset.task='new-'+Date.now()+'-'+(++serial);
+ const item=register(box,one('.nav-dot',link));entries.set(card,item);
+ const add=()=>{phase.append(card);observer?.observe(card)};
+ add();record(()=>{observer?.unobserve(card);card.remove()},add);sync();selectField(one('h3',card))
+};
+byId('editor').onclick=byId('preview').onclick=()=>edit(!editing);
+byId('undo').onclick=()=>historyStep(false);byId('redo').onclick=()=>historyStep(true);
+let target=null, busy=false, fileKey=root.dataset.lab;
+const nativeSave=typeof window.showSaveFilePicker==='function';
+let filename='MASTER-Solution-Guide-v5.3.html';
+try{const n=decodeURIComponent(location.pathname.split('/').pop());if(/\.html?$/i.test(n))filename=n}catch{}
+function snapshot(id){
+ document.activeElement.blur();sync();
+ const out=source.cloneNode(true),m=main.cloneNode(true),nav=one('nav').cloneNode(true);
+ clean(m);all('.completed,.revealed,.active',m).forEach(x=>x.classList.remove('completed','revealed','active'));
+ all('.done,.active',nav).forEach(x=>x.classList.remove('done','active'));
+ all('.copy',m).forEach(x=>x.textContent='Copy');
+ all('.reveal',m).forEach(x=>{x.textContent='Show Solution';x.setAttribute('aria-expanded','false');x.removeAttribute('aria-label')});
+ one('#notes',m).textContent='';one('main',out).replaceWith(m);one('nav',out).replaceWith(nav);
+ one('#progress-text',out).textContent='0 / '+cards.length;
+
+ out.dataset.lab=id;
+ one('#studio',m).replaceWith(one('#studio',source).cloneNode(true));
+ one('head title',out).textContent='Arista UCN | '+one('h1',m).textContent.trim().replace(/\s+/g,' ');
+ return new Blob(['<!DOCTYPE html>\n',out.outerHTML],{type:'text/html;charset=utf-8'})
+}
+async function writeGuide(as){
+ if(busy)return;
+ document.activeElement.blur();
+ const version=current;
+ const id=as?'guide-'+crypto.randomUUID():fileKey;
+ const suggestion=as?filename.replace(/\.html?$/i,'-copy.html'):filename;
+ busy=true;
+ const buttons=[byId('download'),byId('saveAs')];
+ buttons.forEach(x=>x.disabled=true);
+ let msg='Penyimpanan dibatalkan.';
+ try{
+  if(nativeSave){
+   const dest=as||!target?await window.showSaveFilePicker({suggestedName:suggestion,types:[{description:'HTML',accept:{'text/html':['.html','.htm']}}]}):target;
+   const data=snapshot(id);
+   const stream=await dest.createWritable();
+   await stream.write(data);await stream.close();
+   target=dest;filename=dest.name;msg='Tersimpan • '+filename;
+  }else{
+   let n=as?prompt('Nama salinan HTML untuk diunduh',suggestion):filename;
+   if(!n?.trim())return;
+   n=n.trim().replace(/[\\/:*?"<>|]/g,'_');
+   if(!/\.html?$/i.test(n))n+='.html';
+   const a=document.createElement('a'),url=URL.createObjectURL(snapshot(id));
+   a.href=url;a.download=n;document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   filename=n;msg='Unduhan diminta • '+n+' • Periksa hasil unduhan. Browser dapat menambahkan nomor.';
+  }
+  fileKey=id;exported=version;
+ }catch(e){
+  if(e.name!=='AbortError')msg='Gagal menyimpan. Coba Save As. '+e.message;
+ }finally{
+  busy=false;buttons.forEach(x=>x.disabled=false);status();
+  byId('status').textContent=msg+(dirty?' • Ada perubahan yang belum disimpan.':'');
+ }
+}
+byId('download').onclick=()=>writeGuide(false);
+byId('saveAs').onclick=()=>writeGuide(true);
+window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});
+document.addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey))return;
+ const k=e.key.toLowerCase();
+ if(k==='s'&&!studio.hidden){e.preventDefault();byId(e.shiftKey?'saveAs':'download').click()}
+ if(editing&&!e.target.isContentEditable&&e.target!==notes&&['z','y'].includes(k)){e.preventDefault();historyStep(k==='y'||e.shiftKey)}
+});
+
 function render(){
- const learning=state.mode==='learning';
+ const learning=editing||state.mode==='learning';
  root.dataset.mode=learning?'learning':'exam';
  root.dataset.theme=state.theme==='dark'?'dark':'light';
  byId('theme').textContent=root.dataset.theme==='dark'?'Light mode':'Dark mode';
  byId('exam').setAttribute('aria-pressed',String(!learning));
- byId('learning').setAttribute('aria-pressed',String(learning));
- byId('mode-tip').textContent=learning?'Semua solusi terbuka.':'Buka solusi per task saat diperlukan.';
+ byId('learning').setAttribute('aria-pressed',String(learning&&!editing));
+ byId('mode-tip').textContent=editing?'Editor aktif • Semua jawaban terlihat.':learning?'Semua solusi terbuka.':'Buka solusi per task saat diperlukan.';
  let n=0;
  for(const {id,card,btn,box,dot} of cards){
   const open=!!state.opened[id];
@@ -1378,15 +1628,15 @@ function render(){
   card.classList.toggle('revealed',open);
   btn.textContent=open?'Hide Solution':'Show Solution';
   btn.setAttribute('aria-expanded',String(open||learning));
-  btn.setAttribute('aria-label',btn.textContent+' · Task '+id);
+  btn.setAttribute('aria-label',btn.textContent+' · Task '+box.dataset.task);
  }
  byId('progress-text').textContent=n+' / '+cards.length;
- byId('progress-bar').style.width=100*n/cards.length+'%';
+ byId('progress-bar').style.width=100*n/(cards.length||1)+'%';
 }
 for(const mode of ['exam','learning'])byId(mode).addEventListener('click',()=>{
  const anchor=cards.find(x=>x.card.getBoundingClientRect().bottom>0);
  const before=anchor&&anchor.card.getBoundingClientRect().top;
- state.mode=mode;save();render();
+ if(editing)edit(false);state.mode=mode;save();render();
  if(anchor&&before<window.innerHeight&&window.innerWidth>660){
   const dy=anchor.card.getBoundingClientRect().top-before;
   if(dy)window.scrollBy(0,dy);
@@ -1397,8 +1647,8 @@ notes.addEventListener('input',()=>{state.notes=notes.value;save()});
 byId('theme').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';save();render()});
 byId('reset').addEventListener('click',()=>{
  if(confirm('Hapus checklist dan tutup semua solusi? Exam Mode akan aktif. Catatan dan tema tetap tersimpan.')){
-  state.done={};state.opened={};state.mode='exam';save();render();
+  if(editing)edit(false);state.done={};state.opened={};state.mode='exam';save();render();
  }
 });
 render();
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const text=b.closest('.code').querySelector('code').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}b.textContent=ok?'Copied!':'Select manually';setTimeout(()=>b.textContent='Copy',1700)}));if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){document.querySelectorAll('nav a.active').forEach(a=>a.classList.remove('active'));const a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.classList.add('active')}}},{rootMargin:'-5% 0px -80% 0px'});document.querySelectorAll('.task-card,#overview,#evidence').forEach(e=>obs.observe(e))}})();</script></body></html>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const text=b.closest('.code').querySelector('code').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}b.textContent=ok?'Copied!':'Select manually';setTimeout(()=>b.textContent='Copy',1700)});if('IntersectionObserver'in window){const obs=observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){document.querySelectorAll('nav a.active').forEach(a=>a.classList.remove('active'));const a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.classList.add('active')}}},{rootMargin:'-5% 0px -80% 0px'});document.querySelectorAll('.task-card,#overview,#evidence').forEach(e=>obs.observe(e))}})();</script></body></html>
