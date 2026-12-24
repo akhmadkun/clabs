@@ -202,10 +202,19 @@ def configure(host, mode, vlan):
     return cmds
 
 
-def status(host):
+def status(host, stage="CURRENT"):
+    print(f"\n=== {host} | {stage} CONFIG ===")
+    print("Interfaces / MAC")
+    print(docker_ip(host, "-br", "link", "show").rstrip())
+    print("Addresses")
     print(docker_ip(host, "-br", "addr", "show").rstrip())
-    if any(kind(x) == "bond" and x["ifname"] == "bond0"
-           for x in read_json(host, "-d", "link", "show")):
+    print("IPv4 routes")
+    print(docker_ip(host, "-4", "route", "show").strip() or "(none)")
+    links = read_json(host, "-d", "link", "show")
+    for x in links:
+        if kind(x) == "vlan":
+            print("Tagged VLAN:", x["ifname"], x["linkinfo"].get("info_data", {}).get("id", "?"))
+    if any(kind(x) == "bond" and x["ifname"] == "bond0" for x in links):
         print(run("docker", "exec", "-u", "0", host, "cat", "/proc/net/bonding/bond0").rstrip())
 
 
@@ -262,9 +271,9 @@ def main():
     for host in hosts:
         try:
             if opts.mode == "status":
-                print(f"=== {host} ===")
                 status(host)
                 continue
+            status(host)
             commands, _, snapshot = preflight(host, HOSTS[host])
             plans[host] = commands + configure(host, opts.mode, vlan), snapshot
         except errors as exc:
@@ -279,7 +288,7 @@ def main():
                     docker_ip(host, *command)
             if opts.apply:
                 verify(host, opts.mode, vlan, snapshot)
-                status(host)
+                status(host, "AFTER APPLY")
         except errors as exc:
             print(f"[ERROR] {host}: {exc}. Configuration may be partial. Remaining hosts unchanged.", file=sys.stderr)
             return 1
