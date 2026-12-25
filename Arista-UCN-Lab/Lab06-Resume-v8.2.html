@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab06 • Resume guide</title><style>body{font:16px/1.6 system-ui;color:#14344a;background:#eff5f7;margin:0}main{background:white;padding:4vw;max-width:940px;margin:auto}header{font-size:13px;letter-spacing:2px;font-weight:700;color:#00756c}h1,h2{line-height:1.2}h2{margin-top:2em;color:#00756c;border-top:1px solid #bed2da;padding-top:22px}pre{background:#102f43;color:#f2fbff;padding:18px;border-radius:10px;overflow:auto}code{font:14px/1.65 Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #cddde2;text-align:left}th{background:#def2ed}button{float:right;background:#00756c;color:white;border:none;border-radius:6px;padding:7px 14px;cursor:pointer}@media print{button{display:none}pre{white-space:pre-wrap;color:black}pre,tr{break-inside:avoid}}</style><main><header>ARISTA UCN &nbsp; / &nbsp; LAB 06 &nbsp; / &nbsp; 8.1 → 8.2</header><h1 id="continue-lab06-without-starting-over">Continue Lab06 without starting over</h1>
+<p><strong>One planned interruption.</strong> The new leaf interfaces require a topology change. Keep the old directory, YAML and deployment files intact. The instructions below use a separate v8.2 directory with the same lab name. Run the old and new topology one at a time. Do not run Task 01 or reset all hosts when resuming an existing checkpoint.</p>
+<h2 id="identify-your-live-checkpoint">01 · Identify your live checkpoint</h2>
+<p>Your edited workbook includes H3 ping results in Task 03 and LF4 VNI output in Task 04. The capture shows the previous Et4 trunk. The standalone HTML does not establish the current running configuration or which tasks you marked complete.</p>
+<p>In the original browser and original file, use <strong>My data → Export All</strong>. Save any unsaved guide edits separately. Keep the JSON private. In v8.2, use <strong>My data</strong> to import the JSON for the same lab. Task identifiers remain unchanged. Recheck Tasks 03–06 and 09 wherever the new attachment plan changes the evidence.</p>
+<p><strong>LF3 and LF4 · record the results separately</strong></p>
+<pre><code>show interfaces status
+show vlan
+show vxlan vni
+show running-config section router bgp
+show bgp evpn summary
+show bgp evpn route-type mac-ip detail</code></pre>
+<p><strong>Kubuntu · record the original attachment and MAC before stopping the lab</strong></p>
+<pre><code>docker exec H3 ip -br link
+docker exec H3 ip -br -4 address
+docker exec H2 ip -br -4 address
+docker exec EXT1 ip -br -4 address</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you find on both VTEPs</th>
+<th>Where to resume after migration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host ports or Vxlan1 mappings missing</td>
+<td>Complete the missing parts of Tasks 03–04.</td>
+</tr>
+<tr class="even">
+<td>110 → 10110 and 120 → 10120, no BGP MAC-VRFs</td>
+<td>Task 05, VLAN-based services.</td>
+</tr>
+<tr class="odd">
+<td>Separate BGP VLAN 110 and 120 services</td>
+<td>Repeat the two Task 05 tests, then Task 06.</td>
+</tr>
+<tr class="even">
+<td>CAMPUS with both VLANs, H3 on eth1</td>
+<td>Repeat Task 06 controls and take fresh Task 07 evidence.</td>
+</tr>
+<tr class="odd">
+<td>CAMPUS, H3 already on eth2</td>
+<td>Keep previous mobility evidence. Resume Task 09 after validating both services.</td>
+</tr>
+<tr class="even">
+<td>LF4 VLAN 120 mapped to 10920</td>
+<td>You may be in the Task 09 fault. Record it before restoring.</td>
+</tr>
+<tr class="odd">
+<td>Mixed or partial service state</td>
+<td>Compare each leaf against the task table and finish that stage first.</td>
+</tr>
+</tbody>
+</table>
+<p>MAC learning, ARP state and EVPN mobility sequence history are transient. If you are measuring a live move, finish capturing it before stopping the lab. To reproduce it later, start H3 on eth1 and repeat Tasks 07–08.</p>
+<h2 id="back-up-all-six-running-configurations">02 · Back up all six running configurations</h2>
+<p>Extract the ZIP into a <strong>new empty directory</strong>. In the original lab root, set the two paths below to the real files. Keep this terminal open. Check that the destination has no previous resume files. Use a fresh backup filename if one already exists. Files may contain credentials. Keep them local and exclude them from Git.</p>
+<p><strong>Kubuntu · replace both example paths first</strong></p>
+<pre><code>OLD=&quot;$PWD/ucn.clab.yml&quot;
+NEW=&quot;$HOME/clabs/Arista-UCN-v82&quot;
+ls -l &quot;$OLD&quot; &quot;$NEW/MASTER-ucn.clab.yml&quot;
+sudo containerlab inspect -t &quot;$OLD&quot;
+umask 077
+mkdir -m 700 &quot;$NEW/private-backup&quot;</code></pre>
+<p><strong>SP1, SP2, LF1, LF2, LF3, LF4 · run separately in each EOS console</strong></p>
+<pre><code>copy running-config flash:resume06-v82.cfg
+dir flash:resume06-v82.cfg</code></pre>
+<p><strong>Kubuntu · copy from flash before stopping anything</strong></p>
+<pre><code>docker cp SP1:/mnt/flash/resume06-v82.cfg &quot;$NEW/private-backup/SP1.cfg&quot;
+docker cp SP2:/mnt/flash/resume06-v82.cfg &quot;$NEW/private-backup/SP2.cfg&quot;
+docker cp LF1:/mnt/flash/resume06-v82.cfg &quot;$NEW/private-backup/LF1.cfg&quot;
+docker cp LF2:/mnt/flash/resume06-v82.cfg &quot;$NEW/private-backup/LF2.cfg&quot;
+docker cp LF3:/mnt/flash/resume06-v82.cfg &quot;$NEW/private-backup/LF3.cfg&quot;
+docker cp LF4:/mnt/flash/resume06-v82.cfg &quot;$NEW/private-backup/LF4.cfg&quot;</code></pre>
+<p><strong>Kubuntu · verify the six files and their hostnames</strong></p>
+<pre><code>grep -E &quot;^hostname SP1[[:space:]]*$&quot; &quot;$NEW/private-backup/SP1.cfg&quot;
+grep -E &quot;^hostname SP2[[:space:]]*$&quot; &quot;$NEW/private-backup/SP2.cfg&quot;
+grep -E &quot;^hostname LF1[[:space:]]*$&quot; &quot;$NEW/private-backup/LF1.cfg&quot;
+grep -E &quot;^hostname LF2[[:space:]]*$&quot; &quot;$NEW/private-backup/LF2.cfg&quot;
+grep -E &quot;^hostname LF3[[:space:]]*$&quot; &quot;$NEW/private-backup/LF3.cfg&quot;
+grep -E &quot;^hostname LF4[[:space:]]*$&quot; &quot;$NEW/private-backup/LF4.cfg&quot;
+wc -l &quot;$NEW&quot;/private-backup/*.cfg</code></pre>
+<p><strong>Stop if any copy fails, a hostname differs, or a file is incomplete.</strong> Check the saved LF3 and LF4 service configuration against the output above. Copy each file to its corresponding bind directory. The normal lab06.cfg checkpoints must remain unchanged.</p>
+<p><strong>Kubuntu · stage the six private files</strong></p>
+<pre><code>cp -n &quot;$NEW/private-backup/SP1.cfg&quot; &quot;$NEW/configs/SP1/resume06.cfg&quot;
+cp -n &quot;$NEW/private-backup/SP2.cfg&quot; &quot;$NEW/configs/SP2/resume06.cfg&quot;
+cp -n &quot;$NEW/private-backup/LF1.cfg&quot; &quot;$NEW/configs/LF1/resume06.cfg&quot;
+cp -n &quot;$NEW/private-backup/LF2.cfg&quot; &quot;$NEW/configs/LF2/resume06.cfg&quot;
+cp -n &quot;$NEW/private-backup/LF3.cfg&quot; &quot;$NEW/configs/LF3/resume06.cfg&quot;
+cp -n &quot;$NEW/private-backup/LF4.cfg&quot; &quot;$NEW/configs/LF4/resume06.cfg&quot;
+cmp &quot;$NEW/private-backup/SP1.cfg&quot; &quot;$NEW/configs/SP1/resume06.cfg&quot;
+cmp &quot;$NEW/private-backup/SP2.cfg&quot; &quot;$NEW/configs/SP2/resume06.cfg&quot;
+cmp &quot;$NEW/private-backup/LF1.cfg&quot; &quot;$NEW/configs/LF1/resume06.cfg&quot;
+cmp &quot;$NEW/private-backup/LF2.cfg&quot; &quot;$NEW/configs/LF2/resume06.cfg&quot;
+cmp &quot;$NEW/private-backup/LF3.cfg&quot; &quot;$NEW/configs/LF3/resume06.cfg&quot;
+cmp &quot;$NEW/private-backup/LF4.cfg&quot; &quot;$NEW/configs/LF4/resume06.cfg&quot;</code></pre>
+<h2 id="cut-over-once">03 · Cut over once</h2>
+<p>This step stops and removes the original containers. It interrupts all traffic and loses unsaved runtime state. Back up other files inside the containers first. Only proceed after all six comparisons return success. Run each command separately, stopping on errors. Omit cleanup and reconfigure flags.</p>
+<p><strong>Kubuntu · original directory</strong></p>
+<pre><code>sudo containerlab destroy -t &quot;$OLD&quot;</code></pre>
+<p><strong>Kubuntu · new directory</strong></p>
+<pre><code>cd &quot;$NEW&quot;
+chmod +x bond0.sh
+sudo containerlab deploy -t MASTER-ucn.clab.yml
+sudo containerlab inspect -t MASTER-ucn.clab.yml</code></pre>
+<p>Expect 12 nodes. Wait for EOS to initialize. Use the local console, as management addressing or AAA may change. For example, open LF3 with <code>docker exec -it LF3 Cli</code> and enter privileged EXEC. On LF3 and LF4, first confirm Ethernet5 exists. If it is absent, stop and verify the deployed topology.</p>
+<p><strong>All six switches · restore their own saved state</strong></p>
+<pre><code>dir flash:/labs/
+configure replace flash:/labs/resume06.cfg
+show ip interface brief
+show bgp ipv4 unicast summary
+show bgp evpn summary</code></pre>
+<p>Verify four IPv4 and four EVPN neighbors per spine and two of each per leaf after convergence. Compare VNI and MAC-VRF settings on LF3 and LF4 with Step 01. Stop on parser errors. If the old checkpoint did not yet have the access ports, complete Task 03 on the new fabric before proceeding.</p>
+<h2 id="change-the-endpoint-attachments">04 · Change the endpoint attachments</h2>
+<p>Apply this delta to existing Task 03 or later configurations. Keep H3 on LF4 Et3 and LF3 Et4 in access VLAN 110. Do not change routing or the MAC-VRF configuration in this step.</p>
+<p><strong>LF3 · H4 on Et5</strong></p>
+<pre><code>configure terminal
+vlan 110
+exit
+vlan 120
+exit
+interface Ethernet3
+switchport mode trunk
+switchport trunk allowed vlan 110
+no shutdown
+exit
+interface Ethernet5
+description TO-H4-eth1
+switchport mode access
+switchport access vlan 120
+no shutdown
+end
+show interfaces Ethernet3 switchport
+show interfaces Ethernet5 switchport
+show vxlan vni</code></pre>
+<p><strong>LF4 · H5 on Et5</strong></p>
+<pre><code>configure terminal
+vlan 110
+exit
+vlan 120
+exit
+interface Ethernet4
+switchport mode trunk
+switchport trunk allowed vlan 110
+no shutdown
+exit
+interface Ethernet5
+description TO-H5-eth1
+switchport mode access
+switchport access vlan 120
+no shutdown
+end
+show interfaces Ethernet4 switchport
+show interfaces Ethernet5 switchport
+show vxlan vni</code></pre>
+<p><strong>Kubuntu · fresh endpoint containers only</strong></p>
+<pre><code>./bond0.sh H1 reset --apply
+./bond0.sh H2,EXT1 single 110 --tagged --replace --apply
+./bond0.sh H4,H5 single 120 --apply
+./bond0.sh H3 reset --apply</code></pre>
+<p>Select <strong>one</strong> H3 branch based on the captured state. Use root inside H3. The following commands assume clean data ports. Both branches keep management on eth0.</p>
+<p><strong>H3 · before the move only</strong></p>
+<pre><code>ip link set eth2 address 02:00:00:00:06:23
+ip link set eth1 address 02:00:00:00:06:13
+ip addr add 10.110.0.13/24 dev eth1
+ip link set eth1 up
+ip -br link
+ip -br -4 address</code></pre>
+<p><strong>H3 · after the move only</strong></p>
+<pre><code>ip link set eth1 address 02:00:00:00:06:23
+ip link set eth2 address 02:00:00:00:06:13
+ip addr add 10.110.0.13/24 dev eth2
+ip link set eth2 up
+ip -br link
+ip -br -4 address</code></pre>
+<p><strong>Kubuntu · verify actual host assignments</strong></p>
+<pre><code>./bond0.sh ALL status</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Host</th>
+<th>Attachment</th>
+<th>Data IP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H2</td>
+<td>LF3 Et3 · tagged 110</td>
+<td>10.110.0.12/24</td>
+</tr>
+<tr class="even">
+<td>EXT1</td>
+<td>LF4 Et4 · tagged 110</td>
+<td>10.110.0.14/24</td>
+</tr>
+<tr class="odd">
+<td>H4</td>
+<td>LF3 Et5 · access 120</td>
+<td>10.120.0.15/24</td>
+</tr>
+<tr class="even">
+<td>H5</td>
+<td>LF4 Et5 · access 120</td>
+<td>10.120.0.16/24</td>
+</tr>
+<tr class="odd">
+<td>H3</td>
+<td>LF4 Et3 before or LF3 Et4 after · access 110</td>
+<td>10.110.0.13/24</td>
+</tr>
+<tr class="even">
+<td>H1</td>
+<td>Both links down</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h2 id="validate-and-continue">05 · Validate and continue</h2>
+<p>Before the move, H3 must reach EXT1 locally. After the move, H3 must reach H2 locally. Pinging 10.110.0.13 from H3 only checks itself.</p>
+<p><strong>Kubuntu · before the move only</strong></p>
+<pre><code>docker exec H3 ping -I eth1 -c 5 10.110.0.14</code></pre>
+<p><strong>Kubuntu · after the move only</strong></p>
+<pre><code>docker exec H3 ping -I eth2 -c 5 10.110.0.12</code></pre>
+<p><strong>Kubuntu · after Task 05 or Task 06 service activation</strong></p>
+<pre><code>docker exec H2 ping -I eth1.110 -c 5 10.110.0.14
+docker exec H4 ping -I eth1 -c 5 10.120.0.16</code></pre>
+<p>Expect 5/5 on both services after convergence, outside the intentional fault. Without MAC-VRF signaling at Task 04, remote reachability is not yet required. Use Task 06 for the separate ARP isolation check. A failed ping without a route does not prove segmentation.</p>
+<h2 id="rollback">Rollback</h2>
+<p>If the new deployment fails, preserve the private files. Stop the new topology from its own directory before deploying the original topology from the original directory. Never run both with the same node names.</p>
+<p><strong>Kubuntu · only if rolling back</strong></p>
+<pre><code>sudo containerlab destroy -t &quot;$NEW/MASTER-ucn.clab.yml&quot;
+cd &quot;$(dirname &quot;$OLD&quot;)&quot;
+sudo containerlab deploy -t &quot;$OLD&quot;</code></pre>
+<p><strong>Kubuntu · copy each backup to the matching original container</strong></p>
+<pre><code>docker cp &quot;$NEW/private-backup/SP1.cfg&quot; SP1:/mnt/flash/rollback06.cfg
+docker cp &quot;$NEW/private-backup/SP2.cfg&quot; SP2:/mnt/flash/rollback06.cfg
+docker cp &quot;$NEW/private-backup/LF1.cfg&quot; LF1:/mnt/flash/rollback06.cfg
+docker cp &quot;$NEW/private-backup/LF2.cfg&quot; LF2:/mnt/flash/rollback06.cfg
+docker cp &quot;$NEW/private-backup/LF3.cfg&quot; LF3:/mnt/flash/rollback06.cfg
+docker cp &quot;$NEW/private-backup/LF4.cfg&quot; LF4:/mnt/flash/rollback06.cfg</code></pre>
+<p><strong>Each original EOS console · only if recovery is needed</strong></p>
+<pre><code>configure replace flash:/rollback06.cfg</code></pre>
+<p>Recreate the original Linux runtime with the original guide, including both VLANs on H2 and EXT1 if previously used. Keep the external backups until you have verified the rollback or the new topology. Restore browser progress using the matching export.</p>
+</main><script>document.querySelectorAll('pre').forEach(p=>{let b=document.createElement('button');b.textContent='Copy';p.previousElementSibling.prepend(b);b.onclick=async()=>{try{await navigator.clipboard.writeText(p.innerText);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)}})</script></html>

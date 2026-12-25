@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-family="Arista-Lab06" lang="en" data-mode="exam" data-lab="lab06-evpn-services"><head><meta charset="utf-8">
 
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Arista Lab 06 · EVPN service models</title><style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Network lab | EVPN service models</title><style>
 :root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#162535;--muted:#53667a;--line:#dbe3ec;--nav:#122237;--navink:#dce7f5;--accent:#126b83;--taskbg:#fff6e4;--taskline:#bb7919;--solbg:#f0f6fd;--solline:#3476ba;--verifybg:#f2f2fa;--verifyline:#7864ab;--expectbg:#eaf7ef;--expectline:#28815d;--notebg:#f3f5f8;--restorebg:#fdf2ee;--restoreline:#a45b46;--code:#142236;--codeink:#e6edf6;--node:#eaf2f9;--nodestroke:#8da6c1;--shadow:0 3px 12px #1d344509}
 html[data-theme=dark]{color-scheme:dark;--bg:#101820;--card:#18232f;--ink:#e6edf4;--muted:#a8b8c9;--line:#354455;--nav:#0b1421;--navink:#dce7f5;--accent:#7cd1e2;--taskbg:#30281c;--taskline:#dfad53;--solbg:#182e42;--solline:#78afe9;--verifybg:#29273a;--verifyline:#b6a1ee;--expectbg:#17352b;--expectline:#68c89f;--notebg:#222e3b;--restorebg:#362722;--restoreline:#e3a18b;--code:#0c1623;--codeink:#e6edf6;--node:#253d52;--nodestroke:#80a5c4;--shadow:none}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.62}a{color:var(--accent);text-underline-offset:3px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4ba8d4;outline-offset:3px}.shell{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav);color:var(--navink);padding:26px 18px 20px}.brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-weight:750;font-size:15px;letter-spacing:.09em}.brand small{display:block;font-size:11px;color:#99aec7;letter-spacing:.04em;font-weight:500}.logo{width:39px;height:39px;display:grid;place-items:center;border:1px solid #76b6c5;border-radius:10px;color:#a4e2ed;font-size:23px}.progress{margin:26px 0 20px;padding:12px;background:#ffffff0c;border:1px solid #ffffff16;border-radius:9px;font-size:12px}.progress>div:first-child{display:flex;justify-content:space-between}.track{height:6px;background:#ffffff20;border-radius:10px;margin-top:8px;overflow:hidden}#progress-bar{height:100%;width:0;background:#64d5b2;transition:width .2s}nav a{display:block;text-decoration:none;color:#becde0;padding:5px 9px;border-radius:6px;line-height:1.45;font-size:12px}nav a:hover,nav a.active{background:#ffffff13;color:white}nav .nav-phase{color:#fff;font-weight:700;font-size:13px;margin-top:14px}nav .nav-phase span{color:#81c7d6;margin-right:8px}nav .nav-task{padding-left:18px;display:flex;align-items:center;gap:7px}.nav-dot{width:7px;height:7px;border-radius:50%;border:1px solid #8a9eb6;flex:none}.nav-dot.done{background:#64d5b2;border-color:#64d5b2}.nav-overview{margin-top:10px;font-weight:650}.sidebar-bottom{display:flex;flex-wrap:wrap;gap:6px;margin-top:23px}.sidebar-bottom button{border:1px solid #ffffff30;border-radius:6px;color:#dce7f5;background:transparent;padding:6px 9px;font-size:11px}.sidebar-bottom button:hover{background:#ffffff18}main{width:100%;max-width:1120px;margin:auto;padding:34px 46px 64px;min-width:0}.hero{border-radius:14px;background:linear-gradient(125deg,#102d49,#164b66 70%,#14697a);color:#fff;padding:33px 36px 30px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-70px;top:-95px;width:300px;height:300px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.hero .eyebrow{color:#b3e4ef}h1,h2,h3{line-height:1.22;margin:0;font-weight:750;letter-spacing:-.025em}h1{font-size:clamp(28px,3.7vw,43px);margin:10px 0 12px;max-width:680px}h2{font-size:26px}h3{font-size:20px}.hero p{color:#dbedf5;max-width:680px;margin:0}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}.meta span{font-size:12px;border:1px solid #ffffff35;border-radius:6px;padding:4px 9px;background:#ffffff08}.legend{display:flex;flex-wrap:wrap;gap:14px;margin:17px 0 28px;font-size:12px;color:var(--muted)}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}.overview{padding:25px 28px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:32px;box-shadow:var(--shadow)}.overview h2{margin:4px 0 12px}.overview h3{margin:26px 0 10px}.diagram{padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:18px 0}.diagram svg{width:100%;height:auto;display:block;max-height:300px}.node{fill:var(--node);stroke:var(--nodestroke)}.svg-label{fill:var(--ink)}.svg-sub{fill:var(--muted)}.diagram-caption{text-align:center;color:var(--muted);font-size:12px}.table-wrap{overflow-x:auto;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{background:var(--bg);font-weight:700;color:var(--muted)}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}.phase{margin-top:40px}.phase-title{display:flex;gap:15px;align-items:flex-start;margin:0 0 19px}.phase-index{background:var(--nav);color:white;border-radius:9px;display:grid;place-items:center;flex:none;width:49px;height:49px;font-size:22px;font-weight:700}.phase-title p{color:var(--muted);margin:6px 0 0;font-size:14px}.phase-title .eyebrow{margin-bottom:3px}.task-card{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:24px;padding:23px;box-shadow:var(--shadow);scroll-margin-top:16px}.task-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}.task-num{border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--accent);font-size:20px;font-weight:750;line-height:1}.task-head>div{flex:1}.task-head .eyebrow{font-size:10px;margin-bottom:4px}.complete{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer}.complete input{accent-color:#248261;width:17px;height:17px}.task-card.completed .task-num{background:var(--expectbg);border-color:var(--expectline)}.panel{border-radius:7px;border-left:4px solid var(--stripe);background:var(--panelbg);padding:15px 18px;margin:12px 0}.panel.task{--stripe:var(--taskline);--panelbg:var(--taskbg)}.panel.solution{--stripe:var(--solline);--panelbg:var(--solbg)}.panel.verify{--stripe:var(--verifyline);--panelbg:var(--verifybg)}.panel.expected{--stripe:var(--expectline);--panelbg:var(--expectbg)}.panel.restore{--stripe:var(--restoreline);--panelbg:var(--restorebg)}.panel.note{--stripe:#8394a6;--panelbg:var(--notebg)}.panel-label{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--stripe);margin-bottom:7px}.panel p{margin:7px 0 12px}.panel>:last-child{margin-bottom:0}p{margin:10px 0 14px}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}p code,td code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}.code{margin:12px 0 16px;background:var(--code);border-radius:8px;overflow:hidden;color:var(--codeink);border:1px solid #33465b}.codebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-bottom:1px solid #ffffff18;background:#ffffff07;color:#b9d3e9;font-size:11px;letter-spacing:.035em;font-weight:650}.copy{border:1px solid #ffffff35;color:#e9f2ff;background:transparent;border-radius:5px;padding:3px 9px;font-size:11px}.copy:hover{background:#ffffff15}pre{margin:0;padding:14px 16px;overflow-x:auto;line-height:1.55;tab-size:3;font-size:13px}pre code{font-size:inherit;color:inherit;white-space:pre}.notes-label{display:block;font-weight:700;margin-top:18px}textarea{display:block;width:100%;min-height:100px;margin:8px 0;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;resize:vertical}.small{font-size:12px;color:var(--muted)}footer{font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
@@ -23,7 +23,7 @@ html[data-mode=exam] .task-card.revealed .answers{display:block}
 #studio .remove-content:hover:enabled{background:#92273b}
 html[data-edit] [data-selected-block]{outline:2px dashed #de7158!important;outline-offset:2px}
 }
-</style><style data-author>
+</style><style data-author="">
 #editor{display:block;width:100%;border:1px solid #547587;border-radius:8px;padding:8px;color:#b6f4ea;background:#163849;font-weight:650;font-size:13px;margin-top:8px}
 #editor[aria-pressed=true],#studio .primary{background:#78ebcf;color:#083036}
 #studio{position:sticky;top:6px;z-index:9;background:#102d43;color:white;border-radius:11px;margin-bottom:16px;box-shadow:0 4px 16px #001d3730;padding:10px 14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
@@ -43,7 +43,7 @@ html[data-edit] .mode button{background:transparent;color:#bbcfdf}
 html:not([data-edit]) .insert,#studio[hidden]{display:none}
 @media print{#studio,.insert,#editor{display:none!important}[contenteditable]{outline:none!important}}
 </style>
-<style data-author>
+<style data-author="">
 .phase-tools{margin:0 0 20px;padding:9px;border-radius:9px;background:var(--solbg)}
 .phase-tools button:last-child{color:#bd3f35;margin-left:auto}
 [data-theme=dark] .phase-tools button:last-child{color:#ff9789}
@@ -69,7 +69,7 @@ html[data-edit] main [contenteditable]{scroll-margin-top:195px}
  .panel.task li::marker{color:var(--accent)}
  .panel.task li,.panel.task td,.panel.task th{overflow-wrap:anywhere}
  @media print{.panel.task li{break-inside:avoid}}
- </style><style data-author>@media screen{
+ </style><style data-author="">@media screen{
 html[data-edit] :is(.panel,#overview){padding-left:68px;min-width:0}
 .rail{position:relative;height:0;margin:0;display:block;overflow:visible}
 .rail .tools{position:absolute;display:flex;gap:2px;align-items:center;left:-60px;top:0}
@@ -148,7 +148,7 @@ pre code :is(b,strong){font-weight:900}
 @media print{pre code{white-space:pre-wrap}pre code *{print-color-adjust:exact;-webkit-print-color-adjust:exact}#studio,.insert,.dock,.desk,.labtools,.taskextras,.copy,.reveal{display:none!important}}
 pre code span[style*="background"]{border-radius:2px}
 @media print{.code.output .codebar{background:#eef2f7!important;color:#123!important}.code.output .codebar:before{color:#186159}html[data-theme] pre code{min-width:0;white-space:pre-wrap}}
-.panel[data-icon]:not([data-icon=""])>.panel-label:before{content:attr(data-symbol)}.panel[data-icon]:not([data-icon=""]):before{content:attr(data-icon);float:left;margin-right:7px;line-height:1.1}</style><style data-author>html[data-edit] .panel .ct{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:11px}
+.panel[data-icon]:not([data-icon=""])>.panel-label:before{content:attr(data-symbol)}.panel[data-icon]:not([data-icon=""]):before{content:attr(data-icon);float:left;margin-right:7px;line-height:1.1}</style><style data-author="">html[data-edit] .panel .ct{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:11px}
 .ct span{margin-right:auto;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .ct [draggable]{cursor:grab;font-size:16px;padding:2px 7px}
 .ct button,.insert.taskops button{background:var(--card);color:var(--accent)}
@@ -196,289 +196,289 @@ html[data-theme=dark] .dock .viewport{background:#16232d}
 @media print{.diagram>svg{filter:none!important}.dock{display:none!important}}
 @media(max-width:550px){.dock header strong{display:none!important}.dock header button{padding:5px 7px}.dock .mapinfo{font-size:11px}}
 </style>
-</head><body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="logo">A</span><span>ARISTA DC<small>Lab 06 · v8.1</small></span></a><div class="mode" role="group" aria-label="Study mode"><button id="exam" aria-pressed="true">Exam Mode</button><button id="learning" aria-pressed="false">Learning Mode</button></div><button id="editor" aria-pressed="false">✎ Editor Mode</button><p class="mode-tip" id="mode-tip"></p><div hidden id="storage-warning">Local storage is unavailable. Changes last only until you close this page.</div><div class="progress"><div><span>Lab progress</span><strong id="progress-text">0 / 1</strong></div><div class="track"><div id="progress-bar"></div></div></div><nav><a class="nav-overview" href="#overview">Topology &amp; addressing</a><a class="nav-phase" href="#phase1"><span>01</span>Fabric baseline</a><a class="nav-task" href="#t1"><span class="nav-dot" data-dot="1"></span>01 · Load the transport checkpoint</a><a class="nav-task" href="#t2"><span class="nav-dot" data-dot="2"></span>02 · Clear endpoint state</a><a class="nav-phase" href="#phase2"><span>02</span>VLAN-based services</a><a class="nav-task" href="#t3"><span class="nav-dot" data-dot="3"></span>03 · Build the host attachments</a><a class="nav-task" href="#t4"><span class="nav-dot" data-dot="4"></span>04 · Map the bridge domains</a><a class="nav-task" href="#t5"><span class="nav-dot" data-dot="5"></span>05 · Checkpoint A · Two MAC-VRFs</a><a class="nav-phase" href="#phase3"><span>03</span>VLAN-aware bundle</a><a class="nav-task" href="#t6"><span class="nav-dot" data-dot="6"></span>06 · Checkpoint B · One MAC-VRF</a><a class="nav-phase" href="#phase4"><span>04</span>MAC mobility</a><a class="nav-task" href="#t7"><span class="nav-dot" data-dot="7"></span>07 · Capture the original route</a><a class="nav-task" href="#t8"><span class="nav-dot" data-dot="8"></span>08 · Move H3 without clearing BGP</a><a class="nav-phase" href="#phase5"><span>05</span>Fault isolation</a><a class="nav-task" href="#t9"><span class="nav-dot" data-dot="9"></span>09 · Trace a wrong VNI</a><a class="nav-overview" href="#evidence">Lab notes</a></nav><div class="sidebar-bottom"><button id="theme">Switch theme</button><button id="print" onclick="window.print()">Print / PDF</button><button id="reset">Reset progress</button></div></aside><main><div id="studio" hidden><strong>Guide editor · 8.1</strong><button class="author" id="undo">↶ Undo</button><button class="author" id="redo">↷ Redo</button><span class="author"><button type="button" class="remove-content" id="removeBlock" disabled title="Select a paragraph, bullet, heading, table or CLI block first">Delete block</button> <button type="button" class="remove-content" id="removeGroup" hidden></button></span><button class="author" id="addphase">+ Add Phase</button><button class="author" id="addtask" title="Append to the last phase">+ Add Task</button><button id="preview">Preview</button><button class="primary" id="download" title="Ctrl+S">Save</button><button id="saveAs" title="Ctrl+Shift+S">Save As…</button><div id="format" class="author" role="group" aria-label="Text formatting"><button data-f="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-f="italic" title="Italic (Ctrl+I)"><i>I</i></button><button data-f="underline" title="Underline (Ctrl+U)"><u>U</u></button><small>Text color</small><button class="dot" title="Red" aria-label="Red" style="--ink:#dc4141" data-f="foreColor" data-color="#dc4141"></button><button class="dot" title="Orange" aria-label="Orange" style="--ink:#c37413" data-f="foreColor" data-color="#c37413"></button><button class="dot" title="Green" aria-label="Green" style="--ink:#149466" data-f="foreColor" data-color="#149466"></button><button class="dot" title="Blue" aria-label="Blue" style="--ink:#3985e2" data-f="foreColor" data-color="#3985e2"></button><button class="dot" title="Purple" aria-label="Purple" style="--ink:#a45adc" data-f="foreColor" data-color="#a45adc"></button><input id="ink" type="color" value="#3985e2" title="Choose a custom color" aria-label="Custom color"><button data-f="foreColor">Apply color</button><input type="color" id="marker" title="Highlight color" value="#ffe080"><button data-f="hiliteColor">Highlight</button><button data-f="removeFormat">Clear formatting</button><small>Select text in a CLI block, paragraph or cell.</small></div><span id="status" role="status"></span></div><header class="hero" id="top"><div class="eyebrow">ARISTA DC PROFESSIONAL / ENGINEERING · LAB 06</div><h1>EVPN service models</h1><p>Compare two service models, move one MAC between VTEPs and isolate a VNI mismatch.</p><div class="meta"><span>cEOS 4.35.0F</span><span>ucn</span><span>5 phases</span><span>9 tasks</span></div></header>
+</head><body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="logo">A</span><span>ARISTA DC<small>Lab 06 · v8.1</small></span></a><div class="mode" role="group" aria-label="Study mode"><button id="exam" aria-pressed="true">Exam Mode</button><button id="learning" aria-pressed="false">Learning Mode</button></div><button id="editor" aria-pressed="false">✎ Editor Mode</button><p class="mode-tip" id="mode-tip"></p><div hidden="" id="storage-warning">Local storage is unavailable. Changes last only until you close this page.</div><div class="progress"><div><span>Lab progress</span><strong id="progress-text">0 / 9</strong></div><div class="track"><div id="progress-bar"></div></div></div><nav><a class="nav-overview" href="#overview">Topology &amp; addressing</a><a class="nav-phase" href="#phase1"><span>01</span>Fabric baseline</a><a class="nav-task" href="#t1"><span class="nav-dot" data-dot="1"></span>01&nbsp; Load the transport checkpoint</a><a class="nav-task" href="#t2"><span class="nav-dot" data-dot="2"></span>02&nbsp; Clear endpoint state</a><a class="nav-phase" href="#phase2"><span>02</span>VLAN-based services</a><a class="nav-task" href="#t3"><span class="nav-dot" data-dot="3"></span>03&nbsp; Build the host attachments</a><a class="nav-task" href="#t4"><span class="nav-dot" data-dot="4"></span>04&nbsp; Map the bridge domains</a><a class="nav-task" href="#t5"><span class="nav-dot" data-dot="5"></span>05&nbsp; Checkpoint A · Two MAC-VRFs</a><a class="nav-phase" href="#phase3"><span>03</span>VLAN-aware bundle</a><a class="nav-task" href="#t6"><span class="nav-dot" data-dot="6"></span>06&nbsp; Checkpoint B · One MAC-VRF</a><a class="nav-phase" href="#phase4"><span>04</span>MAC mobility</a><a class="nav-task" href="#t7"><span class="nav-dot" data-dot="7"></span>07&nbsp; Capture the original route</a><a class="nav-task" href="#t8"><span class="nav-dot" data-dot="8"></span>08&nbsp; Move H3 without clearing BGP</a><a class="nav-phase" href="#phase5"><span>05</span>Fault isolation</a><a class="nav-task" href="#t9"><span class="nav-dot" data-dot="9"></span>09&nbsp; Trace a wrong VNI</a><a class="nav-overview" href="#evidence">Lab notes</a></nav><div class="sidebar-bottom"><button id="theme">Switch theme</button><button id="print" onclick="window.print()">Print / PDF</button><button id="reset">Reset progress</button></div></aside><main><div id="studio" hidden=""><strong>Guide editor · 8.1</strong><button class="author" id="undo">↶ Undo</button><button class="author" id="redo">↷ Redo</button><span class="author"><button type="button" class="remove-content" id="removeBlock" disabled="" title="Select a paragraph, bullet, heading, table or CLI block first">Delete block</button> <button type="button" class="remove-content" id="removeGroup" hidden=""></button></span><button class="author" id="addphase">+ Add Phase</button><button class="author" id="addtask" title="Append to the last phase">+ Add Task</button><button id="preview">Preview</button><button class="primary" id="download" title="Ctrl+S">Save</button><button id="saveAs" title="Ctrl+Shift+S">Save As…</button><div id="format" class="author" role="group" aria-label="Text formatting"><button data-f="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-f="italic" title="Italic (Ctrl+I)"><i>I</i></button><button data-f="underline" title="Underline (Ctrl+U)"><u>U</u></button><small>Text color</small><button class="dot" title="Red" aria-label="Red" style="--ink:#dc4141" data-f="foreColor" data-color="#dc4141"></button><button class="dot" title="Orange" aria-label="Orange" style="--ink:#c37413" data-f="foreColor" data-color="#c37413"></button><button class="dot" title="Green" aria-label="Green" style="--ink:#149466" data-f="foreColor" data-color="#149466"></button><button class="dot" title="Blue" aria-label="Blue" style="--ink:#3985e2" data-f="foreColor" data-color="#3985e2"></button><button class="dot" title="Purple" aria-label="Purple" style="--ink:#a45adc" data-f="foreColor" data-color="#a45adc"></button><input id="ink" type="color" value="#3985e2" title="Choose a custom color" aria-label="Custom color"><button data-f="foreColor">Apply color</button><input type="color" id="marker" title="Highlight color" value="#ffe080"><button data-f="hiliteColor">Highlight</button><button data-f="removeFormat">Clear formatting</button><small>Select text in a CLI block, paragraph or cell.</small></div><span id="status" role="status"></span></div><header class="hero" id="top"><div class="eyebrow">ARISTA DC PROFESSIONAL / ENGINEERING · LAB 06</div><h1>EVPN service models</h1><p>Compare two service models, move one MAC between VTEPs and isolate a VNI mismatch.</p><div class="meta"><span>cEOS 4.35.0F</span><span>ucn</span><span>5 phases</span><span>9 tasks</span></div></header>
 <section id="overview" class="overview"><div class="eyebrow">REFERENCE</div><h2>Topology &amp; addressing</h2><div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc" version="1.1">
   <title id="title">Lab 06 — EVPN service models</title>
   <desc id="desc">Eight routed links. H2 and EXT1 carry both VLANs. H3 moves from LF4 to LF3 on VLAN 110. H1 is idle.</desc>
   <g font-family="Consolas, 'DejaVu Sans Mono', monospace">
-    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" />
-    <rect x="0" y="0" width="1920" height="118" rx="0" fill="#F5F8F9" />
-    <path d="M0,118 L1920,118" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF"></rect>
+    <rect x="0" y="0" width="1920" height="118" rx="0" fill="#F5F8F9"></rect>
+    <path d="M0,118 L1920,118" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
     <text x="57" y="39" fill="#425D6A" font-size="18" font-weight="bold" text-anchor="start" letter-spacing="1">ARISTA UCN  /  CONTAINERLAB</text>
     <text x="55" y="89" fill="#112F3D" font-size="42" font-weight="bold" text-anchor="start">Lab 06 — EVPN service models</text>
-    <path d="M1024,41 L1067,41" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1024,41 L1067,41" fill="none" stroke="#075FA3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
     <text x="1085" y="47" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">IPv4 /31 · MTU 1600</text>
-    <path d="M1454,41 L1497,41" fill="none" stroke="#7042AC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1454,41 L1497,41" fill="none" stroke="#7042AC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
     <text x="1515" y="47" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">H3 move · VLAN 110</text>
-    <path d="M1024,82 L1067,82" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1024,82 L1067,82" fill="none" stroke="#007765" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
     <text x="1085" y="88" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">Tagged 110 + 120</text>
-    <path d="M1454,82 L1497,82" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+    <path d="M1454,82 L1497,82" fill="none" stroke="#79909C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"></path>
     <text x="1515" y="88" fill="#112F3D" font-size="20" font-weight="normal" text-anchor="start">Unused · down</text>
-    <rect x="100" y="460" width="788" height="178" rx="19" fill="#F6F3FA" />
+    <rect x="100" y="460" width="788" height="178" rx="19" fill="#F6F3FA"></rect>
     <text x="47" y="199" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">SPINE</text>
     <text x="47" y="543" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">LEAF</text>
     <text x="47" y="833" fill="#657D89" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="1.2">HOST</text>
     <g id="cables">
       <g id="link-SP1-eth1--LF1-eth1" data-from="SP1:eth1" data-to="LF1:eth1" data-role="underlay">
         <title>SP1:eth1 ↔ LF1:eth1</title>
-        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M409,248 V272 L197,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-SP1-eth2--LF2-eth1" data-from="SP1:eth2" data-to="LF2:eth1" data-role="underlay">
         <title>SP1:eth2 ↔ LF2:eth1</title>
-        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M483,248 V272 L671,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-SP1-eth3--LF3-eth1" data-from="SP1:eth3" data-to="LF3:eth1" data-role="underlay">
         <title>SP1:eth3 ↔ LF3:eth1</title>
-        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M557,248 V272 L1117,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-SP1-eth4--LF4-eth1" data-from="SP1:eth4" data-to="LF4:eth1" data-role="underlay">
         <title>SP1:eth4 ↔ LF4:eth1</title>
-        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M631,248 V272 L1571,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-SP2-eth1--LF1-eth2" data-from="SP2:eth1" data-to="LF1:eth2" data-role="underlay">
         <title>SP2:eth1 ↔ LF1:eth2</title>
-        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1227,248 V272 L315,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-SP2-eth4--LF4-eth2" data-from="SP2:eth4" data-to="LF4:eth2" data-role="underlay">
         <title>SP2:eth4 ↔ LF4:eth2</title>
-        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1449,248 V272 L1689,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-LF4-eth3--H3-eth1" data-from="LF4:eth3" data-to="H3:eth1" data-role="move">
         <title>LF4:eth3 ↔ H3:eth1</title>
-        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#7042AC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1571,608 V628 L1461,761 V781" fill="none" stroke="#7042AC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-LF3-eth4--H3-eth2" data-from="LF3:eth4" data-to="H3:eth2" data-role="move">
         <title>LF3:eth4 ↔ H3:eth2</title>
-        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#7042AC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1235,608 V628 L1345,761 V781" fill="none" stroke="#7042AC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-LF4-eth4--EXT1-eth1" data-from="LF4:eth4" data-to="EXT1:eth1" data-role="tagged">
         <title>LF4:eth4 ↔ EXT1:eth1</title>
-        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#007765" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#FFFFFF" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1689,608 V628 L1738,761 V781" fill="none" stroke="#007765" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-SP2-eth2--LF2-eth2" data-from="SP2:eth2" data-to="LF2:eth2" data-role="underlay">
         <title>SP2:eth2 ↔ LF2:eth2</title>
-        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1301,248 V272 L789,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-SP2-eth3--LF3-eth2" data-from="SP2:eth3" data-to="LF3:eth2" data-role="underlay">
         <title>SP2:eth3 ↔ LF3:eth2</title>
-        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1375,248 V272 L1235,467 V491" fill="none" stroke="#075FA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
       <g id="link-LF1-eth3--LF2-eth3" data-from="LF1:eth3" data-to="LF2:eth3" data-role="idle">
         <title>LF1:eth3 ↔ LF2:eth3</title>
-        <path d="M 372 542 H 614" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M 372 542 H 614" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+        <path d="M 372 542 H 614" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M 372 542 H 614" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"></path>
       </g>
       <g id="link-LF1-eth4--LF2-eth4" data-from="LF1:eth4" data-to="LF2:eth4" data-role="idle">
         <title>LF1:eth4 ↔ LF2:eth4</title>
-        <path d="M 372 567 H 614" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M 372 567 H 614" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+        <path d="M 372 567 H 614" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M 372 567 H 614" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"></path>
       </g>
       <g id="link-LF1-eth5--H1-eth1" data-from="LF1:eth5" data-to="H1:eth1" data-role="idle">
         <title>LF1:eth5 ↔ H1:eth1</title>
-        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M256,608 V628 L435,761 V781" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"></path>
       </g>
       <g id="link-LF2-eth5--H1-eth2" data-from="LF2:eth5" data-to="H1:eth2" data-role="idle">
         <title>LF2:eth5 ↔ H1:eth2</title>
-        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" />
+        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M730,608 V628 L551,761 V781" fill="none" stroke="#79909C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"></path>
       </g>
       <g id="link-LF3-eth3--H2-eth1" data-from="LF3:eth3" data-to="H2:eth1" data-role="tagged">
         <title>LF3:eth3 ↔ H2:eth1</title>
-        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#007765" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#FFFFFF" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1117,608 V628 L1077,761 V781" fill="none" stroke="#007765" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
       </g>
     </g>
     <g id="nodes">
       <g id="node-SP1" data-node="SP1">
-        <rect x="361.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5" />
-        <rect x="360.0" y="147" width="320" height="101" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2" />
-        <path d="M363,209 L677,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M446,215 L446,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M520,215 L520,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M594,215 L594,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="450" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#657D89" stroke-width="2.3" />
-        <path d="M459,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M487,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="361.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5"></rect>
+        <rect x="360.0" y="147" width="320" height="101" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"></rect>
+        <path d="M363,209 L677,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M446,215 L446,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M520,215 L520,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M594,215 L594,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="450" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#657D89" stroke-width="2.3"></rect>
+        <path d="M459,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M487,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="513" y="189" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">SP1</text>
         <text x="409" y="236" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth1">Et1</text>
-        <rect x="403" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="403" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="483" y="236" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth2">Et2</text>
-        <rect x="477" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="477" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="557" y="236" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth3">Et3</text>
-        <rect x="551" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="551" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="631" y="236" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP1:eth4">Et4</text>
-        <rect x="625" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="625" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
       </g>
       <g id="node-SP2" data-node="SP2">
-        <rect x="1179.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5" />
-        <rect x="1178.0" y="147" width="320" height="101" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2" />
-        <path d="M1181,209 L1495,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1264,215 L1264,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1338,215 L1338,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1412,215 L1412,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="1268" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" />
-        <path d="M1277,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1305,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="1179.0" y="151" width="318" height="101" rx="10" fill="#EFF3F5"></rect>
+        <rect x="1178.0" y="147" width="320" height="101" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"></rect>
+        <path d="M1181,209 L1495,209" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1264,215 L1264,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1338,215 L1338,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1412,215 L1412,236" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="1268" y="164" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3"></rect>
+        <path d="M1277,174 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1305,183 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1331" y="189" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">SP2</text>
         <text x="1227" y="236" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth1">Et1</text>
-        <rect x="1221" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="1221" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="1301" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth2">Et2</text>
-        <rect x="1295" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="1295" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="1375" y="236" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth3">Et3</text>
-        <rect x="1369" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="1369" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="1449" y="236" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="SP2:eth4">Et4</text>
-        <rect x="1443" y="245" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="1443" y="245" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
       </g>
       <g id="node-LF1" data-node="LF1">
-        <rect x="141.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5" />
-        <rect x="140.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2" />
-        <path d="M143,526 L369,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M143,574 L369,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M256,498 L256,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="188" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" />
-        <path d="M197,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M225,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="141.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"></rect>
+        <rect x="140.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"></rect>
+        <path d="M143,526 L369,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M143,574 L369,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M256,498 L256,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="188" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3"></rect>
+        <path d="M197,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M225,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="251" y="562" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">LF1</text>
         <text x="197" y="516" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth1">Et1</text>
-        <rect x="191" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="191" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="315" y="516" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth2">Et2</text>
-        <rect x="309" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="309" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="404" y="533" fill="#7042AC" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth3">Et3</text>
-        <rect x="369" y="536.5" width="6" height="11" rx="1.5" fill="#79909C" />
+        <rect x="369" y="536.5" width="6" height="11" rx="1.5" fill="#79909C"></rect>
         <text x="404" y="590" fill="#7042AC" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth4">Et4</text>
-        <rect x="369" y="561.5" width="6" height="11" rx="1.5" fill="#79909C" />
+        <rect x="369" y="561.5" width="6" height="11" rx="1.5" fill="#79909C"></rect>
         <text x="256" y="598" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF1:eth5">Et5</text>
-        <rect x="250" y="605" width="12" height="6" rx="1.5" fill="#79909C" />
+        <rect x="250" y="605" width="12" height="6" rx="1.5" fill="#79909C"></rect>
       </g>
       <g id="node-LF2" data-node="LF2">
-        <rect x="615.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5" />
-        <rect x="614.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2" />
-        <path d="M617,526 L843,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M617,574 L843,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M730,498 L730,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="662" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" />
-        <path d="M671,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M699,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="615.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"></rect>
+        <rect x="614.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"></rect>
+        <path d="M617,526 L843,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M617,574 L843,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M730,498 L730,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="662" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3"></rect>
+        <path d="M671,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M699,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="725" y="562" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">LF2</text>
         <text x="671" y="516" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth1">Et1</text>
-        <rect x="665" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="665" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="789" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth2">Et2</text>
-        <rect x="783" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="783" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="582" y="533" fill="#7042AC" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth3">Et3</text>
-        <rect x="611" y="536.5" width="6" height="11" rx="1.5" fill="#79909C" />
+        <rect x="611" y="536.5" width="6" height="11" rx="1.5" fill="#79909C"></rect>
         <text x="582" y="590" fill="#7042AC" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth4">Et4</text>
-        <rect x="611" y="561.5" width="6" height="11" rx="1.5" fill="#79909C" />
+        <rect x="611" y="561.5" width="6" height="11" rx="1.5" fill="#79909C"></rect>
         <text x="730" y="598" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF2:eth5">Et5</text>
-        <rect x="724" y="605" width="12" height="6" rx="1.5" fill="#79909C" />
+        <rect x="724" y="605" width="12" height="6" rx="1.5" fill="#79909C"></rect>
       </g>
       <g id="node-LF3" data-node="LF3">
-        <rect x="1061.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5" />
-        <rect x="1060.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2" />
-        <path d="M1063,526 L1289,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1063,574 L1289,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1176,498 L1176,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="1108" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3" />
-        <path d="M1117,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1145,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="1061.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"></rect>
+        <rect x="1060.0" y="491" width="232" height="117" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"></rect>
+        <path d="M1063,526 L1289,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1063,574 L1289,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1176,498 L1176,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="1108" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#112F3D" stroke-width="2.3"></rect>
+        <path d="M1117,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1145,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#112F3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1171" y="562" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">LF3</text>
         <text x="1117" y="516" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth1">Et1</text>
-        <rect x="1111" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="1111" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="1235" y="516" fill="#075FA3" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth2">Et2</text>
-        <rect x="1229" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
-        <path d="M1176,580 L1176,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="1229" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
+        <path d="M1176,580 L1176,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1117" y="598" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth3">Et3</text>
-        <rect x="1111" y="605" width="12" height="6" rx="1.5" fill="#007765" />
+        <rect x="1111" y="605" width="12" height="6" rx="1.5" fill="#007765"></rect>
         <text x="1235" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF3:eth4">Et4</text>
-        <rect x="1229" y="605" width="12" height="6" rx="1.5" fill="#7042AC" />
+        <rect x="1229" y="605" width="12" height="6" rx="1.5" fill="#7042AC"></rect>
       </g>
       <g id="node-LF4" data-node="LF4">
-        <rect x="1515.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5" />
-        <rect x="1514.0" y="491" width="232" height="117" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2" />
-        <path d="M1517,526 L1743,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1517,574 L1743,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1630,498 L1630,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="1562" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#657D89" stroke-width="2.3" />
-        <path d="M1571,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1599,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="1515.0" y="495" width="230" height="117" rx="10" fill="#EFF3F5"></rect>
+        <rect x="1514.0" y="491" width="232" height="117" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"></rect>
+        <path d="M1517,526 L1743,526" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1517,574 L1743,574" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1630,498 L1630,518" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="1562" y="536" width="46" height="29" rx="5" fill="#FFFFFF" stroke="#657D89" stroke-width="2.3"></rect>
+        <path d="M1571,546 h23 l-5,-4 m5,4 l-5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1599,555 h-23 l5,-4 m-5,4 l5,4" fill="none" stroke="#657D89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1625" y="562" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">LF4</text>
         <text x="1571" y="516" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth1">Et1</text>
-        <rect x="1565" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
+        <rect x="1565" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
         <text x="1689" y="516" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth2">Et2</text>
-        <rect x="1683" y="488" width="12" height="6" rx="1.5" fill="#075FA3" />
-        <path d="M1630,580 L1630,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="1683" y="488" width="12" height="6" rx="1.5" fill="#075FA3"></rect>
+        <path d="M1630,580 L1630,601" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1571" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth3">Et3</text>
-        <rect x="1565" y="605" width="12" height="6" rx="1.5" fill="#7042AC" />
+        <rect x="1565" y="605" width="12" height="6" rx="1.5" fill="#7042AC"></rect>
         <text x="1689" y="598" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="LF4:eth4">Et4</text>
-        <rect x="1683" y="605" width="12" height="6" rx="1.5" fill="#007765" />
+        <rect x="1683" y="605" width="12" height="6" rx="1.5" fill="#007765"></rect>
       </g>
       <g id="node-H1" data-node="H1">
-        <rect x="378.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5" />
-        <rect x="377.0" y="781" width="232" height="90" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2" />
-        <path d="M380,816 L606,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M493,786 L493,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="378.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5"></rect>
+        <rect x="377.0" y="781" width="232" height="90" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"></rect>
+        <path d="M380,816 L606,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M493,786 L493,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="435" y="806" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="H1:eth1">eth1</text>
-        <rect x="429" y="778" width="12" height="6" rx="1.5" fill="#79909C" />
+        <rect x="429" y="778" width="12" height="6" rx="1.5" fill="#79909C"></rect>
         <text x="551" y="806" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="H1:eth2">eth2</text>
-        <rect x="545" y="778" width="12" height="6" rx="1.5" fill="#79909C" />
-        <rect x="437" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#112F3D" stroke-width="2" />
-        <path d="M442,839 L462,839" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="445" cy="836" r="1.45" fill="#112F3D" />
-        <path d="M442,849 L462,849" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="445" cy="846" r="1.45" fill="#112F3D" />
+        <rect x="545" y="778" width="12" height="6" rx="1.5" fill="#79909C"></rect>
+        <rect x="437" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#112F3D" stroke-width="2"></rect>
+        <path d="M442,839 L462,839" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="445" cy="836" r="1.45" fill="#112F3D"></circle>
+        <path d="M442,849 L462,849" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="445" cy="846" r="1.45" fill="#112F3D"></circle>
         <text x="487" y="855" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">H1</text>
       </g>
       <g id="node-H2" data-node="H2">
-        <rect x="979.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5" />
-        <rect x="978.0" y="781" width="198" height="90" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2" />
-        <path d="M981,816 L1173,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="979.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5"></rect>
+        <rect x="978.0" y="781" width="198" height="90" rx="10" fill="#FFFFFF" stroke="#68808A" stroke-width="2"></rect>
+        <path d="M981,816 L1173,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1077" y="806" fill="#007765" font-size="19" font-weight="bold" text-anchor="middle" data-port="H2:eth1">eth1</text>
-        <rect x="1071" y="778" width="12" height="6" rx="1.5" fill="#007765" />
-        <rect x="1021" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#112F3D" stroke-width="2" />
-        <path d="M1026,839 L1046,839" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="1029" cy="836" r="1.45" fill="#112F3D" />
-        <path d="M1026,849 L1046,849" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="1029" cy="846" r="1.45" fill="#112F3D" />
+        <rect x="1071" y="778" width="12" height="6" rx="1.5" fill="#007765"></rect>
+        <rect x="1021" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#112F3D" stroke-width="2"></rect>
+        <path d="M1026,839 L1046,839" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="1029" cy="836" r="1.45" fill="#112F3D"></circle>
+        <path d="M1026,849 L1046,849" fill="none" stroke="#112F3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="1029" cy="846" r="1.45" fill="#112F3D"></circle>
         <text x="1071" y="855" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">H2</text>
       </g>
       <g id="node-H3" data-node="H3">
-        <rect x="1288.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5" />
-        <rect x="1287.0" y="781" width="232" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2" />
-        <path d="M1290,816 L1516,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M1403,786 L1403,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="1288.0" y="785" width="230" height="90" rx="10" fill="#EFF3F5"></rect>
+        <rect x="1287.0" y="781" width="232" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"></rect>
+        <path d="M1290,816 L1516,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M1403,786 L1403,808" fill="none" stroke="#DCE4E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1461" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H3:eth1">eth1</text>
-        <rect x="1455" y="778" width="12" height="6" rx="1.5" fill="#7042AC" />
+        <rect x="1455" y="778" width="12" height="6" rx="1.5" fill="#7042AC"></rect>
         <text x="1345" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="H3:eth2">eth2</text>
-        <rect x="1339" y="778" width="12" height="6" rx="1.5" fill="#7042AC" />
-        <rect x="1347" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2" />
-        <path d="M1352,839 L1372,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="1355" cy="836" r="1.45" fill="#657D89" />
-        <path d="M1352,849 L1372,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="1355" cy="846" r="1.45" fill="#657D89" />
+        <rect x="1339" y="778" width="12" height="6" rx="1.5" fill="#7042AC"></rect>
+        <rect x="1347" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"></rect>
+        <path d="M1352,839 L1372,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="1355" cy="836" r="1.45" fill="#657D89"></circle>
+        <path d="M1352,849 L1372,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="1355" cy="846" r="1.45" fill="#657D89"></circle>
         <text x="1397" y="855" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">H3</text>
       </g>
       <g id="node-EXT1" data-node="EXT1">
-        <rect x="1640.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5" />
-        <rect x="1639.0" y="781" width="198" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2" />
-        <path d="M1642,816 L1834,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="1640.0" y="785" width="196" height="90" rx="10" fill="#EFF3F5"></rect>
+        <rect x="1639.0" y="781" width="198" height="90" rx="10" fill="#F7F9FA" stroke="#91A2A9" stroke-width="2"></rect>
+        <path d="M1642,816 L1834,816" fill="none" stroke="#D6E0E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
         <text x="1738" y="806" fill="#506978" font-size="19" font-weight="bold" text-anchor="middle" data-port="EXT1:eth1">eth1</text>
-        <rect x="1732" y="778" width="12" height="6" rx="1.5" fill="#007765" />
-        <rect x="1682" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2" />
-        <path d="M1687,839 L1707,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="1690" cy="836" r="1.45" fill="#657D89" />
-        <path d="M1687,849 L1707,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="1690" cy="846" r="1.45" fill="#657D89" />
+        <rect x="1732" y="778" width="12" height="6" rx="1.5" fill="#007765"></rect>
+        <rect x="1682" y="828" width="30" height="33" rx="4" fill="#FFFFFF" stroke="#657D89" stroke-width="2"></rect>
+        <path d="M1687,839 L1707,839" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="1690" cy="836" r="1.45" fill="#657D89"></circle>
+        <path d="M1687,849 L1707,849" fill="none" stroke="#657D89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="1690" cy="846" r="1.45" fill="#657D89"></circle>
         <text x="1732" y="855" fill="#112F3D" font-size="30" font-weight="bold" text-anchor="start">EXT1</text>
       </g>
     </g>
@@ -493,51 +493,27 @@ html[data-theme=dark] .dock .viewport{background:#16232d}
       <text x="1077" y="905" fill="#112F3D" font-size="18" font-weight="normal" text-anchor="middle">110   10.110.0.12/24</text>
       <text x="1077" y="934" fill="#112F3D" font-size="18" font-weight="normal" text-anchor="middle">120   10.120.0.12/24</text>
 <text x="1460" y="905" fill="#7042AC" font-size="17" text-anchor="middle">eth1 → eth2</text><text x="1460" y="934" fill="#7042AC" font-size="17" text-anchor="middle">10.110.0.13/24</text><text x="1738" y="905" fill="#007765" font-size="17" text-anchor="middle">110   10.110.0.14/24</text><text x="1738" y="934" fill="#007765" font-size="17" text-anchor="middle">120   10.120.0.14/24</text>    </g>
-    <rect x="0" y="974" width="1920" height="106" rx="0" fill="#F5F8F9" />
-    <path d="M0,974 L1920,974" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="0" y="974" width="1920" height="106" rx="0" fill="#F5F8F9"></rect>
+    <path d="M0,974 L1920,974" fill="none" stroke="#CFDBDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
     <text x="57" y="1009" fill="#425D6A" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="0.7">VXLAN  /  LOOPBACK0</text>
     <text x="57" y="1049" fill="#112F3D" font-size="22" font-weight="normal" text-anchor="start">LF3  10.255.0.3       LF4  10.255.0.4</text>
-    <path d="M911,997 L911,1054" fill="none" stroke="#CCD8DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M911,997 L911,1054" fill="none" stroke="#CCD8DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
     <text x="951" y="1009" fill="#425D6A" font-size="16" font-weight="bold" text-anchor="start" letter-spacing="0.7">L2 SERVICES  /  NO GATEWAY</text>
     <text x="951" y="1049" fill="#112F3D" font-size="22" font-weight="normal" text-anchor="start">VLAN 110 → VNI 10110    VLAN 120 → VNI 10120</text>
   </g>
-</svg></div><p>Click the diagram to explore physical links, EVPN neighbors and the H3 move.</p><h3>Transport · default VRF</h3><div class="table-wrap"><table><thead><tr><th>Node</th><th>AS</th><th>Lo0 / router ID</th><th>IPv4 + EVPN peers</th></tr></thead><tbody><tr><td>SP1</td><td>65000</td><td>10.255.0.101/32</td><td>4 + 4</td></tr><tr><td>SP2</td><td>65000</td><td>10.255.0.102/32</td><td>4 + 4</td></tr><tr><td>LF1</td><td>65101</td><td>10.255.0.1/32</td><td>2 + 2</td></tr><tr><td>LF2</td><td>65102</td><td>10.255.0.2/32</td><td>2 + 2</td></tr><tr><td>LF3</td><td>65103</td><td>10.255.0.3/32</td><td>2 + 2</td></tr><tr><td>LF4</td><td>65104</td><td>10.255.0.4/32</td><td>2 + 2</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Spine</th><th>Address</th><th>Leaf</th><th>Address</th></tr></thead><tbody><tr><td>SP1 Et1</td><td>10.0.1.0/31</td><td>LF1 Et1</td><td>10.0.1.1/31</td></tr><tr><td>SP1 Et2</td><td>10.0.1.2/31</td><td>LF2 Et1</td><td>10.0.1.3/31</td></tr><tr><td>SP1 Et3</td><td>10.0.1.4/31</td><td>LF3 Et1</td><td>10.0.1.5/31</td></tr><tr><td>SP1 Et4</td><td>10.0.1.6/31</td><td>LF4 Et1</td><td>10.0.1.7/31</td></tr><tr><td>SP2 Et1</td><td>10.0.2.0/31</td><td>LF1 Et2</td><td>10.0.2.1/31</td></tr><tr><td>SP2 Et2</td><td>10.0.2.2/31</td><td>LF2 Et2</td><td>10.0.2.3/31</td></tr><tr><td>SP2 Et3</td><td>10.0.2.4/31</td><td>LF3 Et2</td><td>10.0.2.5/31</td></tr><tr><td>SP2 Et4</td><td>10.0.2.6/31</td><td>LF4 Et2</td><td>10.0.2.7/31</td></tr></tbody></table></div><h3>Endpoint plan</h3><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div><h3>Checkpoint A · VLAN-based</h3><div class="table-wrap"><table><thead><tr><th>VLAN</th><th>VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>110</td><td>10110</td><td>10.255.0.3:110</td><td>10.255.0.4:110</td><td>65000:10110</td></tr><tr><td>120</td><td>10120</td><td>10.255.0.3:120</td><td>10.255.0.4:120</td><td>65000:10120</td></tr></tbody></table></div><h3>Checkpoint B · VLAN-aware</h3><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div></section><section class="phase" id="phase1"><div class="phase-title"><span class="phase-index">01</span><div><div class="eyebrow">PHASE 1</div><h2>Fabric baseline</h2><p></p></div></div><article class="task-card" data-focus="SP1 SP2 LF1 LF2 LF3 LF4" id="t1"><header class="task-head"><span class="task-num">01</span><div><div class="eyebrow">TASK 01</div><h3>Load the transport checkpoint</h3></div><label class="complete"><input type="checkbox" data-task="1" data-progress-id="evpn06-1"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use the existing ucn deployment with ceos:4.35.0F and all ten nodes.</li><li>Merge the six lab06.cfg files into the corresponding mounted configs directories.</li><li>Use local privileged consoles to replace the running configuration on each switch from its own flash:/labs/lab06.cfg.</li><li>Preserve the lab00 bootstrap files and management network.</li><li>Confirm all eight routed links use MTU 1600.</li><li>Verify directly connected IPv4 eBGP and separate Loopback0 EVPN eBGP sessions with TTL 3 and community exchange.</li><li>Confirm each spine preserves the original EVPN next hop.</li><li>Check bidirectional LF3–LF4 loopback reachability.</li><li>Keep LF1 and LF2 Et3–5 shut throughout the lab.</li></ul><div class="table-wrap"><table><thead><tr><th>Node</th><th>AS</th><th>Lo0 / router ID</th><th>IPv4 + EVPN peers</th></tr></thead><tbody><tr><td>SP1</td><td>65000</td><td>10.255.0.101/32</td><td>4 + 4</td></tr><tr><td>SP2</td><td>65000</td><td>10.255.0.102/32</td><td>4 + 4</td></tr><tr><td>LF1</td><td>65101</td><td>10.255.0.1/32</td><td>2 + 2</td></tr><tr><td>LF2</td><td>65102</td><td>10.255.0.2/32</td><td>2 + 2</td></tr><tr><td>LF3</td><td>65103</td><td>10.255.0.3/32</td><td>2 + 2</td></tr><tr><td>LF4</td><td>65104</td><td>10.255.0.4/32</td><td>2 + 2</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Spine</th><th>Address</th><th>Leaf</th><th>Address</th></tr></thead><tbody><tr><td>SP1 Et1</td><td>10.0.1.0/31</td><td>LF1 Et1</td><td>10.0.1.1/31</td></tr><tr><td>SP1 Et2</td><td>10.0.1.2/31</td><td>LF2 Et1</td><td>10.0.1.3/31</td></tr><tr><td>SP1 Et3</td><td>10.0.1.4/31</td><td>LF3 Et1</td><td>10.0.1.5/31</td></tr><tr><td>SP1 Et4</td><td>10.0.1.6/31</td><td>LF4 Et1</td><td>10.0.1.7/31</td></tr><tr><td>SP2 Et1</td><td>10.0.2.0/31</td><td>LF1 Et2</td><td>10.0.2.1/31</td></tr><tr><td>SP2 Et2</td><td>10.0.2.2/31</td><td>LF2 Et2</td><td>10.0.2.3/31</td></tr><tr><td>SP2 Et3</td><td>10.0.2.4/31</td><td>LF3 Et2</td><td>10.0.2.5/31</td></tr><tr><td>SP2 Et4</td><td>10.0.2.6/31</td><td>LF4 Et2</td><td>10.0.2.7/31</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-1">Show Solution</button><div class="answers" id="answer-1"><div class="panel solution"><div class="panel-label">Solution</div><p>Use a disposable lab configuration. Save any work you need first. Replacement removes previous services and can change switch management or AAA. Work from the container console. Stop on parser errors.</p><div class="code"><div class="codebar"><span>SP1</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:/labs/lab06.cfg</code></pre></div><div class="code"><div class="codebar"><span>SP2</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:/labs/lab06.cfg</code></pre></div><div class="code"><div class="codebar"><span>LF1</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:/labs/lab06.cfg</code></pre></div><div class="code"><div class="codebar"><span>LF2</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:/labs/lab06.cfg</code></pre></div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:/labs/lab06.cfg</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:/labs/lab06.cfg</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>SP1</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
+</svg></div><p>Click the diagram to explore physical links, EVPN neighbors and the H3 move.</p><h3>Transport · default VRF</h3><div class="table-wrap"><table><thead><tr><th>Node</th><th>AS</th><th>Lo0 / router ID</th><th>IPv4 + EVPN peers</th></tr></thead><tbody><tr><td>SP1</td><td>65000</td><td>10.255.0.101/32</td><td>4 + 4</td></tr><tr><td>SP2</td><td>65000</td><td>10.255.0.102/32</td><td>4 + 4</td></tr><tr><td>LF1</td><td>65101</td><td>10.255.0.1/32</td><td>2 + 2</td></tr><tr><td>LF2</td><td>65102</td><td>10.255.0.2/32</td><td>2 + 2</td></tr><tr><td>LF3</td><td>65103</td><td>10.255.0.3/32</td><td>2 + 2</td></tr><tr><td>LF4</td><td>65104</td><td>10.255.0.4/32</td><td>2 + 2</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Spine</th><th>Address</th><th>Leaf</th><th>Address</th></tr></thead><tbody><tr><td>SP1 Et1</td><td>10.0.1.0/31</td><td>LF1 Et1</td><td>10.0.1.1/31</td></tr><tr><td>SP1 Et2</td><td>10.0.1.2/31</td><td>LF2 Et1</td><td>10.0.1.3/31</td></tr><tr><td>SP1 Et3</td><td>10.0.1.4/31</td><td>LF3 Et1</td><td>10.0.1.5/31</td></tr><tr><td>SP1 Et4</td><td>10.0.1.6/31</td><td>LF4 Et1</td><td>10.0.1.7/31</td></tr><tr><td>SP2 Et1</td><td>10.0.2.0/31</td><td>LF1 Et2</td><td>10.0.2.1/31</td></tr><tr><td>SP2 Et2</td><td>10.0.2.2/31</td><td>LF2 Et2</td><td>10.0.2.3/31</td></tr><tr><td>SP2 Et3</td><td>10.0.2.4/31</td><td>LF3 Et2</td><td>10.0.2.5/31</td></tr><tr><td>SP2 Et4</td><td>10.0.2.6/31</td><td>LF4 Et2</td><td>10.0.2.7/31</td></tr></tbody></table></div><h3>Endpoint plan</h3><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div><h3>Checkpoint A · VLAN-based</h3><div class="table-wrap"><table><thead><tr><th>VLAN</th><th>VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>110</td><td>10110</td><td>10.255.0.3:110</td><td>10.255.0.4:110</td><td>65000:10110</td></tr><tr><td>120</td><td>10120</td><td>10.255.0.3:120</td><td>10.255.0.4:120</td><td>65000:10120</td></tr></tbody></table></div><h3>Checkpoint B · VLAN-aware</h3><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div></section><section class="phase" id="phase1"><div class="phase-title"><span class="phase-index">01</span><div><div class="eyebrow">PHASE 1</div><h2>Fabric baseline</h2><p></p></div></div><article class="task-card" data-focus="SP1 SP2 LF1 LF2 LF3 LF4" id="t1" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">01</span><div><div class="eyebrow">TASK 01</div><h3>Load the transport checkpoint</h3></div><label class="complete"><input type="checkbox" data-task="1" data-progress-id="evpn06-1"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Replace the running configuration on each switch from its own flash:/labs/lab06.cfg.</li><li>Confirm all eight routed links use MTU 1600.</li><li>Verify directly connected IPv4 eBGP and separate Loopback0 EVPN eBGP sessions with TTL 3 and community exchange.</li><li>Confirm each spine preserves the original EVPN next hop.</li><li>Check bidirectional LF3–LF4 loopback reachability.</li></ul><div class="table-wrap"><table><thead><tr><th>Node</th><th>AS</th><th>Lo0 / router ID</th><th>IPv4 + EVPN peers</th></tr></thead><tbody><tr><td>SP1</td><td>65000</td><td>10.255.0.101/32</td><td>4 + 4</td></tr><tr><td>SP2</td><td>65000</td><td>10.255.0.102/32</td><td>4 + 4</td></tr><tr><td>LF1</td><td>65101</td><td>10.255.0.1/32</td><td>2 + 2</td></tr><tr><td>LF2</td><td>65102</td><td>10.255.0.2/32</td><td>2 + 2</td></tr><tr><td>LF3</td><td>65103</td><td>10.255.0.3/32</td><td>2 + 2</td></tr><tr><td>LF4</td><td>65104</td><td>10.255.0.4/32</td><td>2 + 2</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-1" aria-expanded="false">Show Solution</button><div class="answers" id="answer-1"><div class="panel solution"><div class="panel-label">Solution</div><p>Use a disposable lab configuration. Save any work you need first. Replacement removes previous services and can change switch management or AAA. Work from the container console. Stop on parser errors.</p><div class="code"><div class="codebar"><span>All Nodes</span><button class="copy" type="button">Copy</button></div><pre><code>configure replace flash:/labs/lab06.cfg</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>All Nodes</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
 show interfaces Ethernet1
-show ip bgp summary
-show bgp evpn summary
-show running-config section router bgp
-show interfaces Ethernet2
-show interfaces Ethernet3
-show interfaces Ethernet4</code></pre></div><div class="code"><div class="codebar"><span>SP2</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
-show interfaces Ethernet1
-show ip bgp summary
-show bgp evpn summary
-show running-config section router bgp
-show interfaces Ethernet2
-show interfaces Ethernet3
-show interfaces Ethernet4</code></pre></div><div class="code"><div class="codebar"><span>LF1</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
-show interfaces Ethernet1
-show ip bgp summary
-show bgp evpn summary
-show running-config section router bgp
-show interfaces Ethernet2</code></pre></div><div class="code"><div class="codebar"><span>LF2</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
-show interfaces Ethernet1
-show ip bgp summary
-show bgp evpn summary
-show running-config section router bgp
-show interfaces Ethernet2</code></pre></div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
-show interfaces Ethernet1
-show ip bgp summary
-show bgp evpn summary
-show running-config section router bgp
-show interfaces Ethernet2
-ping 10.255.0.4 source 10.255.0.3</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show ip interface brief
-show interfaces Ethernet1
-show ip bgp summary
-show bgp evpn summary
-show running-config section router bgp
-show interfaces Ethernet2
-ping 10.255.0.3 source 10.255.0.4</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Each address family has four established neighbors per spine and two per leaf. Zero EVPN prefixes are valid here.</li><li>Both loopback probes succeed. No tenant service is configured.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>The spines forward EVPN updates between distinct leaf ASNs. The overlay next hop must stay on the originating VTEP. If loopback neighbors remain idle, inspect the remote /32 in IPv4 BGP and confirm the update source.</p></div></div></article><article class="task-card" data-focus="H1 H2 H3 EXT1" id="t2"><header class="task-head"><span class="task-num">02</span><div><div class="eyebrow">TASK 02</div><h3>Clear endpoint state</h3></div><label class="complete"><input type="checkbox" data-task="2" data-progress-id="evpn06-2"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use root shells on H1, H2, H3 and EXT1 in the existing lab.</li><li>Leave eth0 and its default route intact.</li><li>Detach the listed data ports from old bonds or bridges.</li><li>Remove stale lab VLAN children including 110 and 120.</li><li>Remove the old lab bond0 if present.</li><li>Clear addresses, neighbors and data routes on every listed physical port.</li><li>Leave all listed ports down with no data gateway.</li></ul><div class="table-wrap"><table><thead><tr><th>Host</th><th>Data ports</th></tr></thead><tbody><tr><td>H1</td><td>eth1, eth2</td></tr><tr><td>H2</td><td>eth1</td></tr><tr><td>H3</td><td>eth1, eth2</td></tr><tr><td>EXT1</td><td>eth1</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-2">Show Solution</button><div class="answers" id="answer-2"><div class="panel solution"><div class="panel-label">Solution</div><p>Run line by line. Missing optional links may report “Cannot find device”. Inspect the inventory for other lab VLAN IDs and substitute the actual child name in the delete line. Remove only children of these data ports or the old lab bond. Never delete a physical veth.</p><div class="code"><div class="codebar"><span>H1</span><button class="copy" type="button">Copy</button></div><pre><code>ip -d -br link show
+show bgp ipv4 unicast summary
+show bgp evpn summary<br></code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Each address family has four established neighbors per spine and two per leaf. Zero EVPN prefixes are valid here.</li><li>Both loopback probes succeed. No tenant service is configured.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>The spines forward EVPN updates between distinct leaf ASNs. The overlay next hop must stay on the originating VTEP. If loopback neighbors remain idle, inspect the remote /32 in IPv4 BGP and confirm the update source.</p><div class="code"><div class="codebar"><span>SP1, SP2</span><button class="copy" type="button">Copy</button></div><pre><code>router bgp 65000
+   router-id 10.255.0.102
+   no bgp default ipv4-unicast
+   neighbor FABRIC peer group
+   neighbor OVERLAY peer group
+   neighbor OVERLAY <font color="#ffdd00">next-hop-unchanged</font>
+   neighbor OVERLAY update-source Loopback0
+   neighbor OVERLAY ebgp-multihop 3
+   neighbor OVERLAY send-community</code></pre></div></div></div></article><article class="task-card" data-focus="H1 H2 H3 EXT1" id="t2" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">02</span><div><div class="eyebrow">TASK 02</div><h3>Clear endpoint state</h3></div><label class="complete"><input type="checkbox" data-task="2" data-progress-id="evpn06-2"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use root shells on H1, H2, H3 and EXT1 in the existing lab.</li><li>Leave eth0 and its default route intact.</li><li>Detach the listed data ports from old bonds or bridges.</li><li>Remove stale lab VLAN children including 110 and 120.</li><li>Remove the old lab bond0 if present.</li><li>Clear addresses, neighbors and data routes on every listed physical port.</li><li>Leave all listed ports down with no data gateway.</li></ul><div class="table-wrap"><table><thead><tr><th>Host</th><th>Data ports</th></tr></thead><tbody><tr><td>H1</td><td>eth1, eth2</td></tr><tr><td>H2</td><td>eth1</td></tr><tr><td>H3</td><td>eth1, eth2</td></tr><tr><td>EXT1</td><td>eth1</td></tr></tbody></table></div><p><b>Tips</b> : Use provided script</p></div><button class="reveal" aria-controls="answer-2" aria-expanded="false">Show Solution</button><div class="answers" id="answer-2"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>Kubuntu</span><button class="copy" type="button">Copy</button></div><pre><code>./bond0.sh ALL reset --apply</code></pre></div><p><b>Alternative</b> : 
+Run line by line. Missing optional links may report “Cannot find device”. Inspect the inventory for other lab VLAN IDs and substitute the actual child name in the delete line. Remove only children of these data ports or the old lab bond. Never delete a physical veth.</p><div class="code"><div class="codebar"><span>H1</span><button class="copy" type="button">Copy</button></div><pre><code>ip -d -br link show
 ip -4 route show table all
 ip link set eth1 down
 ip link set eth1 nomaster
@@ -555,55 +531,9 @@ ip addr flush dev eth1
 ip neigh flush dev eth1
 ip -4 route flush table all dev eth2
 ip addr flush dev eth2
-ip neigh flush dev eth2</code></pre></div><div class="code"><div class="codebar"><span>H2</span><button class="copy" type="button">Copy</button></div><pre><code>ip -d -br link show
+ip neigh flush dev eth2</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>All docker hosts</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br address
 ip -4 route show table all
-ip link set eth1 down
-ip link set eth1 nomaster
-ip link del eth1.110
-ip link del eth1.120
-ip link del bond0.110
-ip link del bond0.120
-ip link del bond0
-ip -4 route flush table all dev eth1
-ip addr flush dev eth1
-ip neigh flush dev eth1</code></pre></div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip -d -br link show
-ip -4 route show table all
-ip link set eth1 down
-ip link set eth1 nomaster
-ip link set eth2 down
-ip link set eth2 nomaster
-ip link del eth1.110
-ip link del eth1.120
-ip link del eth2.110
-ip link del eth2.120
-ip link del bond0.110
-ip link del bond0.120
-ip link del bond0
-ip -4 route flush table all dev eth1
-ip addr flush dev eth1
-ip neigh flush dev eth1
-ip -4 route flush table all dev eth2
-ip addr flush dev eth2
-ip neigh flush dev eth2</code></pre></div><div class="code"><div class="codebar"><span>EXT1</span><button class="copy" type="button">Copy</button></div><pre><code>ip -d -br link show
-ip -4 route show table all
-ip link set eth1 down
-ip link set eth1 nomaster
-ip link del eth1.110
-ip link del eth1.120
-ip link del bond0.110
-ip link del bond0.120
-ip link del bond0
-ip -4 route flush table all dev eth1
-ip addr flush dev eth1
-ip neigh flush dev eth1</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>H1</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br address
-ip -4 route show table all
-ip neigh show</code></pre></div><div class="code"><div class="codebar"><span>H2</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br address
-ip -4 route show table all
-ip neigh show</code></pre></div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br address
-ip -4 route show table all
-ip neigh show</code></pre></div><div class="code"><div class="codebar"><span>EXT1</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br address
-ip -4 route show table all
-ip neigh show</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Management stays reachable.</li><li>No service addresses, old VLAN children or data routes remain.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>A leftover master can capture traffic even after an address flush. Check the master field before adding tagged interfaces.</p></div></div></article></section><section class="phase" id="phase2"><div class="phase-title"><span class="phase-index">02</span><div><div class="eyebrow">PHASE 2</div><h2>VLAN-based services</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t3"><header class="task-head"><span class="task-num">03</span><div><div class="eyebrow">TASK 03</div><h3>Build the host attachments</h3></div><label class="complete"><input type="checkbox" data-task="3" data-progress-id="evpn06-3"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Start with clean Linux data ports and shut host ports on LF3 and LF4.</li><li>Create VLANs 110 and 120 on LF3 and LF4.</li><li>Enable both trunk ports with only the two tagged VLANs below.</li><li>Enable both H3 access ports in VLAN 110.</li><li>Use eth1.110 and eth1.120 on H2 and EXT1 with the listed addresses.</li><li>Activate only H3 eth1 with the fixed identity below.</li><li>Keep H3 eth2 down with spare MAC 02:00:00:00:06:23 until the move.</li><li>Keep H1 isolated.</li><li>Use connected routes only, with no service gateway, SVI or bond.</li><li>Confirm H3 reaches EXT1 locally on VLAN 110 with five replies.</li></ul><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-3">Show Solution</button><div class="answers" id="answer-3"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
+ip neigh show</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Management stays reachable.</li><li>No service addresses, old VLAN children or data routes remain.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>A leftover master can capture traffic even after an address flush. Check the master field before adding tagged interfaces.</p></div></div></article></section><section class="phase" id="phase2"><div class="phase-title"><span class="phase-index">02</span><div><div class="eyebrow">PHASE 2</div><h2>VLAN-based services</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t3" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">03</span><div><div class="eyebrow">TASK 03</div><h3>Build the host attachments</h3></div><label class="complete"><input type="checkbox" data-task="3" data-progress-id="evpn06-3"><span>Done</span></label></header><div class="panel task" data-icon="" style=""><div class="panel-label">Task</div><ul><li>Create VLANs 110 and 120 on LF3 and LF4.</li><li>Enable both trunk ports with only the two tagged VLANs below.</li><li>Enable both H3 access ports in VLAN 110.</li><li>Use eth1.110 and eth1.120 on H2 and EXT1 with the listed addresses.</li><li>Activate only H3 eth1 with the fixed identity below.</li><li>Keep H3 eth2 down with spare MAC 02:00:00:00:06:23 until the move.</li><li>Keep H1 isolated.</li><li>Use connected routes only, with no service gateway, SVI or bond.</li><li>Confirm H3 reaches EXT1 locally on VLAN 110 with five replies.</li></ul><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-3" aria-expanded="false">Show Solution</button><div class="answers" id="answer-3"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
 vlan 110
 exit
 vlan 120
@@ -646,55 +576,63 @@ ip addr add 10.120.0.14/24 dev eth1.120
 ip link set eth1.120 up</code></pre></div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip link set eth2 address 02:00:00:00:06:23
 ip link set eth1 address 02:00:00:00:06:13
 ip addr add 10.110.0.13/24 dev eth1
-ip link set eth1 up</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show vlan
+ip link set eth1 up</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>LF3, LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show vlan
 show interfaces trunk
-show interfaces status</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show vlan
-show interfaces trunk
-show interfaces status</code></pre></div><div class="code"><div class="codebar"><span>H2</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br link
+show interfaces status</code></pre></div><div class="code"><div class="codebar"><span>H2, H3, EXT1</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br link
 ip -br addr
-ip route</code></pre></div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br link
-ip -br addr
-ip route
-ping -I eth1 -c 5 10.110.0.14</code></pre></div><div class="code"><div class="codebar"><span>EXT1</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br link
-ip -br addr
-ip route</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>After spanning tree converges, H3 gets 5/5 locally.</li><li>H2 has two connected service prefixes. H3 has one.</li><li>LF3 Et4 may have no carrier until the move.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>The local test isolates tagging and access VLAN errors before VXLAN enters the path. A missing Linux VLAN device can indicate unavailable 802.1Q kernel support.</p></div></div></article><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t4"><header class="task-head"><span class="task-num">04</span><div><div class="eyebrow">TASK 04</div><h3>Map the bridge domains</h3></div><label class="complete"><input type="checkbox" data-task="4" data-progress-id="evpn06-4"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use LF3 and LF4 with active VLANs 110 and 120 and established EVPN peering.</li><li>Create Vxlan1 on both leaves in the default routing table.</li><li>Use Loopback0 as tunnel source with UDP 4789.</li><li>Apply both mappings below on each VTEP.</li><li>Use EVPN for flood discovery without static flood peers.</li><li>Verify both local mappings before installing any MAC-VRF.</li></ul><div class="table-wrap"><table><thead><tr><th>VTEP</th><th>Source</th><th>VLAN 110</th><th>VLAN 120</th></tr></thead><tbody><tr><td>LF3</td><td>10.255.0.3/32</td><td>10110</td><td>10120</td></tr><tr><td>LF4</td><td>10.255.0.4/32</td><td>10110</td><td>10120</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-4">Show Solution</button><div class="answers" id="answer-4"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
+ip route</code></pre></div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ping -I eth1 -c 5 10.110.0.14</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>After spanning tree converges, H3 gets 5/5 locally.</li><li>H2 has two connected service prefixes. H3 has one.</li><li>LF3 Et4 may have no carrier until the move.</li></ul><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>H3:~# ping -I eth1 -c3 <font color="#ffdd00">10.110.0.14</font>
+PING 10.110.0.14 (10.110.0.14) from 10.110.0.13 eth1: 56(84) bytes of data.
+64 bytes from 10.110.0.14: icmp_seq=1 ttl=64 time=1.37 ms
+64 bytes from 10.110.0.14: icmp_seq=2 ttl=64 time=0.771 ms
+64 bytes from 10.110.0.14: icmp_seq=3 ttl=64 time=0.766 ms
+
+--- 10.110.0.14 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2054ms
+rtt min/avg/max/mdev = 0.766/0.968/1.368/0.282 ms
+H3:~#
+H3:~# ping -I eth1 -c3 <font color="#ffdd00">10.110.0.12</font>
+PING 10.110.0.12 (10.110.0.12) from 10.110.0.13 eth1: 56(84) bytes of data.
+From 10.110.0.13 icmp_seq=1 Destination Host Unreachable
+From 10.110.0.13 icmp_seq=2 Destination Host Unreachable
+From 10.110.0.13 icmp_seq=3 Destination Host Unreachable
+
+--- 10.110.0.12 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, <font color="#ffdd00">100% packet loss</font>, time 2082ms</code></pre></div></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>The local test isolates tagging and access VLAN errors before VXLAN enters the path. A missing Linux VLAN device can indicate unavailable 802.1Q kernel support.</p></div></div></article><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t4" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">04</span><div><div class="eyebrow">TASK 04</div><h3>Map the bridge domains</h3></div><label class="complete"><input type="checkbox" data-task="4" data-progress-id="evpn06-4"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use LF3 and LF4 with active VLANs 110 and 120 and established EVPN peering.</li><li>Create Vxlan1 on both leaves in the default routing table.</li><li>Use Loopback0 as tunnel source with UDP 4789.</li><li>Apply both mappings below on each VTEP.</li><li>Use EVPN for flood discovery without static flood peers.</li><li>Verify both local mappings before installing any MAC-VRF.</li></ul><div class="table-wrap"><table><thead><tr><th>VTEP</th><th>Source</th><th>VLAN 110</th><th>VLAN 120</th></tr></thead><tbody><tr><td>LF3</td><td>10.255.0.3/32</td><td>10110</td><td>10120</td></tr><tr><td>LF4</td><td>10.255.0.4/32</td><td>10110</td><td>10120</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-4" aria-expanded="false">Show Solution</button><div class="answers" id="answer-4"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>LF3, LF4</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
 interface Vxlan1
 vxlan source-interface Loopback0
 vxlan udp-port 4789
 vxlan vlan 110 vni 10110
 vxlan vlan 120 vni 10120
-end</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
-interface Vxlan1
-vxlan source-interface Loopback0
-vxlan udp-port 4789
-vxlan vlan 110 vni 10110
-vxlan vlan 120 vni 10120
-end</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show interfaces Vxlan1
-show vxlan vni</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show interfaces Vxlan1
-show vxlan vni</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Both VTEPs report the intended local source and VNI pairs.</li><li>Remote flooding is not a pass condition yet.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>A local mapping defines encapsulation. Remote flood membership still requires service signaling. Check VLAN activity and source interface state if Vxlan1 is down.</p></div></div></article><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t5"><header class="task-head"><span class="task-num">05</span><div><div class="eyebrow">TASK 05</div><h3>Checkpoint A · Two MAC-VRFs</h3></div><label class="complete"><input type="checkbox" data-task="5" data-progress-id="evpn06-5"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use the active LF3 and LF4 Vxlan1 mappings below with Loopback0 sources 10.255.0.3/32 and 10.255.0.4/32 respectively.</li><li>Create a separate BGP MAC-VRF per VLAN on each VTEP.</li><li>Apply the exact RDs and bidirectional RTs below.</li><li>Advertise dynamically learned MAC addresses for both services.</li><li>Record each RD, RT, VLAN and VNI before migration.</li><li>Identify remote Type 3 membership and a remote Type 2 per VLAN.</li><li>Require five replies per VLAN from H2 to EXT1 on the matching tagged interfaces.</li></ul><div class="table-wrap"><table><thead><tr><th>VLAN</th><th>VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>110</td><td>10110</td><td>10.255.0.3:110</td><td>10.255.0.4:110</td><td>65000:10110</td></tr><tr><td>120</td><td>10120</td><td>10.255.0.3:120</td><td>10.255.0.4:120</td><td>65000:10120</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-5">Show Solution</button><div class="answers" id="answer-5"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
+end</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>LF3, LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show interfaces Vxlan1
+show vxlan vni</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Both VTEPs report the intended local source and VNI pairs.</li><li>Remote flooding is not a pass condition yet.</li></ul><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>LF4#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI         VLAN       Source       Interface       802.1Q Tag
+----------- ---------- ------------ --------------- ----------
+<font color="#ffdd00">10110       110</font>        static       Ethernet3       untagged
+                                    Ethernet4       110
+                                    Vxlan1          110
+<font color="#ffdd00">10120       120 </font>       static       Ethernet4       120
+                                    Vxlan1          120</code></pre></div></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>A local mapping defines encapsulation. Remote flood membership still requires service signaling. Check VLAN activity and source interface state if Vxlan1 is down.</p></div></div></article><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t5" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">05</span><div><div class="eyebrow">TASK 05</div><h3>Checkpoint A · Two MAC-VRFs</h3></div><label class="complete"><input type="checkbox" data-task="5" data-progress-id="evpn06-5"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Create a separate BGP MAC-VRF per VLAN on each VTEP.</li><li>Apply the exact RDs and bidirectional RTs below.</li><li><font color="#ffdd00">Advertise</font> dynamically <font color="#ffdd00">learned MAC</font> addresses for both services.</li><li>Record each RD, RT, VLAN and VNI before migration.</li><li>Identify remote Type 3 membership and a remote Type 2 per VLAN.</li><li>Require five replies per VLAN from H2 to EXT1 on the matching tagged interfaces.</li></ul><div class="table-wrap"><table><thead><tr><th>VLAN</th><th>VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>110</td><td>10110</td><td>10.255.0.3:110</td><td>10.255.0.4:110</td><td>65000:10110</td></tr><tr><td>120</td><td>10120</td><td>10.255.0.3:120</td><td>10.255.0.4:120</td><td>65000:10120</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-5" aria-expanded="false">Show Solution</button><div class="answers" id="answer-5"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
 router bgp 65103
-vlan 110
-rd 10.255.0.3:110
-route-target both 65000:10110
-redistribute learned
-exit
-vlan 120
-rd 10.255.0.3:120
-route-target both 65000:10120
-redistribute learned
+   vlan 110
+      rd <font color="#ffdd00">10.255.0.3:110</font>
+      route-target both 65000:10110
+      redistribute <font color="#ffdd00">learned</font>
+   vlan 120
+      rd <font color="#ffdd00">10.255.0.3:120</font>
+      route-target both 65000:10120
+      redistribute <font color="#ffdd00">learned</font>
 exit
 end</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
 router bgp 65104
-vlan 110
-rd 10.255.0.4:110
-route-target both 65000:10110
-redistribute learned
-exit
-vlan 120
-rd 10.255.0.4:120
-route-target both 65000:10120
-redistribute learned
-exit
+   vlan 110
+      rd <font color="#ffdd00">10.255.0.4:110</font>
+      route-target both 65000:10110
+      redistribute <font color="#ffdd00">learned</font>
+   vlan 120
+      rd <font color="#ffdd00">10.255.0.4:120</font>
+      route-target both 65000:10120
+      redistribute <font color="#ffdd00">learned</font>
 end</code></pre></div><div class="code"><div class="codebar"><span>H2</span><button class="copy" type="button">Copy</button></div><pre><code>ping -I eth1.110 -c 5 10.110.0.14
 ping -I eth1.120 -c 5 10.120.0.14</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show running-config section router bgp
 show vxlan vni
@@ -704,7 +642,7 @@ show vxlan address-table</code></pre></div><div class="code"><div class="codebar
 show vxlan vni
 show bgp evpn route-type imet
 show bgp evpn route-type mac-ip detail
-show vxlan address-table</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Each VTEP uses two distinct RDs and two RTs.</li><li>Both tagged tests return 5/5 after convergence.</li><li>LF3 learns EXT1 through 10.255.0.4 in both VNIs.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>Type 3 advertises inclusive multicast membership for BUM replication. Type 2 carries endpoint reachability. A MAC-only advertisement is valid without a tenant SVI. Record the actual MAC on each VLAN, even if Linux reuses one MAC.</p></div></div></article></section><section class="phase" id="phase3"><div class="phase-title"><span class="phase-index">03</span><div><div class="eyebrow">PHASE 3</div><h2>VLAN-aware bundle</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t6"><header class="task-head"><span class="task-num">06</span><div><div class="eyebrow">TASK 06</div><h3>Checkpoint B · One MAC-VRF</h3></div><label class="complete"><input type="checkbox" data-task="6" data-progress-id="evpn06-6"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Start with the two VLAN-based services in A below.</li><li>Remove both per-VLAN service definitions under BGP on LF3 and LF4.</li><li>Preserve the physical VLANs, host ports, Loopback0 sources and Vxlan1 mappings.</li><li>Build one VLAN-aware CAMPUS bundle per leaf using B below.</li><li>Advertise learned MACs for both member VLANs.</li><li>Compare RD, RT, VLAN and VNI against A using the running configuration and EVPN routes.</li><li>Verify each remote MAC remains in its own bridge domain.</li><li>Require five replies per VLAN from H2 to EXT1 on the matching tagged interfaces.</li></ul><h4>A · Remove from BGP</h4><div class="table-wrap"><table><thead><tr><th>VLAN</th><th>VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>110</td><td>10110</td><td>10.255.0.3:110</td><td>10.255.0.4:110</td><td>65000:10110</td></tr><tr><td>120</td><td>10120</td><td>10.255.0.3:120</td><td>10.255.0.4:120</td><td>65000:10120</td></tr></tbody></table></div><h4>B · Target</h4><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-6">Show Solution</button><div class="answers" id="answer-6"><div class="panel solution"><div class="panel-label">Solution</div><p>Expect a service interruption while the two leaves use different import policies. Apply both blocks before testing. The removal commands belong under the BGP process.</p><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
+show vxlan address-table</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Each VTEP uses two distinct RDs and two RTs.</li><li>Both tagged tests return 5/5 after convergence.</li><li>LF3 learns EXT1 through 10.255.0.4 in both VNIs.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>Type 3 advertises inclusive multicast membership for BUM replication. Type 2 carries endpoint reachability. A MAC-only advertisement is valid without a tenant SVI. Record the actual MAC on each VLAN, even if Linux reuses one MAC.</p></div></div></article></section><section class="phase" id="phase3"><div class="phase-title"><span class="phase-index">03</span><div><div class="eyebrow">PHASE 3</div><h2>VLAN-aware bundle</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t6" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">06</span><div><div class="eyebrow">TASK 06</div><h3>Checkpoint B · One MAC-VRF</h3></div><label class="complete"><input type="checkbox" data-task="6" data-progress-id="evpn06-6"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Start with the two VLAN-based services in A below.</li><li>Remove both per-VLAN service definitions under BGP on LF3 and LF4.</li><li>Preserve the physical VLANs, host ports, Loopback0 sources and Vxlan1 mappings.</li><li>Build one VLAN-aware CAMPUS bundle per leaf using B below.</li><li>Advertise learned MACs for both member VLANs.</li><li>Compare RD, RT, VLAN and VNI against A using the running configuration and EVPN routes.</li><li>Verify each remote MAC remains in its own bridge domain.</li><li>Require five replies per VLAN from H2 to EXT1 on the matching tagged interfaces.</li></ul><h4>A · Remove from BGP</h4><div class="table-wrap"><table><thead><tr><th>VLAN</th><th>VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>110</td><td>10110</td><td>10.255.0.3:110</td><td>10.255.0.4:110</td><td>65000:10110</td></tr><tr><td>120</td><td>10120</td><td>10.255.0.3:120</td><td>10.255.0.4:120</td><td>65000:10120</td></tr></tbody></table></div><h4>B · Target</h4><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-6" aria-expanded="false">Show Solution</button><div class="answers" id="answer-6"><div class="panel solution"><div class="panel-label">Solution</div><p>Expect a service interruption while the two leaves use different import policies. Apply both blocks before testing. The removal commands belong under the BGP process.</p><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
 router bgp 65103
 no vlan 110
 no vlan 120
@@ -731,10 +669,10 @@ show vxlan address-table</code></pre></div><div class="code"><div class="codebar
 show vxlan vni
 show bgp evpn route-type imet
 show bgp evpn route-type mac-ip detail
-show vxlan address-table</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Only CAMPUS remains under BGP for these services.</li><li>Each VTEP now uses one RD and one common RT for both VLANs.</li><li>VNI 10110 and 10120 remain distinct. Both probes return 5/5.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>An RD distinguishes advertised routes. The RT controls import eligibility. Bundling shares that policy across bridge domains while retaining distinct forwarding contexts. Use A when membership must differ per VLAN. A shared RT does not provide inter-VLAN routing.</p></div></div></article></section><section class="phase" id="phase4"><div class="phase-title"><span class="phase-index">04</span><div><div class="eyebrow">PHASE 4</div><h2>MAC mobility</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t7"><header class="task-head"><span class="task-num">07</span><div><div class="eyebrow">TASK 07</div><h3>Capture the original route</h3></div><label class="complete"><input type="checkbox" data-task="7" data-progress-id="evpn06-7"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use CAMPUS on LF3 and LF4 with the parameters below.</li><li>Track H3 at 10.110.0.13/24 and 02:00:00:00:06:13 on untagged VLAN 110.</li><li>Keep H3 eth1 active on LF4 Et3 and eth2 inactive toward LF3 Et4.</li><li>Generate traffic to H2 eth1.110 at 10.110.0.12/24.</li><li>Record SP1’s best Type 2 RD, RT, VNI, next hop and mobility sequence for 0200.0000.0613.</li><li>Distinguish an absent mobility community from a displayed sequence.</li><li>Confirm LF3 installs a remote MAC before proceeding.</li></ul><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-7">Show Solution</button><div class="answers" id="answer-7"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br link
+show vxlan address-table</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>Only CAMPUS remains under BGP for these services.</li><li>Each VTEP now uses one RD and one common RT for both VLANs.</li><li>VNI 10110 and 10120 remain distinct. Both probes return 5/5.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>An RD distinguishes advertised routes. The RT controls import eligibility. Bundling shares that policy across bridge domains while retaining distinct forwarding contexts. Use A when membership must differ per VLAN. A shared RT does not provide inter-VLAN routing.</p></div></div></article></section><section class="phase" id="phase4"><div class="phase-title"><span class="phase-index">04</span><div><div class="eyebrow">PHASE 4</div><h2>MAC mobility</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t7" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">07</span><div><div class="eyebrow">TASK 07</div><h3>Capture the original route</h3></div><label class="complete"><input type="checkbox" data-task="7" data-progress-id="evpn06-7"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use CAMPUS on LF3 and LF4 with the parameters below.</li><li>Track H3 at 10.110.0.13/24 and 02:00:00:00:06:13 on untagged VLAN 110.</li><li>Keep H3 eth1 active on LF4 Et3 and eth2 inactive toward LF3 Et4.</li><li>Generate traffic to H2 eth1.110 at 10.110.0.12/24.</li><li>Record SP1’s best Type 2 RD, RT, VNI, next hop and mobility sequence for 0200.0000.0613.</li><li>Distinguish an absent mobility community from a displayed sequence.</li><li>Confirm LF3 installs a remote MAC before proceeding.</li></ul><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-7" aria-expanded="false">Show Solution</button><div class="answers" id="answer-7"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br link
 ping -I eth1 -c 5 10.110.0.12</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>SP1 · independent observer</span><button class="copy" type="button">Copy</button></div><pre><code>show bgp evpn route-type mac-ip detail</code></pre></div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show mac address-table address 0200.0000.0613
 show bgp evpn route-type mac-ip detail</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show mac address-table address 0200.0000.0613
-show bgp evpn route-type mac-ip detail</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>SP1 sees RD 10.255.0.4:600 and next hop 10.255.0.4 for H3.</li><li>LF4 learns H3 on Et3. LF3 learns it through VXLAN.</li><li>An absent initial mobility community has effective sequence zero.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>Save the complete route detail. An extended community can carry the mobility sequence. The BGP table version and path age measure different things. Refresh traffic immediately before moving.</p></div></div></article><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t8"><header class="task-head"><span class="task-num">08</span><div><div class="eyebrow">TASK 08</div><h3>Move H3 without clearing BGP</h3></div><label class="complete"><input type="checkbox" data-task="8" data-progress-id="evpn06-8"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use CAMPUS on LF3 and LF4 with the parameters below.</li><li>Track H3 at 10.110.0.13/24 and 02:00:00:00:06:13 on untagged VLAN 110.</li><li>Start with the H3 Type 2 via LF4 still installed on LF3.</li><li>Retire the identity from H3 eth1 on LF4 Et3 while retaining link carrier with spare MAC 02:00:00:00:06:23.</li><li>Activate the original IP and MAC on H3 eth2 toward LF3 Et4.</li><li>Keep exactly one active owner of the service identity.</li><li>Send traffic to EXT1 eth1.110 at 10.110.0.14/24 as soon as the new port forwards.</li><li>Compare SP1’s old and new Type 2 RD, next hop and mobility sequence.</li><li>Prove five replies from EXT1 to the moved H3.</li><li>Do not clear BGP or flush switch MAC tables.</li></ul><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-8">Show Solution</button><div class="answers" id="answer-8"><div class="panel solution"><div class="panel-label">Solution</div><p>Use a temporary parking address on the inactive link to avoid even a transient duplicate. Keep eth1 up so that carrier loss does not withdraw the original route first. Run the block together.</p><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip addr del 10.110.0.13/24 dev eth1
+show bgp evpn route-type mac-ip detail</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>SP1 sees RD 10.255.0.4:600 and next hop 10.255.0.4 for H3.</li><li>LF4 learns H3 on Et3. LF3 learns it through VXLAN.</li><li>An absent initial mobility community has effective sequence zero.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>Save the complete route detail. An extended community can carry the mobility sequence. The BGP table version and path age measure different things. Refresh traffic immediately before moving.</p></div></div></article><article class="task-card" data-focus="LF3 LF4 H2 H3 EXT1 SP1" id="t8" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">08</span><div><div class="eyebrow">TASK 08</div><h3>Move H3 without clearing BGP</h3></div><label class="complete"><input type="checkbox" data-task="8" data-progress-id="evpn06-8"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use CAMPUS on LF3 and LF4 with the parameters below.</li><li>Track H3 at 10.110.0.13/24 and 02:00:00:00:06:13 on untagged VLAN 110.</li><li>Start with the H3 Type 2 via LF4 still installed on LF3.</li><li>Retire the identity from H3 eth1 on LF4 Et3 while retaining link carrier with spare MAC 02:00:00:00:06:23.</li><li>Activate the original IP and MAC on H3 eth2 toward LF3 Et4.</li><li>Keep exactly one active owner of the service identity.</li><li>Send traffic to EXT1 eth1.110 at 10.110.0.14/24 as soon as the new port forwards.</li><li>Compare SP1’s old and new Type 2 RD, next hop and mobility sequence.</li><li>Prove five replies from EXT1 to the moved H3.</li><li>Do not clear BGP or flush switch MAC tables.</li></ul><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-8" aria-expanded="false">Show Solution</button><div class="answers" id="answer-8"><div class="panel solution"><div class="panel-label">Solution</div><p>Use a temporary parking address on the inactive link to avoid even a transient duplicate. Keep eth1 up so that carrier loss does not withdraw the original route first. Run the block together.</p><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip addr del 10.110.0.13/24 dev eth1
 ip link set eth1 address 02:00:00:00:06:33
 ip link set eth2 address 02:00:00:00:06:13
 ip link set eth1 address 02:00:00:00:06:23
@@ -743,7 +681,7 @@ ip link set eth2 up
 ping -I eth2 -c 45 10.110.0.14</code></pre></div></div><div class="panel verify"><div class="panel-label">Verification</div><div class="code"><div class="codebar"><span>H3</span><button class="copy" type="button">Copy</button></div><pre><code>ip -br link
 ip -br addr</code></pre></div><div class="code"><div class="codebar"><span>EXT1</span><button class="copy" type="button">Copy</button></div><pre><code>ping -I eth1.110 -c 5 10.110.0.13</code></pre></div><div class="code"><div class="codebar"><span>SP1 · independent observer</span><button class="copy" type="button">Copy</button></div><pre><code>show bgp evpn route-type mac-ip detail</code></pre></div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show mac address-table address 0200.0000.0613
 show bgp evpn route-type mac-ip detail</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show mac address-table address 0200.0000.0613
-show bgp evpn route-type mac-ip detail</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>LF3 learns 0200.0000.0613 on Et4. LF4 points to 10.255.0.3.</li><li>SP1 selects RD 10.255.0.3:600 with next hop 10.255.0.3.</li><li>With the old remote route present at relearning, expect its effective sequence plus one.</li><li>EXT1 receives 5/5 after convergence.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>If the old route aged out or was withdrawn first, a new advertisement may start at zero. Record this as a fresh learn and repeat from the baseline for sequence evidence. Avoid repeated rapid moves that could trigger duplicate detection.</p></div></div></article></section><section class="phase" id="phase5"><div class="phase-title"><span class="phase-index">05</span><div><div class="eyebrow">PHASE 5</div><h2>Fault isolation</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 EXT1" id="t9"><header class="task-head"><span class="task-num">09</span><div><div class="eyebrow">TASK 09</div><h3>Trace a wrong VNI</h3></div><label class="complete"><input type="checkbox" data-task="9" data-progress-id="evpn06-9"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use the working CAMPUS bundle below after H3 has moved to LF3 Et4.</li><li>Record the MAC of EXT1 eth1.120 and locate it on both leaves.</li><li>Change only LF4 Vxlan1 VLAN 120 from VNI 10120 to unused VNI 10920.</li><li>Preserve VLAN 110 as the control test.</li><li>Clear only H2’s VLAN 120 neighbor cache to force new address resolution.</li><li>Probe EXT1 from H2 five times per VLAN.</li><li>Trace the recorded MAC from H2 through LF3 Et3, LF3 Vxlan1, LF4 Vxlan1 and LF4 Et4.</li><li>Compare remote route visibility, installed MAC entries and VNI mappings.</li><li>Restore the original mapping on LF4.</li><li>Require five replies per VLAN from H2 to EXT1 on the matching tagged interfaces.</li></ul><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-9">Show Solution</button><div class="answers" id="answer-9"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>EXT1</span><button class="copy" type="button">Copy</button></div><pre><code>ip link show eth1.120</code></pre></div><div class="code"><div class="codebar"><span>H2</span><button class="copy" type="button">Copy</button></div><pre><code>ping -I eth1.110 -c 5 10.110.0.14
+show bgp evpn route-type mac-ip detail</code></pre></div></div><div class="panel expected"><div class="panel-label">Expected Result</div><ul><li>LF3 learns 0200.0000.0613 on Et4. LF4 points to 10.255.0.3.</li><li>SP1 selects RD 10.255.0.3:600 with next hop 10.255.0.3.</li><li>With the old remote route present at relearning, expect its effective sequence plus one.</li><li>EXT1 receives 5/5 after convergence.</li></ul></div><div class="panel note"><div class="panel-label">Design Notes &amp; Troubleshooting</div><p>If the old route aged out or was withdrawn first, a new advertisement may start at zero. Record this as a fresh learn and repeat from the baseline for sequence evidence. Avoid repeated rapid moves that could trigger duplicate detection.</p></div></div></article></section><section class="phase" id="phase5"><div class="phase-title"><span class="phase-index">05</span><div><div class="eyebrow">PHASE 5</div><h2>Fault isolation</h2><p></p></div></div><article class="task-card" data-focus="LF3 LF4 H2 EXT1" id="t9" data-tips="[&quot;Identify the mechanism behind the requirement.&quot;,&quot;Trace the intended traffic path.&quot;,&quot;Compare the relevant configuration hierarchy with the required state.&quot;]"><header class="task-head"><span class="task-num">09</span><div><div class="eyebrow">TASK 09</div><h3>Trace a wrong VNI</h3></div><label class="complete"><input type="checkbox" data-task="9" data-progress-id="evpn06-9"><span>Done</span></label></header><div class="panel task"><div class="panel-label">Task</div><ul><li>Use the working CAMPUS bundle below after H3 has moved to LF3 Et4.</li><li>Record the MAC of EXT1 eth1.120 and locate it on both leaves.</li><li>Change only LF4 Vxlan1 VLAN 120 from VNI 10120 to unused VNI 10920.</li><li>Preserve VLAN 110 as the control test.</li><li>Clear only H2’s VLAN 120 neighbor cache to force new address resolution.</li><li>Probe EXT1 from H2 five times per VLAN.</li><li>Trace the recorded MAC from H2 through LF3 Et3, LF3 Vxlan1, LF4 Vxlan1 and LF4 Et4.</li><li>Compare remote route visibility, installed MAC entries and VNI mappings.</li><li>Restore the original mapping on LF4.</li><li>Require five replies per VLAN from H2 to EXT1 on the matching tagged interfaces.</li></ul><div class="table-wrap"><table><thead><tr><th>Bundle</th><th>VLAN → VNI</th><th>LF3 RD · AS 65103</th><th>LF4 RD · AS 65104</th><th>Import = export RT</th></tr></thead><tbody><tr><td>CAMPUS</td><td>110 → 10110<br>120 → 10120</td><td>10.255.0.3:600</td><td>10.255.0.4:600</td><td>65000:600</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Host</th><th>Attachment</th><th>Encapsulation</th><th>IPv4 / MAC</th></tr></thead><tbody><tr><td>H2 eth1</td><td>LF3 Et3</td><td>Tagged 110 / 120</td><td>10.110.0.12/24 · 10.120.0.12/24</td></tr><tr><td>EXT1 eth1</td><td>LF4 Et4</td><td>Tagged 110 / 120</td><td>10.110.0.14/24 · 10.120.0.14/24</td></tr><tr><td>H3 eth1 → eth2</td><td>LF4 Et3 → LF3 Et4</td><td>Untagged 110</td><td>10.110.0.13/24 · 02:00:00:00:06:13</td></tr><tr><td>H1 eth1 / eth2</td><td>LF1 / LF2 Et5</td><td>Down</td><td>None</td></tr></tbody></table></div></div><button class="reveal" aria-controls="answer-9" aria-expanded="false">Show Solution</button><div class="answers" id="answer-9"><div class="panel solution"><div class="panel-label">Solution</div><div class="code"><div class="codebar"><span>EXT1</span><button class="copy" type="button">Copy</button></div><pre><code>ip link show eth1.120</code></pre></div><div class="code"><div class="codebar"><span>H2</span><button class="copy" type="button">Copy</button></div><pre><code>ping -I eth1.110 -c 5 10.110.0.14
 ping -I eth1.120 -c 5 10.120.0.14</code></pre></div><div class="code"><div class="codebar"><span>LF3</span><button class="copy" type="button">Copy</button></div><pre><code>show mac address-table vlan 120</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>show mac address-table vlan 120</code></pre></div><div class="code"><div class="codebar"><span>LF4</span><button class="copy" type="button">Copy</button></div><pre><code>configure terminal
 interface Vxlan1
 no vxlan vlan 120 vni 10120
