@@ -13,32 +13,32 @@ topology:
       kind: arista_ceos
       startup-config: configs/SP1/lab00.cfg
       binds:
-        - configs/SP1:/mnt/flash/labs:ro
+        - configs/SP1:/mnt/flash/labs:rw
     SP2:
       kind: arista_ceos
       startup-config: configs/SP2/lab00.cfg
       binds:
-        - configs/SP2:/mnt/flash/labs:ro
+        - configs/SP2:/mnt/flash/labs:rw
     LF1:
       kind: arista_ceos
       startup-config: configs/LF1/lab00.cfg
       binds:
-        - configs/LF1:/mnt/flash/labs:ro
+        - configs/LF1:/mnt/flash/labs:rw
     LF2:
       kind: arista_ceos
       startup-config: configs/LF2/lab00.cfg
       binds:
-        - configs/LF2:/mnt/flash/labs:ro
+        - configs/LF2:/mnt/flash/labs:rw
     LF3:
       kind: arista_ceos
       startup-config: configs/LF3/lab00.cfg
       binds:
-        - configs/LF3:/mnt/flash/labs:ro
+        - configs/LF3:/mnt/flash/labs:rw
     LF4:
       kind: arista_ceos
       startup-config: configs/LF4/lab00.cfg
       binds:
-        - configs/LF4:/mnt/flash/labs:ro
+        - configs/LF4:/mnt/flash/labs:rw
     H1:
       kind: linux
     H2:
