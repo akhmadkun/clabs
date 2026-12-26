@@ -52,6 +52,7 @@ run(){
  local h=$1 m=$mode ports=eth1 last
  case $h in H1) last=11; ports="eth1 eth2";; H2) last=12;; H3) last=13; ports="eth1 eth2";; EXT1) last=14;; H4) last=15;; H5) last=16;; esac
  if [[ $m == auto ]]; then m=single; if [[ $h == H1 ]]; then m=lacp; fi; fi
+ echo; echo
  echo "=== $h | $2 ==="
  docker exec -i "$h" sh -eu -s -- "$m" "$last" "$ports" "$vid" "$tag" "$2" "$action" "$detail" "$h" <<'HOST'
 mode=$1
